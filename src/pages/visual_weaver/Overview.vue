@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
-import CodeTabs from '../components/CodeTabs.vue'
+import CodeTabs from '@/components/visual_weaver/CodeTabs.vue'
 
 const basic = [
   {

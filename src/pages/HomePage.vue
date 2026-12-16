@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
-import SkeletonHome from '@/components/SkeletonHome.vue'
+import SkeletonHome from '@/components/layout/SkeletonHome.vue'
 
 /**
  * The home view renders a skeleton for the first frame after navigation, then swaps in

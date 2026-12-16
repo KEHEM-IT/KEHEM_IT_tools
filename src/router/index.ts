@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import type { RouteRecordRaw } from 'vue-router'
+import { visualWeaverPages } from '@/pages/visual_weaver'
 
 declare module 'vue-router' {
   interface RouteMeta {
@@ -14,126 +15,126 @@ export const routes: RouteRecordRaw[] = [
   {
     path: '/',
     name: 'home',
-    component: () => import('@/views/HomeView.vue'),
+    component: () => import('@/pages/HomePage.vue'),
     meta: { title: 'Home' },
   },
   {
     path: '/tools',
     name: 'tools',
-    component: () => import('@/views/ToolsView.vue'),
+    component: () => import('@/pages/ToolsPage.vue'),
     meta: { title: 'Tools' },
   },
   {
     /* ------------------------------------------------------ Visual Weaver docs */
     path: '/tools/visual-weaver',
-    component: () => import('@/docs/DocsLayout.vue'),
+    component: () => import('@/components/visual_weaver/DocsLayout.vue'),
     children: [
       {
         path: '',
         name: 'vw-overview',
-        component: () => import('@/docs/pages/VwOverview.vue'),
+        component: visualWeaverPages['vw-overview'],
         meta: { title: 'Visual Weaver — Documentation' },
       },
       {
         path: 'install',
         name: 'vw-install',
-        component: () => import('@/docs/pages/VwInstall.vue'),
+        component: visualWeaverPages['vw-install'],
         meta: { title: 'Installation — Visual Weaver' },
       },
       {
         path: 'quick-start',
         name: 'vw-quick-start',
-        component: () => import('@/docs/pages/VwQuickStart.vue'),
+        component: visualWeaverPages['vw-quick-start'],
         meta: { title: 'Quick start — Visual Weaver' },
       },
       {
         path: 'playground',
         name: 'vw-playground',
-        component: () => import('@/docs/pages/VwPlayground.vue'),
+        component: visualWeaverPages['vw-playground'],
         meta: { title: 'Playground — Visual Weaver' },
       },
       {
         path: 'toolbars',
         name: 'vw-toolbars',
-        component: () => import('@/docs/pages/VwToolbars.vue'),
+        component: visualWeaverPages['vw-toolbars'],
         meta: { title: 'Toolbars & modes — Visual Weaver' },
       },
       {
         path: 'settings',
         name: 'vw-settings',
-        component: () => import('@/docs/pages/VwSettings.vue'),
+        component: visualWeaverPages['vw-settings'],
         meta: { title: 'Editor settings — Visual Weaver' },
       },
       {
         path: 'api',
         name: 'vw-api',
-        component: () => import('@/docs/pages/VwApi.vue'),
+        component: visualWeaverPages['vw-api'],
         meta: { title: 'Methods & events — Visual Weaver' },
       },
       {
         path: 'math',
         name: 'vw-math',
-        component: () => import('@/docs/pages/VwMath.vue'),
+        component: visualWeaverPages['vw-math'],
         meta: { title: 'Math formulas — Visual Weaver' },
       },
       {
         path: 'media',
         name: 'vw-media',
-        component: () => import('@/docs/pages/VwMedia.vue'),
+        component: visualWeaverPages['vw-media'],
         meta: { title: 'Forms & media — Visual Weaver' },
       },
       {
         path: 'citations',
         name: 'vw-citations',
-        component: () => import('@/docs/pages/VwCitations.vue'),
+        component: visualWeaverPages['vw-citations'],
         meta: { title: 'Citations — Visual Weaver' },
       },
       {
         path: 'lite',
         name: 'vw-lite',
-        component: () => import('@/docs/pages/VwLite.vue'),
+        component: visualWeaverPages['vw-lite'],
         meta: { title: 'Lite build — Visual Weaver' },
       },
       {
         path: 'styling',
         name: 'vw-styling',
-        component: () => import('@/docs/pages/VwStyling.vue'),
+        component: visualWeaverPages['vw-styling'],
         meta: { title: 'Styling & theming — Visual Weaver' },
       },
       {
         path: 'frameworks',
         name: 'vw-frameworks',
-        component: () => import('@/docs/pages/VwFrameworks.vue'),
+        component: visualWeaverPages['vw-frameworks'],
         meta: { title: 'Frameworks — Visual Weaver' },
       },
       {
         path: 'wordpress',
         name: 'vw-wordpress',
-        component: () => import('@/docs/pages/VwWordpress.vue'),
+        component: visualWeaverPages['vw-wordpress'],
         meta: { title: 'WordPress — Visual Weaver' },
       },
       {
         path: 'python',
         name: 'vw-python',
-        component: () => import('@/docs/pages/VwPython.vue'),
+        component: visualWeaverPages['vw-python'],
         meta: { title: 'Python — Visual Weaver' },
       },
       {
         path: 'security',
         name: 'vw-security',
-        component: () => import('@/docs/pages/VwSecurity.vue'),
+        component: visualWeaverPages['vw-security'],
         meta: { title: 'Security & sanitizing — Visual Weaver' },
       },
       {
         path: 'troubleshooting',
         name: 'vw-troubleshooting',
-        component: () => import('@/docs/pages/VwTroubleshooting.vue'),
+        component: visualWeaverPages['vw-troubleshooting'],
         meta: { title: 'Troubleshooting — Visual Weaver' },
       },
       {
         path: 'changelog',
         name: 'vw-changelog',
-        component: () => import('@/docs/pages/VwChangelog.vue'),
+        component: visualWeaverPages['vw-changelog'],
         meta: { title: 'Changelog — Visual Weaver' },
       },
     ],
@@ -141,7 +142,7 @@ export const routes: RouteRecordRaw[] = [
   {
     path: '/:pathMatch(.*)*',
     name: 'not-found',
-    component: () => import('@/views/NotFoundView.vue'),
+    component: () => import('@/pages/NotFoundPage.vue'),
     meta: { title: 'Not Found' },
   },
 ]

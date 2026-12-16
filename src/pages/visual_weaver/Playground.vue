@@ -1,277 +1,44 @@
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
-import VisualWeaver from 'visual-weaver'
+import { useVisualWeaverPlayground } from '@/composables/visual_weaver/useVisualWeaverPlayground'
 import 'visual-weaver/style.css'
-import katex from 'katex'
 import 'katex/dist/katex.min.css'
-import { theme as siteTheme } from '@/composables/useTheme'
+import '@/styles/visual_weaver/playground.css'
 
-/* ------------------------------------------------------------------ state */
-
-const mountEl = ref<HTMLElement | null>(null)
-const editor = shallowRef<VisualWeaver | null>(null)
-/** Bumped whenever the instance is recreated, so option-bound watchers only fire on demand. */
-const instance = ref(0)
-
-const variant = ref<'full' | 'lite'>('full')
-/** Two independent switches: the pinned toolbar and the one that follows the selection. */
-const topToolbar = ref(true)
-const floatingToolbar = ref(true)
-/** 'auto' follows the site theme. */
-const editorTheme = ref<'auto' | 'light' | 'dark'>('auto')
-const height = ref(300)
-const placeholder = ref('Write something…')
-const readonly = ref(false)
-/** Math is off by default in Visual Weaver; the switch turns it on. */
-const math = ref(false)
-const wordCount = ref(true)
-const codeView = ref(true)
-const fullscreen = ref(true)
-const objectControls = ref(true)
-const resize = ref(true)
-
-/** Visual Weaver only knows `top` / `floating` / `both`; map the two switches onto it. */
-const mode = computed<'top' | 'floating' | 'both'>(() => {
-  if (topToolbar.value && floatingToolbar.value) return 'both'
-  if (floatingToolbar.value) return 'floating'
-  return 'top'
-})
-
-/** What the editor is actually showing, for the chips and the options snippet. */
-const modeLabel = computed(() => {
-  if (topToolbar.value && floatingToolbar.value) return 'both toolbars'
-  if (floatingToolbar.value) return 'floating only'
-  if (topToolbar.value) return 'top only'
-  return 'no toolbar'
-})
-
-/** `mode: 'top'` still renders a top toolbar, so "nothing" needs the tools stripped too. */
-const noToolbars = computed(() => !topToolbar.value && !floatingToolbar.value)
-
-function setToolbarMode(next: 'top' | 'floating' | 'both') {
-  topToolbar.value = next !== 'floating'
-  floatingToolbar.value = next !== 'top'
-}
-
-const resolvedTheme = computed<'light' | 'dark'>(() =>
-  editorTheme.value === 'auto' ? siteTheme.value : editorTheme.value,
-)
-
-const starter = `<h2>Visual Weaver playground</h2>
-<p>Select a word and try the <strong>floating toolbar</strong>. The top toolbar carries the rest of the tools.</p>
-<ul>
-  <li>Bold, italic, underline, colours and styles</li>
-  <li>Tables, images, video embeds and citations</li>
-  <li>HTML source view and fullscreen</li>
-</ul>`
-
-/**
- * Visual Weaver paints the placeholder with `.visual-weaver-editable:empty::before`,
- * so an emptied editor must have a genuinely empty body — a `<p><br></p>` would hide it.
- */
-const EMPTY = ''
-
-const html = ref(starter)
-const text = ref('')
-const outputTab = ref<'html' | 'preview' | 'options'>('html')
-const copied = ref(false)
-
-const allTools = [
-  'undo',
-  'redo',
-  'style',
-  'font',
-  'fontsize',
-  'color',
-  'bold',
-  'italic',
-  'underline',
-  'strikethrough',
-  'subscript',
-  'superscript',
-  'reference',
-  'clear',
-  'align',
-  'ul',
-  'ol',
-  'indent',
-  'outdent',
-  'link',
-  'image',
-  'video',
-  'table',
-  'hr',
-  'blockquote',
-  'code',
-  'codeview',
-  'fullscreen',
-]
-
-const enabledTools = ref<Set<string>>(new Set(allTools))
-
-const disabledTools = computed(() => allTools.filter((tool) => !enabledTools.value.has(tool)))
-
-function toggleTool(tool: string, on: boolean) {
-  const next = new Set(enabledTools.value)
-  if (on) next.add(tool)
-  else next.delete(tool)
-  enabledTools.value = next
-}
-
-function bulkTools(on: boolean) {
-  enabledTools.value = new Set(on ? allTools : [])
-}
-
-/* ------------------------------------------------------------ editor setup */
-
-function createEditor() {
-  if (!mountEl.value) return
-  editor.value?.destroy()
-  editor.value = new VisualWeaver(mountEl.value, {
-    variant: variant.value,
-    mode: mode.value,
-    theme: resolvedTheme.value,
-    height: height.value,
-    placeholder: placeholder.value,
-    readonly: readonly.value,
-    // KaTeX is bundled, so no CDN script is needed for the live preview.
-    math: math.value,
-    mathRenderer: katex.renderToString as never,
-    wordCount: wordCount.value,
-    codeView: codeView.value,
-    fullscreen: fullscreen.value,
-    objectControls: objectControls.value,
-    resize: resize.value,
-    // With both switches off, disabling the tools removes the toolbars entirely.
-    disabledTools: (noToolbars.value ? allTools : disabledTools.value) as never,
-    value: html.value,
-    onChange(nextHtml, nextText) {
-      // Keep the draft, but store an emptied body as '' so the placeholder can return.
-      html.value = nextText.trim() ? nextHtml : ''
-      text.value = nextText
-    },
-    onReady(instance) {
-      text.value = instance.getText()
-    },
-  })
-  instance.value += 1
-}
-
-onMounted(() => {
-  createEditor()
-})
-
-onBeforeUnmount(() => {
-  editor.value?.destroy()
-  editor.value = null
-})
-
-/* ----------------------------------------------------- live option settling */
-
-/**
- * Options that need a fresh instance: the variant and the math switch both change the
- * toolbar markup, which is built once in the constructor.
- */
-watch([variant, math], async () => {
-  await nextTick()
-  createEditor()
-})
-
-/**
- * The toolbar layout is baked into the DOM when the instance is created — `setOptions()`
- * only knows height, placeholder, readonly and theme — so the two toolbar switches (and
- * therefore the effective `mode`) rebuild the instance with the draft kept in place.
- */
-watch([topToolbar, floatingToolbar], async () => {
-  await nextTick()
-  createEditor()
-})
-
-/** These can be applied to the running instance without losing the caret. */
-watch(
-  [height, placeholder, readonly, instance],
-  () => {
-    const current = editor.value
-    if (!current) return
-    current.setOptions({
-      height: height.value,
-      placeholder: placeholder.value,
-      readonly: readonly.value,
-    })
-  },
-  { flush: 'post' },
-)
-
-/** The editor theme follows the resolved theme (site theme when set to auto). */
-watch(
+const {
+  mountEl,
+  variant,
+  topToolbar,
+  floatingToolbar,
+  editorTheme,
+  height,
+  placeholder,
+  readonly,
+  math,
+  wordCount,
+  codeView,
+  fullscreen,
+  objectControls,
+  resize,
+  html,
+  outputTab,
+  copied,
+  enabledTools,
+  mode,
+  modeLabel,
+  noToolbars,
   resolvedTheme,
-  (next) => {
-    editor.value?.setOptions({ theme: next })
-  },
-  { flush: 'post' },
-)
-
-/** Toolbar layout changes need a rebuild, because the buttons are built once. */
-watch(
   disabledTools,
-  async () => {
-    await nextTick()
-    createEditor()
-  },
-  { deep: true },
-)
-
-watch([wordCount, codeView, fullscreen, objectControls, resize], async () => {
-  await nextTick()
-  createEditor()
-})
-
-/* ------------------------------------------------------------------ output */
-
-async function copyHtml() {
-  if (!navigator.clipboard?.writeText) return
-  await navigator.clipboard.writeText(html.value).catch(() => {})
-  copied.value = true
-  window.setTimeout(() => (copied.value = false), 1600)
-}
-
-function reset() {
-  html.value = starter
-  createEditor()
-}
-
-function clearAll() {
-  html.value = EMPTY
-  createEditor()
-  void nextTick(() => editor.value?.focus())
-}
-
-const stats = computed(() => {
-  const words = text.value.trim() ? text.value.trim().split(/\s+/).length : 0
-  return { words, chars: text.value.length }
-})
-
-const optionsSnippet = computed(() => {
-  const lines = [
-    `variant: '${variant.value}'`,
-    `mode: '${mode.value}'`,
-    `theme: '${resolvedTheme.value}'`,
-    `height: ${height.value}`,
-    `placeholder: '${placeholder.value}'`,
-  ]
-  if (math.value) lines.push('math: true', 'mathRenderer: katex.renderToString')
-  if (noToolbars.value) lines.push('disabledTools: [/* every tool */]')
-  if (readonly.value) lines.push('readonly: true')
-  if (!wordCount.value) lines.push('wordCount: false')
-  if (!codeView.value) lines.push('codeView: false')
-  if (!fullscreen.value) lines.push('fullscreen: false')
-  if (!objectControls.value) lines.push('objectControls: false')
-  if (!resize.value) lines.push('resize: false')
-  if (disabledTools.value.length) {
-    lines.push(`disabledTools: [${disabledTools.value.map((tool) => `'${tool}'`).join(', ')}]`)
-  }
-  return `new VisualWeaver('#article', {\n  ${lines.join(',\n  ')}\n})`
-})
+  stats,
+  optionsSnippet,
+  allTools,
+  setToolbarMode,
+  toggleTool,
+  bulkTools,
+  copyHtml,
+  reset,
+  clearAll,
+  focus,
+} = useVisualWeaverPlayground()
 </script>
 
 <template>
@@ -320,7 +87,7 @@ const optionsSnippet = computed(() => {
             <i class="fa-solid fa-eraser" aria-hidden="true"></i>
             Empty it
           </button>
-          <button type="button" class="docs-link-btn" @click="editor?.focus()">
+          <button type="button" class="docs-link-btn" @click="focus">
             <i class="fa-solid fa-arrow-pointer" aria-hidden="true"></i>
             Focus
           </button>

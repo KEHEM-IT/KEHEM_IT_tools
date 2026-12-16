@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { detectLanguage, highlightCode } from '../codeTheme'
-import { iconClass } from '../icons'
+import { detectLanguage, highlightCode } from '@/utils/codeTheme'
+import { iconClass } from '@/utils/icons'
 
 export interface CodeTab {
   label: string

@@ -1,198 +1,53 @@
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter, RouterLink, RouterView } from 'vue-router'
-import { DOCS_NAV, DOCS_PAGES } from './navigation'
+import { DOCS_NAV } from '@/config/visual_weaver/navigation'
 import { theme, toggleTheme, initTheme } from '@/composables/useTheme'
-import './theme.css'
-import { iconClass } from './icons'
-import { detectLanguage, highlightCode } from './codeTheme'
+import { useDocsSearch } from '@/composables/visual_weaver/useDocsSearch'
+import { useDocsDrawer } from '@/composables/visual_weaver/useDocsDrawer'
+import { useDocsToc } from '@/composables/visual_weaver/useDocsToc'
+import { useDocsPagination } from '@/composables/visual_weaver/useDocsPagination'
+import { decorateCodeBlocks } from '@/composables/visual_weaver/useDocsCode'
+import '@/styles/visual_weaver/theme.css'
+import { iconClass } from '@/utils/icons'
 
 const route = useRoute()
 const router = useRouter()
 
 initTheme()
 
-/* ------------------------------------------------------------------ search */
+/* ------------------------------------------------------------------ pieces */
 
-const searchInput = ref<HTMLInputElement | null>(null)
-const query = ref('')
-const searchOpen = ref(false)
+const { searchInput, query, searchOpen, results, closeSearch, onSearchKeydown, openSearch } =
+  useDocsSearch()
+const { navOpen, navToggleEl } = useDocsDrawer()
+const { toc, activeHeading, collectHeadings, disconnect } = useDocsToc()
+const { prevPage, nextPage, direction } = useDocsPagination()
 
-const results = computed(() => {
-  const term = query.value.trim().toLowerCase()
-  if (!term) return []
-  return DOCS_PAGES.filter((page) =>
-    `${page.label} ${page.summary ?? ''}`.toLowerCase().includes(term),
-  ).slice(0, 7)
-})
-
-function closeSearch() {
-  searchOpen.value = false
-  query.value = ''
-}
-
-function onSearchKeydown(event: KeyboardEvent) {
-  if (event.key === 'Escape') closeSearch()
-}
-
-async function openSearch() {
-  searchOpen.value = true
-  await nextTick()
-  searchInput.value?.focus()
-}
-
-function focusSearch(event: KeyboardEvent) {
-  const isShortcut =
-    event.key === '/' || ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k')
-  if (!isShortcut) return
-  const target = event.target as HTMLElement | null
-  const typing =
-    target?.tagName === 'INPUT' || target?.tagName === 'TEXTAREA' || target?.isContentEditable
-  if (typing) return
-  event.preventDefault()
-  void openSearch()
-}
-
-/* --------------------------------------------------------------- mobile nav */
-
-const navOpen = ref(false)
-const navToggleEl = ref<HTMLElement | null>(null)
-
-watch(
-  () => route.fullPath,
-  () => {
-    navOpen.value = false
-    closeSearch()
-  },
-)
-
-/** The drawer covers the page on phones, so stop the page scrolling behind it. */
-watch(navOpen, (open) => {
-  document.body.style.overflow = open ? 'hidden' : ''
-})
+/* --------------------------------------------------------------- skeleton */
 
 /**
- * Dismiss the drawer on a click outside it — anywhere in the page, on the
- * topbar, or on the scrim. The toggle button is excluded so its own click can
- * flip the state instead of close-then-reopen.
+ * `displayPath` is the page currently rendered; while it lags behind `route.path`
+ * the skeleton is shown instead of the page. It is only advanced once the lazy
+ * page chunk has arrived, so there is never a blank frame between the two.
  */
-function onDocumentPointerDown(event: PointerEvent) {
-  if (!navOpen.value) return
-  const target = event.target as Node | null
-  if (!target) return
-  if (navToggleEl.value?.contains(target)) return
-  if (document.getElementById('docs-sidebar')?.contains(target)) return
-  navOpen.value = false
-}
-
-function onDocumentKeydown(event: KeyboardEvent) {
-  if (event.key === 'Escape' && navOpen.value) navOpen.value = false
-}
-
-onMounted(() => {
-  document.addEventListener('pointerdown', onDocumentPointerDown)
-  document.addEventListener('keydown', onDocumentKeydown)
-})
-
-onBeforeUnmount(() => {
-  document.removeEventListener('pointerdown', onDocumentPointerDown)
-  document.removeEventListener('keydown', onDocumentKeydown)
-})
-
-/* ------------------------------------------------------------ on this page */
-
-interface TocItem {
-  id: string
-  text: string
-  level: number
-}
-
-const toc = ref<TocItem[]>([])
-const activeHeading = ref('')
-let observer: IntersectionObserver | null = null
-
-function slugify(text: string) {
-  return text
-    .toLowerCase()
-    .replace(/[^\w\s-]/g, '')
-    .trim()
-    .replace(/\s+/g, '-')
-}
-
-function collectHeadings() {
-  observer?.disconnect()
-  observer = null
-  toc.value = []
-  activeHeading.value = ''
-
-  const content = document.querySelector<HTMLElement>('.docs-page')
-  if (!content) return
-
-  // Headings inside the live editor, its options panel, previews, code samples and
-  // callout cards are content, not page structure — leave them out of the rail.
-  const excluded =
-    '.pg-mount, .pg-panel, .pg-preview, .pg-output, .code-tabs, pre, .docs-cards, .docs-callout, .docs-card'
-  const headings = Array.from(content.querySelectorAll<HTMLElement>('h2, h3')).filter(
-    (heading) => !heading.closest(excluded),
-  )
-
-  const items: TocItem[] = []
-  for (const heading of headings) {
-    const text = heading.dataset.tocText ?? heading.textContent?.replace(/¶|#/g, '').trim() ?? ''
-    if (!text) continue
-    const id = heading.id || slugify(text)
-    heading.id = id
-    heading.dataset.tocText = text
-    items.push({ id, text, level: heading.tagName === 'H2' ? 2 : 3 })
-  }
-
-  toc.value = items
-  if (!items.length) return
-
-  observer = new IntersectionObserver(
-    (entries) => {
-      const visible = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
-      if (visible.length) activeHeading.value = visible[0]!.target.id
-    },
-    { rootMargin: '-72px 0px -70% 0px', threshold: 0 },
-  )
-
-  for (const item of items) {
-    const element = document.getElementById(item.id)
-    if (element) observer.observe(element)
-  }
-}
-
-/* -------------------------------------------------------------- prev / next */
-
-const pageIndex = computed(() => DOCS_PAGES.findIndex((page) => page.name === route.name))
-const prevPage = computed(() => (pageIndex.value > 0 ? DOCS_PAGES[pageIndex.value - 1] : undefined))
-const nextPage = computed(() =>
-  pageIndex.value >= 0 && pageIndex.value < DOCS_PAGES.length - 1
-    ? DOCS_PAGES[pageIndex.value + 1]
-    : undefined,
-)
-
-/* -------------------------------------------------------------- transitions */
-
 const displayPath = ref(route.path)
 const transitionName = ref<'docs-forward' | 'docs-back'>('docs-forward')
 let pendingTimer: number | undefined
 
+// Search closes with the drawer on a route change.
+watch(
+  () => route.fullPath,
+  () => closeSearch(),
+)
+
 watch(
   () => route.path,
   (next, previous) => {
-    const from = DOCS_PAGES.findIndex((page) => route.matched.some((m) => m.name === page.name))
-    const previousName = router.resolve(previous).name
-    const previousIndex = DOCS_PAGES.findIndex((page) => page.name === previousName)
-    transitionName.value =
-      from >= 0 && previousIndex >= 0 && from < previousIndex ? 'docs-back' : 'docs-forward'
+    transitionName.value = direction(previous, next)
 
     // The skeleton replaces the page, so the previous page's TOC must go with it.
-    observer?.disconnect()
-    observer = null
+    disconnect()
     toc.value = []
     activeHeading.value = ''
 
@@ -206,8 +61,6 @@ watch(
           window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
         })
       }
-      // Keep the skeleton up until the lazy page chunk has arrived, so the page
-      // never flashes an empty frame between the skeleton and the content.
       const page = router.currentRoute.value.matched.at(-1)?.components?.default as
         undefined | (() => Promise<unknown>)
       if (typeof page === 'function') {
@@ -219,7 +72,7 @@ watch(
   },
 )
 
-/* ------------------------------------------------------------- page actions */
+/* -------------------------------------------------------------- page chrome */
 
 const copyLink = ref<'idle' | 'done'>('idle')
 
@@ -236,61 +89,12 @@ function copyPageLink() {
   )
 }
 
-/* ------------------------------------------------------------------- code */
-
-function copyCode(button: HTMLElement) {
-  const pre = button.closest('pre')
-  const text = pre?.querySelector('code')?.textContent ?? ''
-  const label = button.querySelector('span')
-
-  const done = () => {
-    if (!label) return
-    button.classList.add('is-copied')
-    label.textContent = 'Copied'
-    window.setTimeout(() => {
-      button.classList.remove('is-copied')
-      label.textContent = 'Copy'
-    }, 1600)
-  }
-
-  if (!navigator.clipboard?.writeText) return
-  navigator.clipboard.writeText(text).then(done, () => {
-    /* Clipboard blocked (insecure origin or denied permission) — nothing to show. */
-  })
+function goToSearchResult(name: string) {
+  closeSearch()
+  void router.push({ name })
 }
-
-function decorateCodeBlocks() {
-  const content = document.querySelector<HTMLElement>('.docs-page')
-  if (!content) return
-
-  for (const pre of Array.from(content.querySelectorAll<HTMLElement>('pre'))) {
-    // Tabs, the CodeBlock component and the playground output highlight themselves.
-    if (pre.closest('.code-tabs-body') || pre.closest('.code-block') || pre.closest('.pg-output'))
-      continue
-
-    const code = pre.querySelector('code')
-    if (code && !code.dataset.highlighted) {
-      const source = code.textContent ?? ''
-      code.innerHTML = highlightCode(source, detectLanguage(source))
-      code.classList.add('hljs')
-      code.dataset.highlighted = 'true'
-    }
-
-    if (pre.querySelector('.copy-btn')) continue
-
-    const button = document.createElement('button')
-    button.type = 'button'
-    button.className = 'copy-btn'
-    button.innerHTML = '<i class="fa-regular fa-copy" aria-hidden="true"></i><span>Copy</span>'
-    button.addEventListener('click', () => copyCode(button))
-    pre.appendChild(button)
-  }
-}
-
-/* ------------------------------------------------------------------ lifecycle */
 
 onMounted(() => {
-  window.addEventListener('keydown', focusSearch)
   void nextTick(() => {
     collectHeadings()
     decorateCodeBlocks()
@@ -298,15 +102,8 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
-  window.removeEventListener('keydown', focusSearch)
   window.clearTimeout(pendingTimer)
-  observer?.disconnect()
 })
-
-function goToSearchResult(name: string) {
-  closeSearch()
-  void router.push({ name })
-}
 </script>
 
 <template>

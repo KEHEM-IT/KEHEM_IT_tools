@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
-import SkeletonTools from '@/components/SkeletonTools.vue'
-import { iconClass } from '@/docs/icons'
+import SkeletonTools from '@/components/layout/SkeletonTools.vue'
+import { iconClass } from '@/utils/icons'
 
 interface Tool {
   name: string
