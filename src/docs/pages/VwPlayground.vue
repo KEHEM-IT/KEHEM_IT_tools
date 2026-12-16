@@ -53,13 +53,6 @@ const resolvedTheme = computed<'light' | 'dark'>(() =>
   editorTheme.value === 'auto' ? siteTheme.value : editorTheme.value,
 )
 
-const themeNote = computed(() => {
-  if (editorTheme.value === 'auto') {
-    return `Following the site theme — currently ${siteTheme.value}. Switch the site theme with the sun/moon button in the top bar.`
-  }
-  return `Pinned to ${editorTheme.value}, independent of the site theme.`
-})
-
 const starter = `<h2>Visual Weaver playground</h2>
 <p>Select a word and try the <strong>floating toolbar</strong>. The top toolbar carries the rest of the tools.</p>
 <ul>
@@ -371,14 +364,6 @@ const optionsSnippet = computed(() => {
               <span class="pg-toggle-track" aria-hidden="true"><span /></span>
             </label>
           </div>
-          <p class="pg-hint">
-            {{
-              noToolbars
-                ? 'Both toolbars are off — the editor is a plain writing area.'
-                : `Showing ${modeLabel} (mode: '${mode}').`
-            }}
-            Select text to raise the floating bar.
-          </p>
         </div>
 
         <div class="pg-field">
@@ -406,7 +391,6 @@ const optionsSnippet = computed(() => {
               Dark
             </button>
           </div>
-          <p class="pg-hint">{{ themeNote }}</p>
         </div>
 
         <div class="pg-field">
@@ -526,12 +510,5 @@ const optionsSnippet = computed(() => {
       <div v-else-if="outputTab === 'preview'" class="pg-preview" v-html="html" />
       <pre v-else><code>{{ optionsSnippet }}</code></pre>
     </div>
-
-    <p class="pg-note">
-      <strong>How it works.</strong> Variant, tool selection and footer switches rebuild the
-      instance; mode, height, placeholder, read-only and theme go through
-      <code>setOptions()</code> on the running instance. <code>theme: 'auto'</code> here resolves to
-      the site theme so the editor follows the page.
-    </p>
   </section>
 </template>

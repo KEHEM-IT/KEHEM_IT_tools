@@ -328,9 +328,7 @@ function goToSearchResult(name: string) {
               <small v-if="page.summary">{{ page.summary }}</small>
             </span>
           </RouterLink>
-          <p v-if="!results.length" class="pg-note" style="padding: 0.5rem 0.6rem">
-            No guide matches “{{ query }}”.
-          </p>
+          <p v-if="!results.length" class="docs-search-empty">No guide matches “{{ query }}”.</p>
         </div>
       </div>
 
