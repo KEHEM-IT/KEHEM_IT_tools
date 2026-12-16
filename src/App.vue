@@ -64,8 +64,8 @@ const themeLabel = computed(() =>
       <header class="app-header">
         <RouterLink :to="{ name: 'home' }" class="brand" aria-label="KEHEM IT Tools — home">
           <span class="brand-mark"
-            ><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i
-          ></span>
+            ><img src="/kehem-it-logo.webp" alt="" width="32" height="32"
+          /></span>
           <span class="brand-text">KEHEM IT <em>Tools</em></span>
         </RouterLink>
 
@@ -203,11 +203,15 @@ const themeLabel = computed(() =>
   width: 32px;
   height: 32px;
   flex: none;
-  border-radius: 9px;
-  background: var(--ke-gradient-accent);
-  color: #fff;
-  font-size: 0.8rem;
-  box-shadow: var(--ke-shadow-sm);
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.brand-mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .brand-text em {

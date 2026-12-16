@@ -19,6 +19,7 @@ onMounted(() => {
 const features = [
   {
     icon: 'wand-magic-sparkles',
+    logo: '/visual-weaver-logo-256.png',
     title: 'Visual Weaver',
     body: 'A zero-dependency rich-text editor maintained by KEHEM IT — full docs and a live playground.',
   },
@@ -89,6 +90,7 @@ const features = [
           <div class="home-art-card">
             <div class="home-art-bar">
               <span class="dot r" /><span class="dot y" /><span class="dot g" />
+              <img class="home-art-logo" src="/visual-weaver-logo-256.png" alt="" />
               <span class="home-art-title">Visual Weaver</span>
             </div>
             <div class="home-art-tools">
@@ -119,8 +121,9 @@ const features = [
 
       <div class="home-features">
         <article v-for="feature in features" :key="feature.title" class="home-feature">
-          <span class="home-feature-icon">
-            <i :class="`fa-solid fa-${feature.icon}`" aria-hidden="true"></i>
+          <span class="home-feature-icon" :class="{ 'has-logo': feature.logo }">
+            <img v-if="feature.logo" :src="feature.logo" alt="" />
+            <i v-else :class="`fa-solid fa-${feature.icon}`" aria-hidden="true"></i>
           </span>
           <h2>{{ feature.title }}</h2>
           <p>{{ feature.body }}</p>
@@ -250,8 +253,16 @@ const features = [
   background: var(--ke-color-ok);
 }
 
-.home-art-title {
+.home-art-logo {
+  width: 16px;
+  height: 16px;
   margin-left: 0.4rem;
+  border-radius: 4px;
+  object-fit: contain;
+}
+
+.home-art-title {
+  margin-left: 0.25rem;
   font-size: 0.72rem;
   font-weight: 600;
   color: var(--ke-color-muted);
@@ -357,6 +368,19 @@ const features = [
   background: color-mix(in srgb, var(--ke-color-accent) 14%, transparent);
   color: var(--ke-color-accent);
   font-size: 0.86rem;
+  overflow: hidden;
+}
+
+.home-feature-icon.has-logo {
+  background: none;
+  border-radius: 0;
+}
+
+.home-feature-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .home-feature h2 {

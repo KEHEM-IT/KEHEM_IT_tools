@@ -67,11 +67,28 @@
   place-items: center;
   width: 30px;
   height: 30px;
+  flex: none;
   border-radius: 9px;
   color: #fff;
   font-size: 0.88rem;
   background: linear-gradient(140deg, var(--ke-color-accent), var(--ke-color-accent-2));
   box-shadow: 0 4px 12px color-mix(in srgb, var(--ke-color-accent) 40%, transparent);
+  overflow: hidden;
+}
+
+/* A brand that ships its own logo: the image is the mark, so the gradient tile,
+   shadow and padding step aside. */
+.docs-brand-mark.has-logo {
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.docs-brand-mark.has-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .docs-brand small {

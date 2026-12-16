@@ -135,9 +135,14 @@ onBeforeUnmount(() => {
       </button>
 
       <RouterLink :to="{ name: config.brandRoute }" class="docs-brand">
-        <span class="docs-brand-mark"
-          ><i :class="config.brand.iconClass ?? iconClass(config.brand.icon)" aria-hidden="true"></i
-        ></span>
+        <span class="docs-brand-mark" :class="{ 'has-logo': config.brand.logo }">
+          <img v-if="config.brand.logo" :src="config.brand.logo" alt="" />
+          <i
+            v-else
+            :class="config.brand.iconClass ?? iconClass(config.brand.icon)"
+            aria-hidden="true"
+          ></i>
+        </span>
         <span class="docs-brand-name">{{ config.brand.name }}</span>
         <small v-if="config.brand.badge">{{ config.brand.badge }}</small>
       </RouterLink>

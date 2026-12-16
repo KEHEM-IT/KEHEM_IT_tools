@@ -29,6 +29,11 @@ export interface DocsBrand {
   name: string
   /** Small pill after the name, e.g. "docs". */
   badge?: string
+  /**
+   * Logo image for the mark (a path under `public/`, e.g. `/visual-weaver-logo-256.png`).
+   * Takes precedence over `icon` / `iconClass` when set.
+   */
+  logo?: string
   /** Font Awesome icon name for the mark. */
   icon: string
   /**

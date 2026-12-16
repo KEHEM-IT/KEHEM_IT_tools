@@ -7,7 +7,7 @@
   "trailingSlash": false,
   "rewrites": [
     {
-      "source": "/((?!assets/|favicon\\.svg$).*)",
+      "source": "/((?!assets/|favicon|apple-touch-icon|kehem-it-logo|visual-weaver-logo).*)",
       "destination": "/index.html"
     }
   ],

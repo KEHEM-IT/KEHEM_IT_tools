@@ -11,6 +11,7 @@ export const visualWeaverDocs: DocsShellConfig = {
   brand: {
     name: 'Visual Weaver',
     badge: 'docs',
+    logo: '/visual-weaver-logo-256.png',
     icon: 'wand-magic-sparkles',
     iconClass: 'fa-sharp-duotone fa-solid fa-wand-magic-sparkles',
   },

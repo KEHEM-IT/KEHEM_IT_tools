@@ -8,6 +8,8 @@ interface Tool {
   name: string
   description: string
   icon: string
+  /** Logo image under `public/`; replaces the icon tile when set. */
+  logo?: string
   tags: string[]
   status: 'stable' | 'beta'
   route?: string
@@ -20,6 +22,7 @@ const tools: Tool[] = [
     description:
       'Zero-dependency rich-text editor — full documentation, API reference and a live playground.',
     icon: 'wand-magic-sparkles',
+    logo: '/visual-weaver-logo-256.png',
     tags: ['Documentation', 'Playground', 'API'],
     status: 'stable',
     route: 'vw-overview',
@@ -55,7 +58,10 @@ onMounted(() => {
       <ul class="tool-list">
         <li v-for="tool in tools" :key="tool.name">
           <RouterLink v-if="tool.route" :to="{ name: tool.route }" class="tool-card">
-            <span class="tool-icon"><i :class="iconClass(tool.icon)" aria-hidden="true"></i></span>
+            <span class="tool-icon" :class="{ 'has-logo': tool.logo }">
+              <img v-if="tool.logo" :src="tool.logo" alt="" />
+              <i v-else :class="iconClass(tool.icon)" aria-hidden="true"></i>
+            </span>
             <span class="tool-body">
               <span class="tool-top">
                 <strong>{{ tool.name }}</strong>
@@ -70,7 +76,10 @@ onMounted(() => {
           </RouterLink>
 
           <a v-else :href="tool.href" class="tool-card" target="_blank" rel="noopener noreferrer">
-            <span class="tool-icon"><i :class="iconClass(tool.icon)" aria-hidden="true"></i></span>
+            <span class="tool-icon" :class="{ 'has-logo': tool.logo }">
+              <img v-if="tool.logo" :src="tool.logo" alt="" />
+              <i v-else :class="iconClass(tool.icon)" aria-hidden="true"></i>
+            </span>
             <span class="tool-body">
               <strong>{{ tool.name }}</strong>
               <small>{{ tool.description }}</small>
@@ -155,6 +164,18 @@ onMounted(() => {
   background: color-mix(in srgb, var(--ke-color-accent) 14%, transparent);
   color: var(--ke-color-accent);
   font-size: 0.95rem;
+  overflow: hidden;
+}
+
+.tool-icon.has-logo {
+  background: none;
+}
+
+.tool-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .tool-body {

@@ -170,7 +170,32 @@ The pattern every tool's Introduction page follows (see `pages/visual_weaver/Ove
    and provides it, so a panel renders in the slot and drives the same instance.
 3. **The reference prose** — the long-form sections, unchanged.
 
-### Icons
+### Logos and icons
+
+Logo images live in `public/` and are referenced by absolute path, so they work in dev, preview and
+production without an import:
+
+| File                         | Use                                                                          |
+| ---------------------------- | ---------------------------------------------------------------------------- |
+| `kehem-it-logo.webp`         | KEHEM IT site mark — the app-chrome brand (`App.vue`)                        |
+| `visual-weaver-logo.png`     | Visual Weaver mark, full size (1131px) — the master file                     |
+| `visual-weaver-logo-256.png` | The same mark resized for the UI — docs brand, catalogue, Home feature + art |
+| `favicon-32/192/512.png`     | Favicon set cropped from the KEHEM IT logo (links in `index.html`)           |
+| `apple-touch-icon.png`       | iOS home-screen icon, opaque background                                      |
+
+The docs brand takes its mark from config: set `brand.logo` to a path under `public/` and the shell
+renders the image instead of the Font Awesome tile (`icon` / `iconClass` stay as the fallback):
+
+```ts
+brand: { name: 'Visual Weaver', logo: '/visual-weaver-logo-256.png', icon: 'wand-magic-sparkles' }
+```
+
+A tool's logo is repeated wherever the tool is listed — `logo` in `ToolsPage.vue`'s `tools` array and
+in `HomePage.vue`'s `features` — rendered with `object-fit: contain` in the same square the icon
+tile used.
+
+`vercel.json` keeps the asset names out of the SPA rewrite (`/((?!assets/|favicon|apple-touch-icon|
+kehem-it-logo|visual-weaver-logo).*)`), so adding a new `public/` image means extending that list.
 
 Font Awesome 6 Pro is loaded once in `index.html` from the hosted kit
 (`https://surajit-singha-sisir.github.io/FontAwesome-6-Pro/css/all.css`). That single
