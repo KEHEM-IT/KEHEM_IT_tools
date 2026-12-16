@@ -318,22 +318,25 @@
   padding: 2.2rem clamp(1.1rem, 4vw, 3.2rem) 5rem;
 }
 
+/* The page fills the content column at every width: no measure cap, so `docs-slot`
+   (the routed page) spans 100% of what is left of the sidebar — and of the "On this
+   page" rail when it is shown. */
 .docs-page {
-  max-width: 940px;
+  max-width: none;
   min-width: 0;
 }
 
-/* `data-ke-wide` on a section inside the page: the section spans the content area and
-   the "On this page" rail steps aside for as long as it is on screen (the shell's grid
-   reads the same marker). Used by anything that needs the full width — a live editor,
-   a wide table, a gallery. Kept here, not in a tool sheet, so cascade order against the
-   shell's own padding can never flip it. */
-.docs-shell .docs-main:has([data-ke-wide]) {
-  padding-inline: clamp(1rem, 2.2vw, 2rem);
+.docs-slot {
+  width: 100%;
 }
 
-.docs-shell .docs-page:has([data-ke-wide]) {
-  max-width: none;
+/* `data-ke-wide` on a section inside the page: the "On this page" rail steps aside for
+   as long as it is on screen (the shell's grid reads the same marker) and the content
+   padding tightens. Used by anything that needs the whole width — a live editor, a wide
+   table, a gallery. Kept here, not in a tool sheet, so cascade order against the shell's
+   own padding can never flip it. */
+.docs-shell .docs-main:has([data-ke-wide]) {
+  padding-inline: clamp(1rem, 2.2vw, 2rem);
 }
 
 .docs-main > *,
@@ -408,6 +411,7 @@
 }
 
 .docs-page :is(p):not([data-ke-island] *) {
+  max-width: 78ch;
   margin: 0 0 1rem;
   font-size: 0.94rem;
   line-height: 1.72;
@@ -425,6 +429,7 @@
 
 .docs-page ul:not([class]):not([data-ke-island] *),
 .docs-page ol:not([class]):not([data-ke-island] *) {
+  max-width: 78ch;
   margin: 0 0 1.1rem;
   padding-left: 1.25rem;
   display: grid;
