@@ -62,6 +62,13 @@ Client-side routing is handled by a catch-all rewrite to `/index.html`, so deep 
 with `Cache-Control: public, max-age=31536000, immutable`; all responses get
 `X-Content-Type-Options`, `Referrer-Policy` and `X-Frame-Options`.
 
+> **Do not add `"cleanUrls": true` to `vercel.json`.** With clean URLs enabled, `/index.html`
+> stops being a servable path and 308-redirects to `/`, so a rewrite targeting `/index.html`
+> falls through to a 404 and every deep link breaks on hard load. If you ever need clean URLs,
+> change the rewrite destination to `/` at the same time. See
+> [Vercel's Vite guide](https://vercel.com/docs/frameworks/frontend/vite) and
+> [this Vercel KB entry](https://vercel.com/kb/guide/why-is-my-deployed-project-giving-404).
+
 ### Environment variables
 
 Set these in the Vercel project (Production, Preview and Development):
