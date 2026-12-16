@@ -44,3 +44,36 @@ src/
 ```
 
 The `@` alias points at `src/`. Route `meta.title` is applied to `document.title` automatically.
+
+## Deploying to Vercel
+
+The project is pre-configured for Vercel via `vercel.json`:
+
+| Setting | Value |
+| --- | --- |
+| Framework preset | Vite |
+| Install command | `npm ci` |
+| Build command | `npm run build` (`vue-tsc --build && vite build`) |
+| Output directory | `dist` |
+| Node version | 22 (`.nvmrc`) |
+
+Client-side routing is handled by a catch-all rewrite to `/index.html`, so deep links like
+`/tools` resolve to the SPA instead of a 404. Hashed assets under `/assets/*` are served
+with `Cache-Control: public, max-age=31536000, immutable`; all responses get
+`X-Content-Type-Options`, `Referrer-Policy` and `X-Frame-Options`.
+
+### Environment variables
+
+Set these in the Vercel project (Production, Preview and Development):
+
+| Name | Required | Example |
+| --- | --- | --- |
+| `VITE_APP_TITLE` | No | `KEHEM IT Tools` |
+
+Only variables prefixed with `VITE_` are exposed to the client bundle — never put secrets in them.
+
+### How deploys run
+
+The Vercel project `kehem_it_tools` is linked to `KEHEM-IT/KEHEM_IT_tools` (production branch `main`).
+Pushing to `main` produces a production deployment; pull requests get preview deployments.
+
