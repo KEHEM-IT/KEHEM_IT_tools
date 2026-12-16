@@ -56,7 +56,7 @@ import 'visual-weaver/dist/visual-weaver.css'`
       target it from your own CSS.
     </p>
     <pre><code>{{ theming }}</code></pre>
-    <div class="docs-callout is-tip">
+    <div class="ke-callout is-tip">
       <i class="fa-solid fa-lightbulb" aria-hidden="true"></i>
       <div>
         <strong>One page, two themes</strong>

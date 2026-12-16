@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import CodeTabs from '@/components/visual_weaver/CodeTabs.vue'
+import CodeTabs from '@/components/docs/CodeTabs.vue'
 import { RouterLink } from 'vue-router'
 
 const install = [
@@ -105,7 +105,7 @@ cp dist/visual-weaver.umd.js public/vendor/visual-weaver.umd.js`
       <code>VisualWeaverLite</code> global:
     </p>
     <pre><code>{{ cdnLite }}</code></pre>
-    <div class="docs-callout is-warn">
+    <div class="ke-callout is-warn">
       <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
       <div>
         <strong>Match the versions</strong>

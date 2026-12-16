@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import CodeTabs from '@/components/visual_weaver/CodeTabs.vue'
+import CodeTabs from '@/components/docs/CodeTabs.vue'
 
 const htmlPage = `<!doctype html>
 <html lang="en">
@@ -105,7 +105,7 @@ onBeforeUnmount(() => {
     <h2>4. Read and write content</h2>
     <p>Four methods cover most integrations:</p>
     <pre><code>{{ readWrite }}</code></pre>
-    <div class="docs-callout is-tip">
+    <div class="ke-callout is-tip">
       <i class="fa-solid fa-lightbulb" aria-hidden="true"></i>
       <div>
         <strong>Forms</strong>

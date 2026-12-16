@@ -1,0 +1,617 @@
+/* ==========================================================================
+   KEHEM IT Tools — base / reset
+
+   Loaded once from src/main.ts before any tool stylesheet. Everything here is
+   global and tool-agnostic: the reset, element defaults, focus ring, and the
+   primitives every surface shares (skeleton shimmer, page transitions,
+   buttons, badges, segmented bars, switches, sliders, callouts, cards).
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--ke-color-bg);
+  color: var(--ke-color-ink);
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.5rem, 4vw, 1.85rem);
+  line-height: 1.2;
+}
+
+p {
+  margin: 0 0 1rem;
+  color: var(--ke-color-muted);
+}
+
+code,
+kbd,
+pre {
+  font-family: var(--ke-font-mono);
+}
+
+code {
+  font-size: 0.9em;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ke-color-accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--ke-color-accent) 26%, transparent);
+}
+
+.ke-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   Skeleton shimmer — the loading language for the whole app.
+   Use `.sk` plus one of the size helpers; the shimmer colour follows the surface.
+   ========================================================================== */
+
+.sk {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--ke-radius-sm);
+  background: var(--ke-color-surface-3, var(--ke-color-surface-2));
+}
+
+.sk::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 45%), transparent);
+  animation: sk-shimmer 1.3s ease-in-out infinite;
+}
+
+html[data-theme='dark'] .sk::after {
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 6%), transparent);
+}
+
+.sk-line {
+  height: 12px;
+}
+.sk-title {
+  height: 26px;
+  width: 52%;
+  margin-bottom: 1rem;
+}
+.sk-sub {
+  height: 12px;
+  width: 74%;
+  margin-bottom: 1.6rem;
+}
+.sk-card {
+  height: 62px;
+  border-radius: var(--ke-radius);
+}
+
+@keyframes sk-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk::after {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   Page transitions — shared by the app chrome and every tool shell.
+   ========================================================================== */
+
+.page-enter-active,
+.page-leave-active {
+  transition:
+    opacity var(--ke-dur) var(--ke-ease),
+    transform var(--ke-dur) var(--ke-ease);
+}
+
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.page-leave-to {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter-active,
+  .page-leave-active {
+    transition-duration: 0.01ms;
+  }
+}
+
+/* ==========================================================================
+   Shared control primitives
+   Any tool can use these; they read the same tokens as the docs shell.
+   ========================================================================== */
+
+/* Button ------------------------------------------------------------------ */
+.ke-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--ke-color-line);
+  border-radius: var(--ke-radius);
+  background: var(--ke-color-surface);
+  color: var(--ke-color-ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    color var(--ke-dur-fast) ease,
+    border-color var(--ke-dur-fast) ease,
+    background var(--ke-dur-fast) ease,
+    transform var(--ke-dur-fast) ease,
+    box-shadow var(--ke-dur-fast) ease;
+}
+
+.ke-btn i {
+  font-size: 0.8rem;
+}
+
+.ke-btn:hover {
+  border-color: var(--ke-color-accent);
+  color: var(--ke-color-accent);
+  transform: translateY(-1px);
+}
+
+.ke-btn-primary {
+  border-color: transparent;
+  background: var(--ke-gradient-accent);
+  color: #fff;
+  box-shadow: 0 8px 20px -10px color-mix(in srgb, var(--ke-color-accent) 70%, transparent);
+}
+
+.ke-btn-primary:hover {
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 12px 24px -10px color-mix(in srgb, var(--ke-color-accent) 70%, transparent);
+}
+
+.ke-btn-quiet {
+  border-color: transparent;
+  background: transparent;
+  color: var(--ke-color-muted);
+}
+
+/* Small action button — the 34px row used for inline actions, tabs and toolbars. */
+.ke-btn-sm {
+  height: 34px;
+  padding: 0 0.75rem;
+  border-radius: var(--ke-radius-control);
+  font-size: 0.83rem;
+  font-weight: 550;
+  color: var(--ke-color-ink-soft);
+}
+
+.ke-btn-sm:hover {
+  border-color: color-mix(in srgb, var(--ke-color-accent) 40%, transparent);
+  background: var(--ke-color-accent-soft);
+}
+
+.ke-btn-sm.ke-btn-primary {
+  background: var(--ke-gradient-accent);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--ke-color-accent) 34%, transparent);
+}
+
+.ke-btn-sm.ke-btn-primary:hover {
+  filter: brightness(1.06);
+}
+
+/* Square icon-only button ------------------------------------------------- */
+.ke-icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--ke-color-line);
+  border-radius: var(--ke-radius-control);
+  background: var(--ke-color-surface);
+  color: var(--ke-color-ink-soft);
+  font-size: 0.85rem;
+  transition:
+    background var(--ke-dur-fast) ease,
+    color var(--ke-dur-fast) ease,
+    border-color var(--ke-dur-fast) ease;
+}
+
+.ke-icon-btn:hover {
+  color: var(--ke-color-accent);
+  border-color: color-mix(in srgb, var(--ke-color-accent) 40%, transparent);
+  background: var(--ke-color-accent-soft);
+}
+
+.ke-icon-btn[aria-pressed='true'] {
+  color: var(--ke-color-accent-ink);
+  background: var(--ke-color-accent-soft);
+  border-color: color-mix(in srgb, var(--ke-color-accent) 35%, transparent);
+}
+
+/* Badge / chip ------------------------------------------------------------ */
+.ke-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.6rem;
+  border: 1px solid var(--ke-color-line);
+  border-radius: var(--ke-radius-pill);
+  background: var(--ke-color-surface);
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: var(--ke-color-muted);
+  white-space: nowrap;
+}
+
+.ke-badge i {
+  font-size: 0.68rem;
+}
+
+.ke-badge.is-accent {
+  border-color: color-mix(in srgb, var(--ke-color-accent) 24%, transparent);
+  background: var(--ke-color-accent-soft);
+  color: var(--ke-color-accent-ink);
+}
+
+.ke-badge.is-ok {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--ke-color-ok) 16%, transparent);
+  color: var(--ke-color-ok);
+}
+
+/* Segmented bar — replaces <select> for small option sets ------------------ */
+.ke-seg {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 2px;
+  padding: 3px;
+  background: var(--ke-color-surface-2);
+  border: 1px solid var(--ke-color-line);
+  border-radius: calc(var(--ke-radius-control) + 2px);
+}
+
+.ke-seg button {
+  padding: 0.4rem 0.35rem;
+  font: inherit;
+  font-size: 0.79rem;
+  font-weight: 600;
+  color: var(--ke-color-muted);
+  background: transparent;
+  border: 0;
+  border-radius: calc(var(--ke-radius-control) - 2px);
+  transition:
+    background var(--ke-dur-fast) ease,
+    color var(--ke-dur-fast) ease,
+    box-shadow var(--ke-dur-fast) ease;
+}
+
+.ke-seg button:hover {
+  color: var(--ke-color-ink);
+}
+
+.ke-seg button[aria-pressed='true'] {
+  color: #fff;
+  background: var(--ke-gradient-accent);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--ke-color-accent) 34%, transparent);
+}
+
+/* Toggle switch ----------------------------------------------------------- */
+.ke-switches {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.ke-switch {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.32rem 0.1rem;
+  font-size: 0.82rem;
+  color: var(--ke-color-ink-soft);
+  cursor: pointer;
+  user-select: none;
+}
+
+.ke-switch input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.ke-switch-track {
+  position: relative;
+  flex: none;
+  width: 38px;
+  height: 22px;
+  border-radius: var(--ke-radius-pill);
+  background: var(--ke-color-surface-3);
+  border: 1px solid var(--ke-color-line-strong);
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.ke-switch-track span {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--ke-color-surface);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 28%);
+  transition: transform 0.18s ease;
+}
+
+.ke-switch input:checked + .ke-switch-track {
+  background: var(--ke-gradient-accent);
+  border-color: transparent;
+}
+
+.ke-switch input:checked + .ke-switch-track span {
+  transform: translateX(16px);
+}
+
+.ke-switch input:focus-visible + .ke-switch-track {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ke-color-accent) 24%, transparent);
+}
+
+/* Range slider ------------------------------------------------------------ */
+.ke-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  margin: 0.45rem 0 0.2rem;
+  border-radius: var(--ke-radius-pill);
+  background: linear-gradient(
+    90deg,
+    var(--ke-color-accent) var(--range-progress, 50%),
+    var(--ke-color-surface-3) var(--range-progress, 50%)
+  );
+  outline: none;
+}
+
+.ke-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--ke-color-surface);
+  border: 2px solid var(--ke-color-accent);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 22%);
+  cursor: pointer;
+}
+
+.ke-range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--ke-color-surface);
+  border: 2px solid var(--ke-color-accent);
+  cursor: pointer;
+}
+
+.ke-range:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ke-color-accent) 20%, transparent);
+}
+
+/* Text input -------------------------------------------------------------- */
+.ke-input {
+  width: 100%;
+  height: 34px;
+  padding: 0 0.6rem;
+  font: inherit;
+  font-size: 0.84rem;
+  color: var(--ke-color-ink);
+  background: var(--ke-color-surface-2);
+  border: 1px solid var(--ke-color-line);
+  border-radius: var(--ke-radius-control);
+  outline: none;
+  transition:
+    border-color var(--ke-dur-fast) ease,
+    box-shadow var(--ke-dur-fast) ease;
+}
+
+.ke-input::placeholder {
+  color: var(--ke-color-muted);
+}
+
+.ke-input:focus {
+  border-color: var(--ke-color-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ke-color-accent) 16%, transparent);
+}
+
+/* Callout ----------------------------------------------------------------- */
+.ke-callout {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.75rem;
+  margin: 0 0 1.2rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--ke-color-line);
+  border-left-width: 3px;
+  border-radius: var(--ke-radius);
+  background: var(--ke-color-surface);
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--ke-color-ink-soft);
+}
+
+.ke-callout > i {
+  margin-top: 0.2rem;
+  font-size: 0.92rem;
+}
+
+.ke-callout p:last-child {
+  margin-bottom: 0;
+}
+
+.ke-callout strong {
+  display: block;
+  margin-bottom: 0.15rem;
+  color: var(--ke-color-ink);
+}
+
+.ke-callout.is-info {
+  border-left-color: var(--ke-color-accent);
+  background: color-mix(in srgb, var(--ke-color-accent-soft) 55%, var(--ke-color-surface));
+}
+.ke-callout.is-info > i {
+  color: var(--ke-color-accent);
+}
+
+.ke-callout.is-tip {
+  border-left-color: var(--ke-color-ok);
+  background: color-mix(in srgb, var(--ke-color-ok-soft) 60%, var(--ke-color-surface));
+}
+.ke-callout.is-tip > i {
+  color: var(--ke-color-ok);
+}
+
+.ke-callout.is-warn {
+  border-left-color: var(--ke-color-warn);
+  background: color-mix(in srgb, var(--ke-color-warn-soft) 60%, var(--ke-color-surface));
+}
+.ke-callout.is-warn > i {
+  color: var(--ke-color-warn);
+}
+
+.ke-callout.is-danger {
+  border-left-color: var(--ke-color-danger);
+  background: color-mix(in srgb, var(--ke-color-danger-soft) 60%, var(--ke-color-surface));
+}
+.ke-callout.is-danger > i {
+  color: var(--ke-color-danger);
+}
+
+/* Card -------------------------------------------------------------------- */
+.ke-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 0.9rem;
+  margin: 0 0 1.4rem;
+  padding: 0;
+  list-style: none;
+}
+
+.ke-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1rem 1.05rem;
+  border: 1px solid var(--ke-color-line);
+  border-radius: var(--ke-radius);
+  background: var(--ke-color-surface);
+  box-shadow: var(--ke-shadow-sm);
+  text-decoration: none;
+  transition:
+    border-color 0.15s,
+    transform 0.15s,
+    box-shadow 0.15s;
+}
+
+.ke-card:hover {
+  border-color: color-mix(in srgb, var(--ke-color-accent) 45%, transparent);
+  transform: translateY(-2px);
+  box-shadow: var(--ke-shadow-md);
+}
+
+.ke-card-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-bottom: 0.35rem;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  color: var(--ke-color-accent-ink);
+  background: var(--ke-color-accent-soft);
+  border: 1px solid color-mix(in srgb, var(--ke-color-accent) 18%, transparent);
+}
+
+.ke-card strong {
+  font-size: 0.92rem;
+  color: var(--ke-color-ink);
+}
+
+.ke-card span {
+  font-size: 0.815rem;
+  line-height: 1.55;
+  color: var(--ke-color-muted);
+}
+
+/* Scrim — dims the page behind an open drawer ----------------------------- */
+.ke-scrim {
+  position: fixed;
+  inset: 0;
+  background: var(--ke-scrim);
+  backdrop-filter: blur(2px);
+  animation: ke-scrim-in 0.18s ease;
+}
+
+@keyframes ke-scrim-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.ke-scrim-leave-active {
+  transition: opacity 0.16s ease;
+}
+
+.ke-scrim-leave-to {
+  opacity: 0;
+}

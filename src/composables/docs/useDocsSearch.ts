@@ -1,11 +1,13 @@
 /**
  * Docs search: the query, the open/closed state of the results panel and the
  * keyboard shortcut (`/` or Ctrl/⌘ + K) that focuses the field.
+ *
+ * The page list is passed in, so the same composable serves every tool's docs.
  */
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
-import { DOCS_PAGES } from '@/config/visual_weaver/navigation'
+import type { DocsNavLink } from '@/config/docs'
 
-export function useDocsSearch() {
+export function useDocsSearch(pages: DocsNavLink[]) {
   const searchInput = ref<HTMLInputElement | null>(null)
   const query = ref('')
   const searchOpen = ref(false)
@@ -13,9 +15,9 @@ export function useDocsSearch() {
   const results = computed(() => {
     const term = query.value.trim().toLowerCase()
     if (!term) return []
-    return DOCS_PAGES.filter((page) =>
-      `${page.label} ${page.summary ?? ''}`.toLowerCase().includes(term),
-    ).slice(0, 7)
+    return pages
+      .filter((page) => `${page.label} ${page.summary ?? ''}`.toLowerCase().includes(term))
+      .slice(0, 7)
   })
 
   function closeSearch() {

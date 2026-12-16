@@ -3,8 +3,8 @@
  *
  * Pages write code as plain `<pre><code>{{ snippet }}</code></pre>` so the markup
  * stays readable in the source file. After the page renders, this walks the code
- * blocks that are not already handled by `CodeTabs` / `CodeBlock` / the playground
- * output and:
+ * blocks that are not already handled by `CodeTabs` / `CodeBlock` or a container
+ * marked `data-ke-code-skip`, and:
  *
  *   1. highlights the text in place with highlight.js (language auto-detected), and
  *   2. appends a copy button.
@@ -13,8 +13,11 @@
  */
 import { detectLanguage, highlightCode } from '@/utils/codeTheme'
 
-/** Containers whose code blocks style, highlight and copy themselves. */
-const SELF_DECORATED = ['.code-tabs-body', '.code-block', '.pg-output']
+/**
+ * Containers whose code blocks style, highlight and copy themselves. Tools add
+ * `data-ke-code-skip` to any other container that brings its own copy button.
+ */
+const SELF_DECORATED = ['[data-ke-code-skip]', '.code-tabs', '.code-block']
 
 function copyCode(button: HTMLElement) {
   const pre = button.closest('pre')

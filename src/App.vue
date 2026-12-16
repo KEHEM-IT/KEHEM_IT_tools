@@ -1,41 +1,23 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, ref } from 'vue'
 import { RouterLink, RouterView, useRoute, useRouter } from 'vue-router'
 import { theme, toggleTheme } from '@/composables/useTheme'
+import { useDrawer } from '@/composables/useDrawer'
 
 const route = useRoute()
 const router = useRouter()
 
-/** Visual Weaver documentation pages use their own full-bleed shell. */
-const isDocs = computed(() => String(route.name ?? '').startsWith('vw-'))
+/**
+ * Documentation routes render their own full-bleed shell. Any tool opts in by
+ * marking its routes `meta: { docsShell: true }`.
+ */
+const isDocsShell = computed(() => route.matched.some((record) => record.meta.docsShell))
 
 /* ------------------------------------------------------------- navigation */
 
-const menuOpen = ref(false)
-const menuBtnEl = ref<HTMLElement | null>(null)
-
-router.afterEach(() => {
-  menuOpen.value = false
-})
-
-/** Keep the page from scrolling behind the open menu on phones. */
-watch(menuOpen, (open) => {
-  document.body.style.overflow = open ? 'hidden' : ''
-})
-
-/**
- * Close the menu when the pointer goes down anywhere outside it: the content,
- * the footer, the header around the button. The button keeps its own click so
- * one tap flips the menu instead of closing and reopening it.
- */
-function onPointerDown(event: PointerEvent) {
-  if (!menuOpen.value) return
-  const target = event.target as Node | null
-  if (!target) return
-  if (menuBtnEl.value?.contains(target)) return
-  if (document.getElementById('app-nav')?.contains(target)) return
-  menuOpen.value = false
-}
+/* Outside-click, Escape, scroll lock and close-on-navigate all come from the
+   shared drawer composable, so the menu behaves exactly like a tool drawer. */
+const { open: menuOpen, toggleEl: menuBtnEl, close: closeMenu } = useDrawer({ panelId: 'app-nav' })
 
 /* ------------------------------------------------- loading / pending state */
 
@@ -68,28 +50,12 @@ onBeforeUnmount(() => {
 const themeLabel = computed(() =>
   theme.value === 'dark' ? 'Switch to light theme' : 'Switch to dark theme',
 )
-
-function onKey(event: KeyboardEvent) {
-  if (event.key === 'Escape' && menuOpen.value) menuOpen.value = false
-}
-
-onMounted(() => {
-  // Close the mobile menu on Escape, wherever focus happens to be.
-  window.addEventListener('keydown', onKey)
-  document.addEventListener('pointerdown', onPointerDown)
-})
-
-onBeforeUnmount(() => {
-  window.removeEventListener('keydown', onKey)
-  document.removeEventListener('pointerdown', onPointerDown)
-  document.body.style.overflow = ''
-})
 </script>
 
 <template>
   <div class="app">
-    <!-- Documentation shell -->
-    <RouterView v-if="isDocs" />
+    <!-- Tool documentation shell -->
+    <RouterView v-if="isDocsShell" />
 
     <!-- Marketing / tool shell -->
     <template v-else>
@@ -106,7 +72,7 @@ onBeforeUnmount(() => {
         <button
           ref="menuBtnEl"
           type="button"
-          class="menu-btn"
+          class="ke-icon-btn menu-btn"
           :aria-expanded="menuOpen"
           aria-controls="app-nav"
           :aria-label="menuOpen ? 'Close menu' : 'Open menu'"
@@ -130,7 +96,7 @@ onBeforeUnmount(() => {
           </a>
           <button
             type="button"
-            class="theme-btn"
+            class="ke-icon-btn theme-btn"
             :aria-label="themeLabel"
             :title="themeLabel"
             @click="toggleTheme"
@@ -148,8 +114,8 @@ onBeforeUnmount(() => {
       </div>
 
       <!-- Mobile-only scrim: dims <main> while the hamburger menu is open. -->
-      <Transition name="app-scrim">
-        <div v-if="menuOpen" class="app-scrim" aria-hidden="true" @click="menuOpen = false" />
+      <Transition name="ke-scrim">
+        <div v-if="menuOpen" class="ke-scrim app-scrim" aria-hidden="true" @click="closeMenu()" />
       </Transition>
 
       <main id="main" class="app-main">
@@ -192,7 +158,7 @@ onBeforeUnmount(() => {
   z-index: 60;
   padding: 0.5rem 0.9rem;
   border-radius: 0 0 10px 10px;
-  background: var(--color-accent);
+  background: var(--ke-color-accent);
   color: #fff;
   font-size: 0.85rem;
   font-weight: 600;
@@ -214,8 +180,8 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 1rem;
   padding: 0.7rem 1.25rem;
-  border-bottom: 1px solid var(--color-border);
-  background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+  border-bottom: 1px solid var(--ke-color-line);
+  background: color-mix(in srgb, var(--ke-color-surface) 88%, transparent);
   backdrop-filter: blur(10px);
 }
 
@@ -227,7 +193,7 @@ onBeforeUnmount(() => {
   font-weight: 700;
   font-size: 1rem;
   letter-spacing: -0.01em;
-  color: var(--color-text);
+  color: var(--ke-color-ink);
   text-decoration: none;
 }
 
@@ -238,16 +204,16 @@ onBeforeUnmount(() => {
   height: 32px;
   flex: none;
   border-radius: 9px;
-  background: linear-gradient(140deg, #2563eb, #7c3aed);
+  background: var(--ke-gradient-accent);
   color: #fff;
   font-size: 0.8rem;
-  box-shadow: 0 2px 10px rgb(37 99 235 / 30%);
+  box-shadow: var(--ke-shadow-sm);
 }
 
 .brand-text em {
   font-style: normal;
   font-weight: 500;
-  color: var(--color-muted);
+  color: var(--ke-color-muted);
 }
 
 /* --------------------------------------------------------------------- nav */
@@ -266,7 +232,7 @@ onBeforeUnmount(() => {
   border-radius: 9px;
   font-size: 0.88rem;
   font-weight: 600;
-  color: var(--color-muted);
+  color: var(--ke-color-muted);
   text-decoration: none;
   transition:
     color 0.15s ease,
@@ -278,25 +244,19 @@ onBeforeUnmount(() => {
 }
 
 .nav > a:hover {
-  color: var(--color-text);
-  background: var(--color-surface-2);
+  color: var(--ke-color-ink);
+  background: var(--ke-color-surface-2);
 }
 
 .nav > a.router-link-exact-active {
-  color: var(--color-accent);
-  background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+  color: var(--ke-color-accent);
+  background: color-mix(in srgb, var(--ke-color-accent) 12%, transparent);
 }
 
 .theme-btn {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
   margin-left: 0.25rem;
-  border: 1px solid var(--color-border);
-  border-radius: 9px;
-  background: var(--color-surface-2);
-  color: var(--color-text);
+  background: var(--ke-color-surface-2);
+  color: var(--ke-color-ink);
   transition:
     color 0.15s ease,
     border-color 0.15s ease,
@@ -304,20 +264,13 @@ onBeforeUnmount(() => {
 }
 
 .theme-btn:hover {
-  border-color: color-mix(in srgb, var(--color-accent) 45%, transparent);
-  color: var(--color-accent);
   transform: rotate(-12deg);
 }
 
 .menu-btn {
   display: none;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border: 1px solid var(--color-border);
-  border-radius: 9px;
-  background: var(--color-surface-2);
-  color: var(--color-text);
+  background: var(--ke-color-surface-2);
+  color: var(--ke-color-ink);
 }
 
 /* ------------------------------------------------------------ route progress */
@@ -333,7 +286,7 @@ onBeforeUnmount(() => {
   position: absolute;
   inset: 0 auto 0 0;
   width: 0;
-  background: linear-gradient(90deg, #2563eb, #7c3aed);
+  background: var(--ke-gradient-accent);
   opacity: 0;
   transition: opacity 0.15s ease;
 }
@@ -360,33 +313,7 @@ onBeforeUnmount(() => {
    open, and the menu button / dropdown only exist below 720px, so this can never
    appear on desktop. Sits under the header (z-index 40) so the menu stays bright. */
 .app-scrim {
-  position: fixed;
-  inset: 0;
   z-index: 30;
-  background: rgb(2 6 23 / 55%);
-  backdrop-filter: blur(2px);
-  animation: app-scrim-in 0.18s ease;
-}
-
-html[data-theme='dark'] .app-scrim {
-  background: rgb(0 0 0 / 62%);
-}
-
-@keyframes app-scrim-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-.app-scrim-leave-active {
-  transition: opacity 0.16s ease;
-}
-
-.app-scrim-leave-to {
-  opacity: 0;
 }
 
 @media (min-width: 721px) {
@@ -412,18 +339,18 @@ html[data-theme='dark'] .app-scrim {
   justify-content: center;
   gap: 0.5rem;
   padding: 1.25rem;
-  border-top: 1px solid var(--color-border);
+  border-top: 1px solid var(--ke-color-line);
   font-size: 0.82rem;
-  color: var(--color-muted);
+  color: var(--ke-color-muted);
 }
 
 .app-footer a {
-  color: var(--color-muted);
+  color: var(--ke-color-muted);
   text-decoration: none;
 }
 
 .app-footer a:hover {
-  color: var(--color-accent);
+  color: var(--ke-color-accent);
 }
 
 .app-footer .dot {
@@ -450,10 +377,10 @@ html[data-theme='dark'] .app-scrim {
     align-items: stretch;
     gap: 0.2rem;
     padding: 0.6rem;
-    border: 1px solid var(--color-border);
+    border: 1px solid var(--ke-color-line);
     border-radius: 14px;
-    background: var(--color-surface);
-    box-shadow: 0 18px 40px -20px rgb(15 23 42 / 45%);
+    background: var(--ke-color-surface);
+    box-shadow: var(--ke-shadow-lg);
     transform-origin: top center;
     opacity: 0;
     visibility: hidden;

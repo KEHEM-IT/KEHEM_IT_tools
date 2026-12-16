@@ -1,0 +1,1053 @@
+/* ==========================================================================
+   KEHEM IT Tools — documentation shell
+
+   Shared docs design system: topbar, sidebar, page typography, code surfaces,
+   callouts, cards, the "on this page" rail and the page-transition classes.
+   Loaded once from src/main.ts, so every tool that renders the docs shell
+   inherits it. Tool-specific overrides live in styles/<tool>/theme.css and are
+   loaded only on that tool's routes.
+
+   Every colour, shadow and radius is the shared --ke-* token from tokens.css,
+   so the shell and the app chrome always move together.
+   ========================================================================== */
+
+/* ---------------------------------------------------------------- tokens */
+
+/* The shell only adds its own type and colour scheme; every colour, shadow and
+   radius comes from the shared tokens in styles/tokens.css. */
+.docs-root {
+  font-family: var(--ke-font-sans);
+  color: var(--ke-color-ink);
+  background: var(--ke-color-bg);
+}
+
+/* ---------------------------------------------------------------- layout */
+
+.docs-root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(
+      1200px 500px at 85% -10%,
+      color-mix(in srgb, var(--ke-color-accent) 12%, transparent),
+      transparent 70%
+    ),
+    var(--ke-color-bg);
+}
+
+.docs-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: var(--ke-topbar-h);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 1.25rem;
+  background: color-mix(in srgb, var(--ke-color-surface) 86%, transparent);
+  backdrop-filter: blur(14px) saturate(140%);
+  border-bottom: 1px solid var(--ke-color-line);
+}
+
+.docs-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+  font-size: 0.98rem;
+  letter-spacing: -0.01em;
+  color: var(--ke-color-ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.docs-brand-mark {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  color: #fff;
+  font-size: 0.88rem;
+  background: linear-gradient(140deg, var(--ke-color-accent), var(--ke-color-accent-2));
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--ke-color-accent) 40%, transparent);
+}
+
+.docs-brand small {
+  font-weight: 500;
+  font-size: 0.72rem;
+  padding: 0.12rem 0.4rem;
+  border-radius: 999px;
+  color: var(--ke-color-accent-ink);
+  background: var(--ke-color-accent-soft);
+  border: 1px solid color-mix(in srgb, var(--ke-color-accent) 22%, transparent);
+}
+
+.docs-topbar-spacer {
+  flex: 1;
+}
+
+.docs-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: min(320px, 34vw);
+}
+
+.docs-search i {
+  position: absolute;
+  left: 0.7rem;
+  font-size: 0.8rem;
+  color: var(--ke-color-muted);
+  pointer-events: none;
+}
+
+.docs-search input {
+  width: 100%;
+  height: 34px;
+  padding: 0 2.6rem 0 2rem;
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--ke-color-ink);
+  background: var(--ke-color-surface-2);
+  border: 1px solid var(--ke-color-line);
+  border-radius: 9px;
+  outline: none;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s,
+    background 0.15s;
+}
+
+.docs-search input::placeholder {
+  color: var(--ke-color-muted);
+}
+
+.docs-search input:focus {
+  background: var(--ke-color-surface);
+  border-color: var(--ke-color-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ke-color-accent) 18%, transparent);
+}
+
+.docs-search kbd {
+  position: absolute;
+  right: 0.45rem;
+  padding: 0.08rem 0.36rem;
+  font-family: var(--ke-font-mono);
+  font-size: 0.68rem;
+  color: var(--ke-color-muted);
+  background: var(--ke-color-surface);
+  border: 1px solid var(--ke-color-line-strong);
+  border-radius: 5px;
+}
+
+.docs-search-results {
+  position: absolute;
+  top: calc(100% + 0.45rem);
+  left: 0;
+  right: 0;
+  max-height: 60vh;
+  overflow: auto;
+  padding: 0.35rem;
+  background: var(--ke-color-surface);
+  border: 1px solid var(--ke-color-line);
+  border-radius: var(--ke-radius);
+  box-shadow: var(--ke-shadow-lg);
+}
+
+.docs-search-results a {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0.6rem;
+  border-radius: 8px;
+  color: var(--ke-color-ink);
+  text-decoration: none;
+  font-size: 0.86rem;
+}
+
+.docs-search-results a:hover,
+.docs-search-results a:focus-visible {
+  background: var(--ke-color-accent-soft);
+  outline: none;
+}
+
+.docs-search-results i {
+  color: var(--ke-color-accent);
+  font-size: 0.8rem;
+  width: 1rem;
+  text-align: center;
+}
+.docs-search-results small {
+  display: block;
+  color: var(--ke-color-muted);
+  font-size: 0.74rem;
+}
+
+.docs-nav-toggle {
+  display: none;
+}
+
+/*
+ * Mobile drawer scrim. The element is only rendered while the drawer is open and the
+ * drawer itself only exists below 860px, so this stays a mobile-only overlay. It sits
+ * above <main> but below the drawer (z-index 45) and the topbar (40).
+ */
+.docs-scrim {
+  z-index: 35;
+}
+
+/* Above the drawer breakpoint the drawer is in normal flow, so nothing to dim. */
+@media (min-width: 861px) {
+  .docs-scrim {
+    display: none;
+  }
+}
+
+.docs-shell {
+  flex: 1;
+  display: grid;
+  grid-template-columns: var(--ke-sidebar-w) minmax(0, 1fr);
+  align-items: start;
+}
+
+/* --------------------------------------------------------------- sidebar */
+
+.docs-sidebar {
+  position: sticky;
+  top: var(--ke-topbar-h);
+  height: calc(100vh - var(--ke-topbar-h));
+  overflow-y: auto;
+  padding: 1.4rem 0.9rem 3rem 1.4rem;
+  border-right: 1px solid var(--ke-color-line);
+  scrollbar-width: thin;
+}
+
+.docs-sidebar::-webkit-scrollbar {
+  width: 8px;
+}
+.docs-sidebar::-webkit-scrollbar-thumb {
+  background: var(--ke-color-line-strong);
+  border-radius: 999px;
+}
+
+.docs-group {
+  margin-bottom: 1.5rem;
+}
+
+.docs-group-title {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.5rem 0.55rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ke-color-muted);
+}
+
+.docs-group-title i {
+  font-size: 0.72rem;
+}
+
+.docs-group ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.docs-group a {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.44rem 0.6rem;
+  font-size: 0.88rem;
+  color: var(--ke-color-ink-soft);
+  text-decoration: none;
+  border-radius: 8px;
+  border-left: 2px solid transparent;
+  transition:
+    background 0.14s,
+    color 0.14s,
+    border-color 0.14s;
+}
+
+.docs-group a i {
+  width: 1rem;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--ke-color-muted);
+  transition: color 0.14s;
+}
+
+.docs-group a:hover {
+  background: var(--ke-color-surface-2);
+  color: var(--ke-color-ink);
+}
+.docs-group a:hover i {
+  color: var(--ke-color-accent);
+}
+
+.docs-search-empty {
+  margin: 0;
+  padding: 0.55rem 0.65rem;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--ke-color-muted);
+}
+
+.docs-group a.router-link-exact-active {
+  color: var(--ke-color-accent-ink);
+  background: var(--ke-color-accent-soft);
+  border-left-color: var(--ke-color-accent);
+  font-weight: 600;
+}
+
+.docs-group a.router-link-exact-active i {
+  color: var(--ke-color-accent);
+}
+
+/* ------------------------------------------------------------------ main */
+
+.docs-main {
+  min-width: 0;
+  padding: 2.2rem clamp(1.1rem, 4vw, 3.2rem) 5rem;
+}
+
+.docs-page {
+  max-width: 940px;
+  min-width: 0;
+}
+
+.docs-main > *,
+.docs-slot,
+.docs-skeleton {
+  min-width: 0;
+}
+
+.docs-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.78rem;
+  color: var(--ke-color-muted);
+}
+
+.docs-breadcrumb a {
+  color: var(--ke-color-muted);
+  text-decoration: none;
+}
+.docs-breadcrumb a:hover {
+  color: var(--ke-color-accent);
+}
+.docs-breadcrumb i {
+  font-size: 0.6rem;
+}
+
+.docs-eyebrow {
+  margin: 0 0 0.5rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ke-color-accent);
+}
+
+.docs-page h1 {
+  margin: 0 0 0.7rem;
+  font-size: clamp(1.7rem, 3.4vw, 2.35rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--ke-color-ink);
+}
+
+.docs-lead {
+  margin: 0 0 1.8rem;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: var(--ke-color-muted);
+}
+
+.docs-page :is(h2):not([data-ke-island] *) {
+  margin: 2.4rem 0 0.9rem;
+  padding-top: 0.2rem;
+  font-size: 1.32rem;
+  letter-spacing: -0.015em;
+  color: var(--ke-color-ink);
+  scroll-margin-top: calc(var(--ke-topbar-h) + 1rem);
+}
+
+.docs-page h2:first-of-type {
+  margin-top: 1.6rem;
+}
+
+.docs-page :is(h3):not([data-ke-island] *) {
+  margin: 1.7rem 0 0.6rem;
+  font-size: 1.02rem;
+  font-weight: 650;
+  color: var(--ke-color-ink);
+  scroll-margin-top: calc(var(--ke-topbar-h) + 1rem);
+}
+
+.docs-page :is(p):not([data-ke-island] *) {
+  margin: 0 0 1rem;
+  font-size: 0.94rem;
+  line-height: 1.72;
+  color: var(--ke-color-ink-soft);
+}
+
+.docs-page :is(a):not([data-ke-island] *) {
+  color: var(--ke-color-accent-ink);
+  text-decoration-color: color-mix(in srgb, var(--ke-color-accent) 45%, transparent);
+  text-underline-offset: 2px;
+}
+.docs-page a:hover {
+  text-decoration-color: currentColor;
+}
+
+.docs-page ul:not([class]):not([data-ke-island] *),
+.docs-page ol:not([class]):not([data-ke-island] *) {
+  margin: 0 0 1.1rem;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: var(--ke-color-ink-soft);
+}
+
+.docs-page li::marker {
+  color: var(--ke-color-accent);
+}
+
+.docs-page :is(hr):not([data-ke-island] *) {
+  margin: 2.2rem 0;
+  border: 0;
+  border-top: 1px solid var(--ke-color-line);
+}
+
+.docs-page code:not(pre code):not([data-ke-island] *) {
+  padding: 0.12em 0.36em;
+  font-family: var(--ke-font-mono);
+  font-size: 0.86em;
+  color: var(--ke-color-accent-ink);
+  background: var(--ke-color-accent-soft);
+  border: 1px solid color-mix(in srgb, var(--ke-color-accent) 16%, transparent);
+  border-radius: 5px;
+  white-space: nowrap;
+}
+
+.docs-page :is(kbd):not([data-ke-island] *) {
+  display: inline-block;
+  padding: 0.08em 0.4em;
+  font-family: var(--ke-font-mono);
+  font-size: 0.8em;
+  color: var(--ke-color-ink);
+  background: var(--ke-color-surface-2);
+  border: 1px solid var(--ke-color-line-strong);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+}
+
+.docs-page :is(strong):not([data-ke-island] *) {
+  color: var(--ke-color-ink);
+  font-weight: 650;
+}
+
+/* Prose margins stop at shared component surfaces: a callout or a card keeps its
+   own padding, so its last block never adds trailing space. */
+.docs-page .ke-callout > :last-child,
+.docs-page .ke-callout > * > :last-child {
+  margin-bottom: 0;
+}
+
+/* --------------------------------------------------------- page chrome */
+
+.docs-anchor {
+  margin-left: 0.45rem;
+  font-size: 0.72em;
+  color: var(--ke-color-muted);
+  opacity: 0;
+  transition:
+    opacity 0.14s,
+    color 0.14s;
+  text-decoration: none;
+}
+
+h2:hover .docs-anchor,
+h3:hover .docs-anchor,
+.docs-anchor:focus-visible {
+  opacity: 1;
+}
+
+.docs-anchor:hover {
+  color: var(--ke-color-accent);
+}
+
+.docs-prevnext {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-top: 3rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--ke-color-line);
+}
+
+.docs-prevnext a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--ke-color-line);
+  border-radius: var(--ke-radius);
+  background: var(--ke-color-surface);
+  text-decoration: none;
+  color: var(--ke-color-ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+  box-shadow: var(--ke-shadow-sm);
+  transition:
+    border-color 0.15s,
+    transform 0.15s,
+    box-shadow 0.15s;
+}
+
+.docs-prevnext a:hover {
+  border-color: color-mix(in srgb, var(--ke-color-accent) 45%, transparent);
+  transform: translateY(-1px);
+  box-shadow: var(--ke-shadow-md);
+}
+
+.docs-prevnext small {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ke-color-muted);
+}
+
+.docs-prevnext .is-next {
+  text-align: right;
+  align-items: flex-end;
+}
+.docs-prevnext .is-next small i,
+.docs-prevnext small i {
+  font-size: 0.66rem;
+}
+
+/* ------------------------------------------------------------ code tabs */
+
+.code-tabs {
+  margin: 0 0 1.2rem;
+  border-radius: var(--ke-radius);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--ke-color-code-bg) 60%, var(--ke-color-line));
+  box-shadow: var(--ke-shadow-sm);
+}
+
+.code-tabs-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 0.3rem 0.35rem 0;
+  background: var(--ke-color-code-head);
+}
+
+.code-tabs-head button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.4rem 0.72rem 0.45rem;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 550;
+  color: var(--ke-color-code-muted);
+  background: transparent;
+  border: 0;
+  border-radius: 7px 7px 0 0;
+  transition:
+    color 0.14s,
+    background 0.14s;
+}
+
+.code-tabs-head button i {
+  font-size: 0.72rem;
+}
+.code-tabs-head button:hover {
+  color: var(--ke-color-code-ink);
+}
+
+.code-tabs-head button[aria-selected='true'] {
+  color: #fff;
+  background: var(--ke-color-code-bg);
+}
+
+.code-tabs-body {
+  background: var(--ke-color-code-bg);
+}
+
+/* The editor's own stylesheet is separate; code tabs always look like code. */
+.code-tabs-body pre {
+  margin: 0;
+  padding: 1rem 1.1rem;
+  overflow-x: auto;
+  font-family: var(--ke-font-mono);
+  font-size: 0.83rem;
+  line-height: 1.68;
+  color: var(--ke-color-code-ink);
+  background: var(--ke-color-code-bg);
+}
+
+/* ------------------------------------------------------------ code block */
+
+.docs-page :is(pre):not([data-ke-island] *) {
+  position: relative;
+  margin: 0 0 1.2rem;
+  padding: 1rem 1.1rem;
+  overflow-x: auto;
+  background: var(--ke-color-code-bg);
+  border-radius: var(--ke-radius);
+  box-shadow: var(--ke-shadow-sm);
+  scrollbar-width: thin;
+  font-family: var(--ke-font-mono);
+  font-size: 0.83rem;
+  line-height: 1.68;
+  color: var(--ke-color-code-ink);
+  scroll-margin-top: calc(var(--ke-topbar-h) + 1rem);
+}
+
+.docs-page .code-tabs-body pre {
+  margin: 0;
+  padding: 1rem 1.1rem;
+  border-radius: 0;
+  box-shadow: none;
+}
+.code-tabs-body pre {
+  margin: 0;
+  padding: 1rem 1.1rem;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.docs-page pre code {
+  font-family: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  white-space: pre;
+}
+
+.copy-btn {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.55rem;
+  font-family: var(--ke-font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--ke-color-code-muted);
+  background: color-mix(in srgb, var(--ke-color-code-head) 90%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ke-color-code-ink) 14%, transparent);
+  border-radius: 7px;
+  opacity: 0;
+  transition:
+    opacity 0.15s,
+    color 0.15s,
+    border-color 0.15s;
+}
+
+.docs-page pre:hover .copy-btn,
+.copy-btn:focus-visible {
+  opacity: 1;
+}
+
+/* Touch devices never hover, so the affordance stays visible there. */
+@media (hover: none) {
+  .copy-btn {
+    opacity: 0.85;
+  }
+}
+
+.copy-btn:hover {
+  color: #fff;
+  border-color: color-mix(in srgb, var(--ke-color-code-ink) 40%, transparent);
+}
+.copy-btn.is-copied {
+  color: #6ee7a8;
+  border-color: color-mix(in srgb, #6ee7a8 45%, transparent);
+}
+
+/* ---------------------------------------------------------------- tables */
+
+.docs-table-wrap {
+  margin: 0 0 1.2rem;
+  overflow-x: auto;
+  border: 1px solid var(--ke-color-line);
+  border-radius: var(--ke-radius);
+  background: var(--ke-color-surface);
+  box-shadow: var(--ke-shadow-sm);
+}
+
+.docs-page :is(table):not([data-ke-island] *) {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+.docs-page thead :is(th):not([data-ke-island] *) {
+  padding: 0.62rem 0.85rem;
+  text-align: left;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ke-color-muted);
+  background: var(--ke-color-surface-2);
+  border-bottom: 1px solid var(--ke-color-line);
+  white-space: nowrap;
+}
+
+.docs-page tbody :is(td):not([data-ke-island] *) {
+  padding: 0.62rem 0.85rem;
+  vertical-align: top;
+  color: var(--ke-color-ink-soft);
+  border-bottom: 1px solid var(--ke-color-line);
+  line-height: 1.6;
+}
+
+.docs-page tbody tr:last-child :is(td) {
+  border-bottom: 0;
+}
+.docs-page tbody tr:hover :is(td) {
+  background: color-mix(in srgb, var(--ke-color-accent-soft) 45%, transparent);
+}
+
+/* ------------------------------------------------------------ home page */
+
+.docs-hero {
+  position: relative;
+  overflow: hidden;
+  margin: 0 0 2rem;
+  padding: clamp(1.6rem, 4vw, 2.6rem);
+  border: 1px solid var(--ke-color-line);
+  border-radius: var(--ke-radius-lg);
+  background:
+    radial-gradient(
+      700px 260px at 88% -20%,
+      color-mix(in srgb, var(--ke-color-accent-2) 22%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      600px 300px at 5% 0%,
+      color-mix(in srgb, var(--ke-color-accent) 16%, transparent),
+      transparent 70%
+    ),
+    var(--ke-color-surface);
+  box-shadow: var(--ke-shadow-md);
+}
+
+.docs-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.9rem;
+  padding: 0.22rem 0.6rem;
+  font-size: 0.73rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  color: var(--ke-color-accent-ink);
+  background: var(--ke-color-accent-soft);
+  border: 1px solid color-mix(in srgb, var(--ke-color-accent) 24%, transparent);
+  border-radius: 999px;
+}
+
+.docs-hero h1 {
+  font-size: clamp(1.95rem, 4.4vw, 2.85rem);
+  margin-bottom: 0.75rem;
+}
+
+.docs-hero .docs-lead {
+  max-width: 60ch;
+  font-size: 1.04rem;
+  margin-bottom: 1.4rem;
+}
+
+.docs-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.6rem;
+}
+
+.docs-hero-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 0.75rem;
+  padding-top: 1.3rem;
+  border-top: 1px solid var(--ke-color-line);
+}
+
+.docs-hero-stats div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+.docs-hero-stats strong {
+  font-size: 1.12rem;
+  color: var(--ke-color-ink);
+  letter-spacing: -0.01em;
+}
+.docs-hero-stats span {
+  font-size: 0.76rem;
+  color: var(--ke-color-muted);
+}
+
+/* -------------------------------------------------------------- responsive */
+
+@media (max-width: 960px) {
+  .docs-search {
+    width: 180px;
+  }
+  .docs-search kbd {
+    display: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .docs-nav-toggle {
+    display: inline-grid;
+  }
+  .docs-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .docs-sidebar {
+    position: fixed;
+    inset: var(--ke-topbar-h) auto 0 0;
+    width: min(84vw, 320px);
+    z-index: 45;
+    background: var(--ke-color-surface);
+    border-right: 1px solid var(--ke-color-line);
+    box-shadow: var(--ke-shadow-lg);
+    transform: translateX(-102%);
+    transition: transform 0.2s ease;
+    padding-top: 1.1rem;
+  }
+  .docs-sidebar.is-open {
+    transform: translateX(0);
+  }
+  .docs-main {
+    padding: 1.6rem 1.05rem 4rem;
+  }
+  .docs-prevnext {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .docs-prevnext .is-next {
+    text-align: left;
+    align-items: flex-start;
+  }
+  .docs-hero {
+    padding: 1.5rem 1.2rem;
+  }
+  .docs-search {
+    width: 150px;
+  }
+}
+
+@media (max-width: 760px) {
+  /* Let wide reference tables scroll sideways instead of crushing their columns. */
+  .docs-page :is(table):not([data-ke-island] *) {
+    min-width: 520px;
+  }
+  .docs-page tbody :is(td):not([data-ke-island] *) {
+    white-space: normal;
+  }
+  .docs-page tbody :is(td):not([data-ke-island] *) code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .docs-table-wrap {
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+@media (max-width: 560px) {
+  .docs-brand small {
+    display: none;
+  }
+  .docs-search {
+    display: none;
+  }
+  .docs-topbar {
+    gap: 0.4rem;
+    padding: 0 0.7rem;
+  }
+  .docs-topbar > a.ke-icon-btn {
+    display: none;
+  }
+  .docs-topbar .ke-btn-sm {
+    padding: 0 0.6rem;
+  }
+  .docs-brand {
+    gap: 0.45rem;
+  }
+  .docs-hero-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .docs-root *,
+  .docs-root *::before,
+  .docs-root *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================================================
+   Syntax highlighting (highlight.js token classes)
+   Code surfaces are dark in both themes, so one palette serves both.
+   ========================================================================== */
+
+.docs-root {
+  --hl-comment: #737d99;
+  --hl-keyword: #c792ea;
+  --hl-string: #a5d6a7;
+  --hl-number: #ffab70;
+  --hl-title: #82aaff;
+  --hl-attr: #f78c6c;
+  --hl-builtin: #7fdbca;
+  --hl-operator: #89ddff;
+  --hl-punct: #8b94ab;
+  --hl-delete: #ff7d95;
+  --hl-insert: #a5d6a7;
+}
+
+.docs-root .hljs {
+  color: var(--ke-color-code-ink);
+  background: transparent;
+}
+
+.docs-root .hljs-comment,
+.docs-root .hljs-quote {
+  color: var(--hl-comment);
+  font-style: italic;
+}
+
+.docs-root .hljs-keyword,
+.docs-root .hljs-selector-tag,
+.docs-root .hljs-literal,
+.docs-root .hljs-section,
+.docs-root .hljs-doctag,
+.docs-root .hljs-type {
+  color: var(--hl-keyword);
+}
+
+.docs-root .hljs-string,
+.docs-root .hljs-regexp,
+.docs-root .hljs-addition,
+.docs-root .hljs-attribute,
+.docs-root .hljs-meta .hljs-string {
+  color: var(--hl-string);
+}
+
+.docs-root .hljs-number,
+.docs-root .hljs-symbol,
+.docs-root .hljs-bullet,
+.docs-root .hljs-link {
+  color: var(--hl-number);
+}
+
+.docs-root .hljs-title,
+.docs-root .hljs-title.function_,
+.docs-root .hljs-title.class_,
+.docs-root .hljs-name {
+  color: var(--hl-title);
+}
+
+.docs-root .hljs-attr,
+.docs-root .hljs-selector-attr,
+.docs-root .hljs-selector-class,
+.docs-root .hljs-selector-id,
+.docs-root .hljs-selector-pseudo {
+  color: var(--hl-attr);
+}
+
+.docs-root .hljs-built_in,
+.docs-root .hljs-variable.language_,
+.docs-root .hljs-property {
+  color: var(--hl-builtin);
+}
+
+.docs-root .hljs-meta,
+.docs-root .hljs-tag {
+  color: var(--hl-punct);
+}
+
+.docs-root .hljs-operator,
+.docs-root .hljs-punctuation {
+  color: var(--hl-operator);
+}
+
+.docs-root .hljs-deletion {
+  color: var(--hl-delete);
+}
+
+.docs-root .hljs-params,
+.docs-root .hljs-variable,
+.docs-root .hljs-template-variable {
+  color: #d6dcea;
+}
+
+/* ------------------------------------------------------ extra references */
+
+.docs-page-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.4rem;
+  padding-top: 1.3rem;
+  border-top: 1px solid var(--ke-color-line);
+}
+
+.docs-foot-btn {
+  height: auto;
+  padding: 0.36rem 0.7rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ke-color-ink-soft);
+}
+
+.docs-foot-btn i {
+  font-size: 0.74rem;
+}
+
+.docs-foot-version {
+  margin-left: auto;
+  font-size: 0.75rem;
+  color: var(--ke-color-muted);
+}
+
+.docs-prevnext-gap {
+  display: block;
+}
+
+@media (max-width: 560px) {
+  .docs-page-foot {
+    gap: 0.4rem;
+  }
+  .docs-foot-version {
+    margin-left: 0;
+    width: 100%;
+  }
+}

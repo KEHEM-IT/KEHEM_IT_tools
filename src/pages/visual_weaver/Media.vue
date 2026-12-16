@@ -178,7 +178,7 @@ app.post('/api/images', protectUpload, (req, res) => {
       <code>onImageUpload(file, editor)</code>. It takes precedence over the endpoint option.
     </p>
     <pre><code>{{ callback }}</code></pre>
-    <div class="docs-callout is-danger">
+    <div class="ke-callout is-danger">
       <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
       <div>
         <strong>Protect the endpoint</strong>

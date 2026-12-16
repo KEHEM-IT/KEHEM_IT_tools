@@ -8,6 +8,11 @@ declare module 'vue-router' {
     title?: string
     /** Marks the route as requiring an authenticated session. */
     requiresAuth?: boolean
+    /**
+     * Route renders inside a documentation shell and takes the full viewport
+     * instead of the site header and footer. Set on the shell's parent route.
+     */
+    docsShell?: boolean
   }
 }
 
@@ -28,6 +33,7 @@ export const routes: RouteRecordRaw[] = [
     /* ------------------------------------------------------ Visual Weaver docs */
     path: '/tools/visual-weaver',
     component: () => import('@/components/visual_weaver/DocsLayout.vue'),
+    meta: { docsShell: true },
     children: [
       {
         path: '',

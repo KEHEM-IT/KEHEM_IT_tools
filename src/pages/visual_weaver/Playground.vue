@@ -52,7 +52,7 @@ const {
     </p>
   </header>
 
-  <section class="pg-section">
+  <section class="pg-section" data-ke-wide>
     <div class="pg">
       <div class="pg-stage">
         <div class="pg-stage-head">
@@ -76,30 +76,30 @@ const {
           </span>
         </div>
 
-        <div ref="mountEl" class="pg-mount" />
+        <div ref="mountEl" class="pg-mount" data-ke-island />
 
         <div class="pg-stage-foot">
-          <button type="button" class="docs-link-btn" @click="reset">
+          <button type="button" class="ke-btn ke-btn-sm" @click="reset">
             <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
             Reset content
           </button>
-          <button type="button" class="docs-link-btn" @click="clearAll">
+          <button type="button" class="ke-btn ke-btn-sm" @click="clearAll">
             <i class="fa-solid fa-eraser" aria-hidden="true"></i>
             Empty it
           </button>
-          <button type="button" class="docs-link-btn" @click="focus">
+          <button type="button" class="ke-btn ke-btn-sm" @click="focus">
             <i class="fa-solid fa-arrow-pointer" aria-hidden="true"></i>
             Focus
           </button>
         </div>
       </div>
 
-      <div class="pg-panel">
+      <div class="pg-panel" data-ke-toc-skip>
         <h3>Build</h3>
 
         <div class="pg-field">
           <span class="pg-label" id="pg-variant-label">Variant</span>
-          <div class="pg-seg" role="group" aria-labelledby="pg-variant-label">
+          <div class="ke-seg" role="group" aria-labelledby="pg-variant-label">
             <button type="button" :aria-pressed="variant === 'full'" @click="variant = 'full'">
               Full
             </button>
@@ -111,7 +111,7 @@ const {
 
         <div class="pg-field">
           <span class="pg-label" id="pg-mode-label">Toolbar mode</span>
-          <div class="pg-seg pg-seg-3" role="group" aria-labelledby="pg-mode-label">
+          <div class="ke-seg" role="group" aria-labelledby="pg-mode-label">
             <button type="button" :aria-pressed="mode === 'both'" @click="setToolbarMode('both')">
               Both
             </button>
@@ -130,23 +130,23 @@ const {
 
         <div class="pg-field">
           <span class="pg-label">Toolbars</span>
-          <div class="pg-switches">
-            <label class="pg-toggle">
+          <div class="ke-switches">
+            <label class="ke-switch">
               <span>Top toolbar</span>
               <input v-model="topToolbar" type="checkbox" role="switch" />
-              <span class="pg-toggle-track" aria-hidden="true"><span /></span>
+              <span class="ke-switch-track" aria-hidden="true"><span /></span>
             </label>
-            <label class="pg-toggle">
+            <label class="ke-switch">
               <span>Floating toolbar</span>
               <input v-model="floatingToolbar" type="checkbox" role="switch" />
-              <span class="pg-toggle-track" aria-hidden="true"><span /></span>
+              <span class="ke-switch-track" aria-hidden="true"><span /></span>
             </label>
           </div>
         </div>
 
         <div class="pg-field">
           <span class="pg-label" id="pg-theme-label">Editor theme</span>
-          <div class="pg-seg pg-seg-3" role="group" aria-labelledby="pg-theme-label">
+          <div class="ke-seg" role="group" aria-labelledby="pg-theme-label">
             <button
               type="button"
               :aria-pressed="editorTheme === 'auto'"
@@ -179,7 +179,7 @@ const {
           <input
             id="pg-height"
             v-model.number="height"
-            class="pg-range"
+            class="ke-range"
             type="range"
             min="180"
             max="640"
@@ -189,45 +189,45 @@ const {
 
         <div class="pg-field">
           <label for="pg-placeholder" class="pg-label">Placeholder</label>
-          <input id="pg-placeholder" v-model="placeholder" type="text" />
+          <input id="pg-placeholder" v-model="placeholder" class="ke-input" type="text" />
         </div>
 
         <h3>Switches</h3>
-        <div class="pg-switches">
-          <label class="pg-toggle">
+        <div class="ke-switches">
+          <label class="ke-switch">
             <span>Read only</span>
             <input v-model="readonly" type="checkbox" role="switch" />
-            <span class="pg-toggle-track" aria-hidden="true"><span /></span>
+            <span class="ke-switch-track" aria-hidden="true"><span /></span>
           </label>
-          <label class="pg-toggle">
+          <label class="ke-switch">
             <span>Word count</span>
             <input v-model="wordCount" type="checkbox" role="switch" />
-            <span class="pg-toggle-track" aria-hidden="true"><span /></span>
+            <span class="ke-switch-track" aria-hidden="true"><span /></span>
           </label>
-          <label class="pg-toggle">
+          <label class="ke-switch">
             <span>Code view</span>
             <input v-model="codeView" type="checkbox" role="switch" />
-            <span class="pg-toggle-track" aria-hidden="true"><span /></span>
+            <span class="ke-switch-track" aria-hidden="true"><span /></span>
           </label>
-          <label class="pg-toggle">
+          <label class="ke-switch">
             <span>Fullscreen</span>
             <input v-model="fullscreen" type="checkbox" role="switch" />
-            <span class="pg-toggle-track" aria-hidden="true"><span /></span>
+            <span class="ke-switch-track" aria-hidden="true"><span /></span>
           </label>
-          <label class="pg-toggle">
+          <label class="ke-switch">
             <span>Object controls</span>
             <input v-model="objectControls" type="checkbox" role="switch" />
-            <span class="pg-toggle-track" aria-hidden="true"><span /></span>
+            <span class="ke-switch-track" aria-hidden="true"><span /></span>
           </label>
-          <label class="pg-toggle">
+          <label class="ke-switch">
             <span>Resize grip</span>
             <input v-model="resize" type="checkbox" role="switch" />
-            <span class="pg-toggle-track" aria-hidden="true"><span /></span>
+            <span class="ke-switch-track" aria-hidden="true"><span /></span>
           </label>
-          <label class="pg-toggle">
+          <label class="ke-switch">
             <span>Math (KaTeX)</span>
             <input v-model="math" type="checkbox" role="switch" />
-            <span class="pg-toggle-track" aria-hidden="true"><span /></span>
+            <span class="ke-switch-track" aria-hidden="true"><span /></span>
           </label>
         </div>
 
@@ -252,7 +252,7 @@ const {
       </div>
     </div>
 
-    <div class="pg-output">
+    <div class="pg-output" data-ke-toc-skip data-ke-code-skip>
       <div class="pg-output-head">
         <div class="pg-tabs" role="tablist" aria-label="Playground output">
           <button
@@ -283,7 +283,7 @@ const {
             Options
           </button>
         </div>
-        <button type="button" class="docs-link-btn pg-copy" @click="copyHtml">
+        <button type="button" class="ke-btn ke-btn-sm pg-copy" @click="copyHtml">
           <i :class="copied ? 'fa-solid fa-check' : 'fa-regular fa-copy'" aria-hidden="true"></i>
           {{ copied ? 'Copied' : 'Copy' }}
         </button>

@@ -11,19 +11,18 @@ export interface TocItem {
 }
 
 /**
- * Headings inside the live editor, its options panel, previews, code samples and
- * callout cards are content, not page structure — they stay out of the rail.
+ * Headings inside an embedded editor island, its options panel, previews, code
+ * samples and callout/card surfaces are content, not page structure — they stay
+ * out of the rail. Tools mark their own panels with `data-ke-toc-skip`.
  */
 const EXCLUDED = [
-  '.pg-mount',
-  '.pg-panel',
-  '.pg-preview',
-  '.pg-output',
+  '[data-ke-toc-skip]',
+  '[data-ke-island]',
   '.code-tabs',
   'pre',
-  '.docs-cards',
-  '.docs-callout',
-  '.docs-card',
+  '.ke-cards',
+  '.ke-callout',
+  '.ke-card',
 ].join(', ')
 
 function slugify(text: string) {

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import CodeTabs from '@/components/visual_weaver/CodeTabs.vue'
+import CodeTabs from '@/components/docs/CodeTabs.vue'
 
 const modes = `new VisualWeaver('#article', {
   mode: 'both',          // 'top' | 'floating' | 'both'
@@ -74,7 +74,7 @@ const liteTools = `new VisualWeaverLite('#article', {
       <code>floatingToolbar</code> is a flat array. Pass an empty array to hide a toolbar entirely.
     </p>
     <pre><code>{{ modes }}</code></pre>
-    <div class="docs-callout is-info">
+    <div class="ke-callout is-info">
       <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
       <div>
         <strong>Layout is not a permission</strong>
@@ -112,7 +112,7 @@ const liteTools = `new VisualWeaverLite('#article', {
       These options are read per instance. To change the selection after mounting, save the HTML and
       recreate the editor with the new options.
     </p>
-    <div class="docs-callout is-warn">
+    <div class="ke-callout is-warn">
       <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
       <div>
         <strong>Not an HTML filter</strong>

@@ -59,7 +59,7 @@ const markup = `<!-- inline citation -->
     <h2>Output structure</h2>
     <p>The saved HTML keeps the two-way links so readers can jump in both directions:</p>
     <pre><code>{{ markup }}</code></pre>
-    <div class="docs-callout is-warn">
+    <div class="ke-callout is-warn">
       <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
       <div>
         <strong>Do not strip ids or fragments</strong>

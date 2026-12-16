@@ -47,59 +47,53 @@ Adding a documentation page:
 3. Add an entry to `src/config/visual_weaver/navigation.ts` — the sidebar, overview cards, search
    and previous/next links all read from that array.
 
-Headings inside `.visual-weaver`, `.pg-mount` and `.docs-callout` are ignored by the on-this-page
-rail automatically.
+Headings inside `data-ke-island`, `data-ke-toc-skip`, `.code-tabs` and `.ke-callout` are ignored by
+the on-this-page rail automatically. Pages use the shared primitives (`.ke-cards`/`.ke-card`,
+`.ke-callout`, `.ke-btn`) so they pick up any token change for free.
 
 ## Structure
 
-Feature folders are per tool, so a second tool never collides with Visual Weaver's files. Each
-tool gets the same five folders — `pages/`, `components/`, `composables/`, `config/` and
-`styles/` — named after it in `snake_case`.
+The design system is shared; tools only add their own content on top.
 
 ```
 src/
-  main.ts                                  # App bootstrap: creates app, installs router, mounts
+  main.ts                                  # loads tokens.css → base.css → docs.css, then mounts
   App.vue                                  # Two shells: plain app chrome, or the full-bleed docs shell
   router/index.ts                          # Route table + document title hook
-  pages/
-    HomePage.vue                           # /
-    ToolsPage.vue                          # /tools
-    NotFoundPage.vue                       # catch-all
-    visual_weaver/
-      index.ts                             # { 'vw-*': () => import('./Page.vue') } — the page registry
-      Overview.vue                         # /tools/visual-weaver
-      Install.vue
-      QuickStart.vue
-      Playground.vue                       # Live editor wired to a settings panel
-      Toolbars.vue   Settings.vue   Api.vue   Math.vue
-      Media.vue      Citations.vue  Lite.vue  Styling.vue
-      Frameworks.vue Wordpress.vue  Python.vue
-      Security.vue   Troubleshooting.vue  Changelog.vue
-  components/
-    layout/
-      SkeletonHome.vue                     # Loading placeholders for the app chrome pages
-      SkeletonTools.vue
-    visual_weaver/
-      DocsLayout.vue                       # Docs shell: topbar, sidebar, search, TOC, prev/next
-      CodeTabs.vue                         # Accessible tabbed code block with a copy button
-      CodeBlock.vue                        # Highlighted block with a copy button
-  composables/
-    useTheme.ts                            # Global light/dark theme (shared by every page)
-    visual_weaver/
-      useVisualWeaverPlayground.ts         # Playground state: options, rebuild vs setOptions, snippet
-      useDocsSearch.ts                     # Search query, results, `/` and Ctrl+K shortcut
-      useDocsDrawer.ts                     # Mobile sidebar drawer: open state, scrim, scroll lock
-      useDocsToc.ts                        # "On this page" rail via IntersectionObserver
-      useDocsPagination.ts                 # Prev/next links + transition direction
-      useDocsCode.ts                       # Highlight + copy button injection for plain <pre>
-  config/
-    visual_weaver/
-      navigation.ts                        # Single source of truth for the docs navigation
   styles/
-    main.css                               # Global tokens, skeletons, page transitions
-    visual_weaver/
-      theme.css                            # Docs shell design system (shared by all 18 pages)
-      playground.css                       # Playground-only layout (imported by Playground.vue)
+    tokens.css                             # THE design tokens (--ke-*): colour, elevation, radius, type, motion
+    base.css                               # Reset, focus ring, skeletons, page transitions, control primitives
+    docs.css                               # Shared docs shell: topbar, sidebar, prose, code, tables, TOC
+    <tool>/                                # Tool-only overrides, loaded on that tool's routes
+      theme.css                            #   e.g. styles/visual_weaver/theme.css
+      playground.css                       #   e.g. styles/visual_weaver/playground.css
+  components/
+    docs/                                  # Tool-agnostic docs building blocks
+      DocsShell.vue                        #   Topbar, sidebar, search, TOC, prev/next, skeleton swaps
+      CodeTabs.vue                         #   Accessible tabbed code block with a copy button
+      CodeBlock.vue                        #   Highlighted block with a copy button
+    layout/                                # Loading placeholders for the app chrome pages
+      SkeletonHome.vue   SkeletonTools.vue
+    <tool>/                                # Tool-only components
+      DocsLayout.vue                       #   Wraps DocsShell with this tool's config
+  composables/
+    useTheme.ts                            # Global light/dark theme
+    useDrawer.ts                           # Drawer/menu behaviour: outside click, Escape, scroll lock
+    docs/                                  # Tool-agnostic docs composables
+      useDocsSearch.ts   useDocsDrawer.ts  useDocsToc.ts
+      useDocsPagination.ts   useDocsCode.ts
+    <tool>/                                # Tool-only composables
+      useVisualWeaverPlayground.ts
+  config/
+    docs.ts                                # DocsShellConfig type + flattenNav()
+    <tool>/                                # Tool-only config
+      navigation.ts                        #   sidebar tree (single source of truth)
+      docs.ts                              #   brand, breadcrumb, CTA, source link, version
+  pages/
+    HomePage.vue  ToolsPage.vue  NotFoundPage.vue
+    <tool>/                                # Tool pages + page registry
+      index.ts                             #   { 'vw-*': () => import('./Page.vue') }
+      Overview.vue  Install.vue  …         #   18 Visual Weaver pages
   utils/
     icons.ts                               # Font Awesome brand/solid/regular class resolver
     codeTheme.ts                           # highlight.js registration + language detection
@@ -107,35 +101,59 @@ src/
 
 ### Adding another tool
 
-Say the next tool is a JSON formatter. Create the same five folders and register it:
+A new tool inherits the whole design system for free: load nothing, write no tokens.
 
-```
-src/pages/JsonFormatterPage.vue            or  src/pages/visual_weaver/… for a docs tool
-src/pages/json_formatter/index.ts          # page registry
-src/components/json_formatter/             # tool-specific components
-src/composables/json_formatter/            # tool-specific composables
-src/config/json_formatter/navigation.ts    # sidebar entries (if it has docs)
-src/styles/json_formatter/theme.css        # tool-specific styles
+1. **Pages** — `src/pages/<tool>/` with an `index.ts` registry (`{ 'ab-page': () => import('./Page.vue') }`).
+2. **Docs** (optional) — `src/config/<tool>/navigation.ts` (sidebar tree) and
+   `src/config/<tool>/docs.ts` (`DocsShellConfig`: brand, breadcrumb, CTA, source, version), then a
+   one-file `src/components/<tool>/DocsLayout.vue`:
+
+```vue
+<script setup lang="ts">
+import DocsShell from '@/components/docs/DocsShell.vue'
+import { jsonFormatterDocs } from '@/config/json_formatter/docs'
+import '@/styles/json_formatter/theme.css'
+</script>
+
+<template>
+  <DocsShell :config="jsonFormatterDocs" />
+</template>
 ```
 
-Then add a `tools` entry in `src/pages/ToolsPage.vue` and the route in `src/router/index.ts` — a
-plain tool is a single route, a documented tool can mount its own `DocsLayout`-style shell with
-the shared docs composables (`useDocsSearch`, `useDocsDrawer`, `useDocsToc`, `useDocsPagination`,
-`useDocsCode`) pointed at its own `config/<tool>/navigation.ts`.
+3. **Routes** — mount that layout as a parent route with `meta: { docsShell: true }`; the app chrome
+   steps aside automatically. Mark it in `src/pages/ToolsPage.vue`.
+4. **Styles** — only what is genuinely new goes in `src/styles/<tool>/`. Anything reusable belongs
+   in `base.css` (primitives) or `docs.css` (shell).
+
+### Design system
+
+| Layer       | File                | What it gives you                                                                                                                                                                                                                                                                                          |
+| ----------- | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Tokens      | `styles/tokens.css` | `--ke-color-*`, `--ke-shadow-*`, `--ke-radius-*`, `--ke-font-*`, `--ke-dur`, `--ke-ease`, `--ke-topbar-h`, `--ke-sidebar-w`, `--ke-scrim`. Light + dark in one place, keyed off `<html data-theme>`                                                                                                        |
+| Primitives  | `styles/base.css`   | `.ke-btn` (`-primary`, `-quiet`, `-sm`), `.ke-icon-btn`, `.ke-badge`, `.ke-seg`, `.ke-switch` + `.ke-switch-track`, `.ke-range`, `.ke-input`, `.ke-callout` (`is-info/-tip/-warn/-danger`), `.ke-cards` + `.ke-card` + `.ke-card-icon`, `.ke-scrim`, `.ke-sr-only`, `.sk` skeletons, `.page-*` transitions |
+| Docs shell  | `styles/docs.css`   | Everything the docs pages use: `.docs-topbar`, `.docs-sidebar`, `.docs-page` prose (guarded for embedded editors), `.code-tabs` / `.copy-btn`, `.docs-table-wrap`, `.docs-prevnext`, `.docs-page-foot`, hljs palette                                                                                       |
+| Components  | `components/docs/`  | `DocsShell.vue`, `CodeTabs.vue`, `CodeBlock.vue`                                                                                                                                                                                                                                                           |
+| Composables | `composables/`      | `useTheme`, `useDrawer`, and `docs/useDocs{Search,Drawer,Toc,Pagination,Code}`                                                                                                                                                                                                                             |
+| Config      | `config/docs.ts`    | `DocsShellConfig`, `flattenNav()`                                                                                                                                                                                                                                                                          |
+
+To restyle the whole site (including every future tool) change a token in `tokens.css` — nothing else
+needs touching.
+
+### Opting out of the docs shell's defaults
+
+Any element inside `.docs-page` keeps its own styling when marked `data-ke-island`; prose rules
+(`h2`, `p`, `pre`, `table`, `code`, links) skip it and its subtree, so an embedded editor, widget or
+preview is never restyled by the docs typography. `data-ke-toc-skip` keeps a panel's headings out of
+the "On this page" rail, `data-ke-wide` drops the rail column for a full-width page, and
+`data-ke-code-skip` tells the highlighter a container brings its own copy button.
 
 ### Icons
 
 Font Awesome 6 Pro is loaded once in `index.html` from the hosted kit
 (`https://surajit-singha-sisir.github.io/FontAwesome-6-Pro/css/all.css`). That single
 stylesheet bundles the solid, regular, light, thin, duotone, sharp and brand families, so no
-other Font Awesome stylesheet is needed. Icons are referenced as
-`<i class="fa-solid fa-<name>">`.
-
-### Docs styling rule
-
-`src/styles/visual_weaver/theme.css` guards its typography with `:not(.visual-weaver *)` so the documentation's
-`h2`, `p`, `pre`, `table` and link styles never leak into the mounted editor or its content.
-When adding a rule for a bare element inside `.docs-page`, add the same guard.
+other Font Awesome stylesheet is needed. Use `iconClass('npm')` from `src/utils/icons.ts` — brand
+logos need `fa-brands`, everything else is `fa-solid`.
 
 ## Adding a route
 

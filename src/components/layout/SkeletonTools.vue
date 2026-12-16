@@ -27,9 +27,9 @@
   align-items: center;
   gap: 0.9rem;
   padding: 1rem 1.1rem;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--ke-color-line);
   border-radius: 0.9rem;
-  background: var(--color-surface);
+  background: var(--ke-color-surface);
 }
 
 .sk-tool-icon {

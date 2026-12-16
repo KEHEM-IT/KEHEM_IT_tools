@@ -95,17 +95,17 @@ onMounted(() => {
   gap: 0.45rem;
   margin: 0 0 0.7rem;
   padding: 0.26rem 0.68rem;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--ke-color-line);
   border-radius: 999px;
-  background: var(--color-surface);
+  background: var(--ke-color-surface);
   font-size: 0.77rem;
   font-weight: 600;
-  color: var(--color-muted);
+  color: var(--ke-color-muted);
 }
 
 .tools-eyebrow i {
   font-size: 0.72rem;
-  color: var(--color-accent);
+  color: var(--ke-color-accent);
 }
 
 .tools-lead {
@@ -128,10 +128,10 @@ onMounted(() => {
   align-items: center;
   gap: 0.95rem;
   padding: 1rem 1.1rem;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--ke-color-line);
   border-radius: 0.9rem;
-  background: var(--color-surface);
-  color: var(--color-text);
+  background: var(--ke-color-surface);
+  color: var(--ke-color-ink);
   text-decoration: none;
   transition:
     border-color 0.15s ease,
@@ -140,9 +140,9 @@ onMounted(() => {
 }
 
 .tool-card:hover {
-  border-color: color-mix(in srgb, var(--color-accent) 48%, transparent);
+  border-color: color-mix(in srgb, var(--ke-color-accent) 48%, transparent);
   transform: translateY(-2px);
-  box-shadow: 0 16px 34px -24px rgb(15 23 42 / 45%);
+  box-shadow: var(--ke-shadow-md);
 }
 
 .tool-icon {
@@ -152,8 +152,8 @@ onMounted(() => {
   height: 42px;
   flex: none;
   border-radius: 0.7rem;
-  background: color-mix(in srgb, var(--color-accent) 14%, transparent);
-  color: var(--color-accent);
+  background: color-mix(in srgb, var(--ke-color-accent) 14%, transparent);
+  color: var(--ke-color-accent);
   font-size: 0.95rem;
 }
 
@@ -181,19 +181,15 @@ onMounted(() => {
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  background: color-mix(in srgb, #10b981 16%, transparent);
-  color: #059669;
-}
-
-html[data-theme='dark'] .tool-status {
-  color: #34d399;
+  background: color-mix(in srgb, var(--ke-color-ok) 16%, transparent);
+  color: var(--ke-color-ok);
 }
 
 .tool-body small {
   display: block;
   font-size: 0.85rem;
   line-height: 1.55;
-  color: var(--color-muted);
+  color: var(--ke-color-muted);
 }
 
 .tool-tags {
@@ -205,25 +201,25 @@ html[data-theme='dark'] .tool-status {
 
 .tool-tags span {
   padding: 0.1rem 0.45rem;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--ke-color-line);
   border-radius: 999px;
-  background: var(--color-surface-2);
+  background: var(--ke-color-surface-2);
   font-size: 0.68rem;
   font-weight: 600;
-  color: var(--color-muted);
+  color: var(--ke-color-muted);
 }
 
 .tool-go {
   margin-left: auto;
   font-size: 0.8rem;
-  color: var(--color-muted);
+  color: var(--ke-color-muted);
   transition:
     transform 0.15s ease,
     color 0.15s ease;
 }
 
 .tool-card:hover .tool-go {
-  color: var(--color-accent);
+  color: var(--ke-color-accent);
   transform: translateX(3px);
 }
 

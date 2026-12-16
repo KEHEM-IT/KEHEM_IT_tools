@@ -198,7 +198,7 @@ const releases: Release[] = [
     <div
       v-for="release in releases"
       :key="release.version"
-      class="docs-callout"
+      class="ke-callout"
       :class="release.current ? 'is-info' : ''"
       style="display: block"
     >
@@ -212,7 +212,7 @@ const releases: Release[] = [
         "
       >
         <strong style="font-size: 1.02rem">v{{ release.version }}</strong>
-        <span style="font-size: 0.8rem; color: var(--docs-muted)">{{ release.date }}</span>
+        <span style="font-size: 0.8rem; color: var(--ke-color-muted)">{{ release.date }}</span>
         <span
           v-if="release.current"
           style="
@@ -220,7 +220,7 @@ const releases: Release[] = [
             font-weight: 700;
             letter-spacing: 0.04em;
             text-transform: uppercase;
-            color: var(--docs-accent-ink);
+            color: var(--ke-color-accent-ink);
           "
         >
           Current

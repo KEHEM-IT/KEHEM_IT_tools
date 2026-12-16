@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
-import CodeTabs from '@/components/visual_weaver/CodeTabs.vue'
+import CodeTabs from '@/components/docs/CodeTabs.vue'
 
 const basic = [
   {
@@ -53,43 +53,41 @@ const editor = new VisualWeaver('#article', {
 
   <section>
     <h2>What you get</h2>
-    <div class="docs-cards">
-      <div class="docs-card">
-        <span class="docs-card-icon"><i class="fa-solid fa-toolbox" aria-hidden="true"></i></span>
+    <div class="ke-cards">
+      <div class="ke-card">
+        <span class="ke-card-icon"><i class="fa-solid fa-toolbox" aria-hidden="true"></i></span>
         <strong>Two toolbars</strong>
         <span
           >A classic toolbar above the content, a compact toolbar that follows the selection, or
           both.</span
         >
       </div>
-      <div class="docs-card">
-        <span class="docs-card-icon"><i class="fa-solid fa-code" aria-hidden="true"></i></span>
+      <div class="ke-card">
+        <span class="ke-card-icon"><i class="fa-solid fa-code" aria-hidden="true"></i></span>
         <strong>HTML in, HTML out</strong>
         <span
           >Initial content is passed in as HTML and the current document is read back with
           <code>getValue()</code>.</span
         >
       </div>
-      <div class="docs-card">
-        <span class="docs-card-icon"><i class="fa-solid fa-cube" aria-hidden="true"></i></span>
+      <div class="ke-card">
+        <span class="ke-card-icon"><i class="fa-solid fa-cube" aria-hidden="true"></i></span>
         <strong>Zero dependencies</strong>
         <span
           >Plain TypeScript, CSS and inline SVG icons. KaTeX is optional and only loaded when math
           is enabled.</span
         >
       </div>
-      <div class="docs-card">
-        <span class="docs-card-icon"
-          ><i class="fa-solid fa-table-cells" aria-hidden="true"></i
-        ></span>
+      <div class="ke-card">
+        <span class="ke-card-icon"><i class="fa-solid fa-table-cells" aria-hidden="true"></i></span>
         <strong>Media and tables</strong>
         <span
           >Resizable images, video embeds with previews, tables with row and column controls and
           image captions.</span
         >
       </div>
-      <div class="docs-card">
-        <span class="docs-card-icon"
+      <div class="ke-card">
+        <span class="ke-card-icon"
           ><i class="fa-solid fa-square-root-variable" aria-hidden="true"></i
         ></span>
         <strong>Optional math</strong>
@@ -98,8 +96,8 @@ const editor = new VisualWeaver('#article', {
           an annotation.</span
         >
       </div>
-      <div class="docs-card">
-        <span class="docs-card-icon"
+      <div class="ke-card">
+        <span class="ke-card-icon"
           ><i class="fa-solid fa-brackets-curly" aria-hidden="true"></i
         ></span>
         <strong>Typed API</strong>
@@ -151,7 +149,7 @@ const editor = new VisualWeaver('#article', {
       <code>editor.getValue()</code> returns the current HTML, <code>getText()</code> returns plain
       text and <code>setValue(html)</code> replaces the content.
     </p>
-    <div class="docs-callout is-info">
+    <div class="ke-callout is-info">
       <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
       <div>
         <strong>Next step</strong>

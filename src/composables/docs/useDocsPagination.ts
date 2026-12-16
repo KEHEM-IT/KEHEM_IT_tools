@@ -1,33 +1,33 @@
 /**
  * Previous / next guide links and the direction of the page transition, derived
- * from the navigation config so the two always agree.
+ * from the flattened navigation list so the two always agree.
+ *
+ * The page list is passed in, so the same composable serves every tool's docs.
  */
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { DOCS_PAGES } from '@/config/visual_weaver/navigation'
+import type { DocsNavLink } from '@/config/docs'
 
 export type TransitionName = 'docs-forward' | 'docs-back'
 
-export function useDocsPagination() {
+export function useDocsPagination(pages: DocsNavLink[]) {
   const route = useRoute()
   const router = useRouter()
 
-  const pageIndex = computed(() => DOCS_PAGES.findIndex((page) => page.name === route.name))
+  const pageIndex = computed(() => pages.findIndex((page) => page.name === route.name))
 
-  const prevPage = computed(() =>
-    pageIndex.value > 0 ? DOCS_PAGES[pageIndex.value - 1] : undefined,
-  )
+  const prevPage = computed(() => (pageIndex.value > 0 ? pages[pageIndex.value - 1] : undefined))
 
   const nextPage = computed(() =>
-    pageIndex.value >= 0 && pageIndex.value < DOCS_PAGES.length - 1
-      ? DOCS_PAGES[pageIndex.value + 1]
+    pageIndex.value >= 0 && pageIndex.value < pages.length - 1
+      ? pages[pageIndex.value + 1]
       : undefined,
   )
 
   /** Index of the guide a path resolves to, or -1 when it is not a docs page. */
   function indexOfPath(path: string): number {
     const name = router.resolve(path).name
-    return DOCS_PAGES.findIndex((page) => page.name === name)
+    return pages.findIndex((page) => page.name === name)
   }
 
   /**

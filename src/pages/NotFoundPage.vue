@@ -11,15 +11,15 @@ import { RouterLink } from 'vue-router'
       mistyped.
     </p>
     <div class="nf-actions">
-      <RouterLink class="nf-btn nf-btn-primary" :to="{ name: 'home' }">
+      <RouterLink class="ke-btn ke-btn-primary nf-btn" :to="{ name: 'home' }">
         <i class="fa-solid fa-house" aria-hidden="true"></i>
         Go home
       </RouterLink>
-      <RouterLink class="nf-btn" :to="{ name: 'tools' }">
+      <RouterLink class="ke-btn nf-btn" :to="{ name: 'tools' }">
         <i class="fa-solid fa-toolbox" aria-hidden="true"></i>
         Browse tools
       </RouterLink>
-      <RouterLink class="nf-btn" :to="{ name: 'vw-overview' }">
+      <RouterLink class="ke-btn nf-btn" :to="{ name: 'vw-overview' }">
         <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
         Visual Weaver docs
       </RouterLink>
@@ -42,7 +42,7 @@ import { RouterLink } from 'vue-router'
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.04em;
-  background: linear-gradient(140deg, #2563eb, #7c3aed);
+  background: var(--ke-gradient-accent);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -65,45 +65,6 @@ import { RouterLink } from 'vue-router'
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.55rem;
-}
-
-.nf-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.58rem 0.95rem;
-  border: 1px solid var(--color-border);
-  border-radius: 10px;
-  background: var(--color-surface);
-  color: var(--color-text);
-  font-size: 0.88rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition:
-    color 0.15s ease,
-    border-color 0.15s ease,
-    transform 0.15s ease;
-}
-
-.nf-btn i {
-  font-size: 0.8rem;
-}
-
-.nf-btn:hover {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
-  transform: translateY(-1px);
-}
-
-.nf-btn-primary {
-  border-color: transparent;
-  background: linear-gradient(140deg, #2563eb, #7c3aed);
-  color: #fff;
-}
-
-.nf-btn-primary:hover {
-  color: #fff;
-  box-shadow: 0 6px 18px -6px rgb(37 99 235 / 55%);
 }
 
 @media (max-width: 480px) {

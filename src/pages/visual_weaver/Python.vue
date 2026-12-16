@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import CodeTabs from '@/components/visual_weaver/CodeTabs.vue'
+import CodeTabs from '@/components/docs/CodeTabs.vue'
 
 const flask = `"""
 VisualWeaver with Flask.
@@ -102,7 +102,7 @@ cp dist/visual-weaver.umd.js  static/visual-weaver.umd.js`
     <h2>Copy the static assets</h2>
     <p>Both frameworks serve the editor's CSS and JavaScript as static files.</p>
     <pre><code>{{ assets }}</code></pre>
-    <div class="docs-callout is-info">
+    <div class="ke-callout is-info">
       <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
       <div>
         <strong>No bundler needed</strong>
@@ -140,7 +140,7 @@ cp dist/visual-weaver.umd.js  static/visual-weaver.umd.js`
 
   <section>
     <h2>Handling the submitted HTML</h2>
-    <div class="docs-callout is-danger">
+    <div class="ke-callout is-danger">
       <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
       <div>
         <strong>Sanitize on the server</strong>

@@ -28,7 +28,7 @@ clean = bleach.clean(submitted_html, tags=ALLOWED_TAGS, attributes=ALLOWED_ATTRS
 
   <section>
     <h2>The editor is not a security boundary</h2>
-    <div class="docs-callout is-danger">
+    <div class="ke-callout is-danger">
       <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
       <div>
         <strong>Sanitize on the server before storing or rendering</strong>

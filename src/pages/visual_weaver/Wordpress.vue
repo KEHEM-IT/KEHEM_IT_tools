@@ -155,7 +155,7 @@ update_post_meta( get_the_ID(), 'weave_content', $content );`
       flags so the inline script stays safe.
     </p>
     <pre><code>{{ plugin }}</code></pre>
-    <div class="docs-callout is-tip">
+    <div class="ke-callout is-tip">
       <i class="fa-solid fa-lightbulb" aria-hidden="true"></i>
       <div>
         <strong>Multiple editors</strong>
@@ -174,7 +174,7 @@ update_post_meta( get_the_ID(), 'weave_content', $content );`
       with <code>wp_kses_post</code> before storing.
     </p>
     <pre><code>{{ themeUse }}</code></pre>
-    <div class="docs-callout is-warn">
+    <div class="ke-callout is-warn">
       <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
       <div>
         <strong>Sanitize on save</strong>

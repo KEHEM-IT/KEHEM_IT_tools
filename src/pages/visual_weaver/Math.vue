@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import CodeTabs from '@/components/visual_weaver/CodeTabs.vue'
+import CodeTabs from '@/components/docs/CodeTabs.vue'
 
 const cdnMath = `<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/KEHEM-IT/Visual-Weaver@v1.3.3/cdn/visual-weaver.css">
 <textarea id="editor"></textarea>
@@ -57,7 +57,7 @@ const latex = `\\frac{\\partial f}{\\partial x} = \\sum_{k=1}^{n} \\sqrt{x_k}
         { label: 'npm', icon: 'npm', code: npmMath },
       ]"
     />
-    <div class="docs-callout is-info">
+    <div class="ke-callout is-info">
       <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
       <div>
         <strong>Try it first</strong>
@@ -123,7 +123,7 @@ const latex = `\\frac{\\partial f}{\\partial x} = \\sum_{k=1}^{n} \\sqrt{x_k}
       larger expressions.
     </p>
     <pre><code>{{ latex }}</code></pre>
-    <div class="docs-callout is-tip">
+    <div class="ke-callout is-tip">
       <i class="fa-solid fa-lightbulb" aria-hidden="true"></i>
       <div>
         <strong>Live updates</strong>
@@ -186,7 +186,7 @@ const latex = `\\frac{\\partial f}{\\partial x} = \\sum_{k=1}^{n} \\sqrt{x_k}
       the annotation. Modern browsers render that without KaTeX or Visual Weaver at all. Older
       WebViews and HTML consumers without MathML support may not.
     </p>
-    <div class="docs-callout is-warn">
+    <div class="ke-callout is-warn">
       <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
       <div>
         <strong>Sanitizing math</strong>

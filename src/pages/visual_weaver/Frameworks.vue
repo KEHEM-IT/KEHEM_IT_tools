@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import CodeTabs from '@/components/visual_weaver/CodeTabs.vue'
+import CodeTabs from '@/components/docs/CodeTabs.vue'
 
 const vueWrapper = `<!-- components/VisualWeaver.vue -->
 <\script setup lang="ts">
@@ -169,7 +169,7 @@ document.querySelector('#read').onclick = () => {
 
   <section>
     <h2>The one rule</h2>
-    <div class="docs-callout is-info">
+    <div class="ke-callout is-info">
       <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
       <div>
         <strong>Mount first, then construct</strong>

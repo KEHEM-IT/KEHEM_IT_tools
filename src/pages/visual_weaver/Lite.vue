@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import CodeTabs from '@/components/visual_weaver/CodeTabs.vue'
+import CodeTabs from '@/components/docs/CodeTabs.vue'
 
 const cdnLite = `<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/KEHEM-IT/Visual-Weaver@v1.3.3/cdn/visual-weaver-lite.css">
 <textarea id="article" name="article"></textarea>
@@ -38,28 +38,24 @@ editor.destroy()`
 
   <section>
     <h2>What Lite includes</h2>
-    <div class="docs-cards">
-      <div class="docs-card">
-        <span class="docs-card-icon"
-          ><i class="fa-solid fa-rotate-left" aria-hidden="true"></i
-        ></span>
+    <div class="ke-cards">
+      <div class="ke-card">
+        <span class="ke-card-icon"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i></span>
         <strong>History</strong>
         <span>Undo and redo.</span>
       </div>
-      <div class="docs-card">
-        <span class="docs-card-icon"><i class="fa-solid fa-bold" aria-hidden="true"></i></span>
+      <div class="ke-card">
+        <span class="ke-card-icon"><i class="fa-solid fa-bold" aria-hidden="true"></i></span>
         <strong>Character formatting</strong>
         <span>Bold, italic, underline, subscript, superscript and clear formatting.</span>
       </div>
-      <div class="docs-card">
-        <span class="docs-card-icon"><i class="fa-solid fa-list-ul" aria-hidden="true"></i></span>
+      <div class="ke-card">
+        <span class="ke-card-icon"><i class="fa-solid fa-list-ul" aria-hidden="true"></i></span>
         <strong>Lists and links</strong>
         <span>Bulleted and numbered lists, plus link insertion.</span>
       </div>
-      <div class="docs-card">
-        <span class="docs-card-icon"
-          ><i class="fa-solid fa-quote-left" aria-hidden="true"></i
-        ></span>
+      <div class="ke-card">
+        <span class="ke-card-icon"><i class="fa-solid fa-quote-left" aria-hidden="true"></i></span>
         <strong>Citations</strong>
         <span>Linked superscript references and the generated references list.</span>
       </div>
@@ -80,7 +76,7 @@ editor.destroy()`
         { label: 'Full bundle', icon: 'layer-group', code: variant },
       ]"
     />
-    <div class="docs-callout is-info">
+    <div class="ke-callout is-info">
       <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
       <div>
         <strong>Size versus features</strong>

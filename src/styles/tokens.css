@@ -1,0 +1,123 @@
+/* ==========================================================================
+   KEHEM IT Tools — design tokens
+
+   One token set for every surface in the app: the app chrome (home, tools, 404)
+   and the documentation shells all read these. Theme is driven by
+   <html data-theme="light|dark">, set before first paint in index.html and kept
+   in sync by src/composables/useTheme.ts.
+
+   Every stylesheet in the app — app chrome, docs shell, tool pages — reads
+   these tokens, so a new tool inherits the whole look by loading this file.
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------ palette (light) */
+  --ke-color-bg: #f7f8fb;
+  --ke-color-surface: #ffffff;
+  --ke-color-surface-2: #f1f3f9;
+  --ke-color-surface-3: #e9ecf4;
+  --ke-color-ink: #0d1220;
+  --ke-color-ink-soft: #3b4358;
+  --ke-color-muted: #626b80;
+  --ke-color-line: #e3e6ef;
+  --ke-color-line-strong: #cfd4e2;
+  --ke-color-accent: #3d5afe;
+  --ke-color-accent-soft: #e8ecff;
+  --ke-color-accent-ink: #1b2fa8;
+  --ke-color-accent-2: #8b5cf6;
+  --ke-color-accent-2-soft: #f1ebff;
+  --ke-color-ok: #0f8a5f;
+  --ke-color-ok-soft: #e3f6ee;
+  --ke-color-warn: #a45b00;
+  --ke-color-warn-soft: #fdf1dd;
+  --ke-color-danger: #c22f4a;
+  --ke-color-danger-soft: #fdeaee;
+
+  /* code surfaces stay dark in both themes */
+  --ke-color-code-bg: #0e1322;
+  --ke-color-code-head: #161c2f;
+  --ke-color-code-ink: #e6eaf5;
+  --ke-color-code-muted: #8b94ab;
+
+  /* gradients */
+  --ke-gradient-accent: linear-gradient(140deg, var(--ke-color-accent), var(--ke-color-accent-2));
+  --ke-gradient-text: linear-gradient(
+    120deg,
+    var(--ke-color-accent),
+    var(--ke-color-accent-2) 65%,
+    #db2777
+  );
+
+  /* ---------------------------------------------------------------- elevation */
+  --ke-shadow-sm: 0 1px 2px rgb(13 18 32 / 6%), 0 1px 3px rgb(13 18 32 / 4%);
+  --ke-shadow-md: 0 4px 10px rgb(13 18 32 / 6%), 0 12px 32px rgb(13 18 32 / 6%);
+  --ke-shadow-lg: 0 10px 24px rgb(13 18 32 / 8%), 0 32px 80px rgb(13 18 32 / 10%);
+
+  /* ------------------------------------------------------------------- shape */
+  --ke-radius-sm: 8px;
+  --ke-radius: 12px;
+  --ke-radius-lg: 18px;
+  --ke-radius-pill: 999px;
+  --ke-radius-control: 9px;
+
+  /* --------------------------------------------------------------- typography */
+  --ke-font-sans:
+    'Inter var', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
+  --ke-font-mono:
+    'JetBrains Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono',
+    monospace;
+
+  /* ------------------------------------------------------------------ motion */
+  --ke-ease: cubic-bezier(0.32, 0.72, 0.28, 1);
+  --ke-dur-fast: 0.14s;
+  --ke-dur: 0.2s;
+
+  /* ----------------------------------------------------------------- layout */
+  --ke-topbar-h: 56px;
+  --ke-sidebar-w: 296px;
+  --ke-app-max: 1120px;
+  --ke-scrim: rgb(2 6 23 / 55%);
+
+  color-scheme: light;
+  font-family: var(--ke-font-sans);
+  line-height: 1.5;
+  color: var(--ke-color-ink);
+  background-color: var(--ke-color-bg);
+}
+
+html[data-theme='dark'] {
+  --ke-color-bg: #0a0d16;
+  --ke-color-surface: #111624;
+  --ke-color-surface-2: #151b2c;
+  --ke-color-surface-3: #1c2336;
+  --ke-color-ink: #eef1f8;
+  --ke-color-ink-soft: #c3cadb;
+  --ke-color-muted: #8f99b1;
+  --ke-color-line: #202840;
+  --ke-color-line-strong: #2c3550;
+  --ke-color-accent: #7d91ff;
+  --ke-color-accent-soft: #182042;
+  --ke-color-accent-ink: #b9c4ff;
+  --ke-color-accent-2: #b491ff;
+  --ke-color-accent-2-soft: #241a44;
+  --ke-color-ok: #45d39c;
+  --ke-color-ok-soft: #102c23;
+  --ke-color-warn: #e6a94a;
+  --ke-color-warn-soft: #2f2312;
+  --ke-color-danger: #ff7d95;
+  --ke-color-danger-soft: #33141c;
+
+  --ke-color-code-bg: #080b13;
+  --ke-color-code-head: #111726;
+  --ke-color-code-ink: #e6eaf5;
+  --ke-color-code-muted: #7c86a0;
+
+  --ke-shadow-sm: 0 1px 2px rgb(0 0 0 / 30%);
+  --ke-shadow-md: 0 6px 18px rgb(0 0 0 / 35%);
+  --ke-shadow-lg: 0 18px 50px rgb(0 0 0 / 45%);
+
+  --ke-scrim: rgb(0 0 0 / 62%);
+
+  color-scheme: dark;
+}

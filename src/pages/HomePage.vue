@@ -56,15 +56,15 @@ const features = [
             catalogue.
           </p>
           <div class="home-actions">
-            <RouterLink class="home-btn home-btn-primary" :to="{ name: 'vw-overview' }">
+            <RouterLink class="ke-btn ke-btn-primary home-btn" :to="{ name: 'vw-overview' }">
               <i class="fa-solid fa-book" aria-hidden="true"></i>
               Read the docs
             </RouterLink>
-            <RouterLink class="home-btn" :to="{ name: 'vw-playground' }">
+            <RouterLink class="ke-btn home-btn" :to="{ name: 'vw-playground' }">
               <i class="fa-solid fa-flask-vial" aria-hidden="true"></i>
               Open the playground
             </RouterLink>
-            <RouterLink class="home-btn home-btn-quiet" :to="{ name: 'tools' }">
+            <RouterLink class="ke-btn ke-btn-quiet home-btn" :to="{ name: 'tools' }">
               All tools
               <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
             </RouterLink>
@@ -149,17 +149,17 @@ const features = [
   gap: 0.45rem;
   margin: 0 0 0.85rem;
   padding: 0.28rem 0.7rem;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--ke-color-line);
   border-radius: 999px;
-  background: var(--color-surface);
+  background: var(--ke-color-surface);
   font-size: 0.78rem;
   font-weight: 600;
-  color: var(--color-muted);
+  color: var(--ke-color-muted);
 }
 
 .home-eyebrow i {
   font-size: 0.72rem;
-  color: #7c3aed;
+  color: var(--ke-color-accent-2);
 }
 
 .home-copy h1 {
@@ -171,7 +171,7 @@ const features = [
 
 .home-grad {
   display: block;
-  background: linear-gradient(120deg, #2563eb, #7c3aed 65%, #db2777);
+  background: var(--ke-gradient-text);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -188,53 +188,6 @@ const features = [
   display: flex;
   flex-wrap: wrap;
   gap: 0.55rem;
-}
-
-.home-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.62rem 1rem;
-  border: 1px solid var(--color-border);
-  border-radius: 11px;
-  background: var(--color-surface);
-  color: var(--color-text);
-  font-size: 0.9rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition:
-    transform 0.15s ease,
-    border-color 0.15s ease,
-    color 0.15s ease,
-    box-shadow 0.15s ease;
-}
-
-.home-btn i {
-  font-size: 0.8rem;
-}
-
-.home-btn:hover {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
-  transform: translateY(-1px);
-}
-
-.home-btn-primary {
-  border-color: transparent;
-  background: linear-gradient(140deg, #2563eb, #7c3aed);
-  color: #fff;
-  box-shadow: 0 8px 20px -10px rgb(37 99 235 / 70%);
-}
-
-.home-btn-primary:hover {
-  color: #fff;
-  box-shadow: 0 12px 24px -10px rgb(37 99 235 / 70%);
-}
-
-.home-btn-quiet {
-  border-color: transparent;
-  background: transparent;
-  color: var(--color-muted);
 }
 
 .home-stats {
@@ -258,16 +211,16 @@ const features = [
 .home-stats dd {
   margin: 0;
   font-size: 0.78rem;
-  color: var(--color-muted);
+  color: var(--ke-color-muted);
 }
 
 /* ------------------------------------------------------------------- art */
 
 .home-art-card {
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--ke-color-line);
   border-radius: 16px;
-  background: var(--color-surface);
-  box-shadow: 0 26px 60px -34px rgb(15 23 42 / 45%);
+  background: var(--ke-color-surface);
+  box-shadow: var(--ke-shadow-lg);
   overflow: hidden;
   transform: rotate(-1.2deg);
 }
@@ -277,8 +230,8 @@ const features = [
   align-items: center;
   gap: 0.35rem;
   padding: 0.6rem 0.75rem;
-  border-bottom: 1px solid var(--color-border);
-  background: var(--color-surface-2);
+  border-bottom: 1px solid var(--ke-color-line);
+  background: var(--ke-color-surface-2);
 }
 
 .dot {
@@ -288,20 +241,20 @@ const features = [
 }
 
 .dot.r {
-  background: #f87171;
+  background: var(--ke-color-danger);
 }
 .dot.y {
-  background: #fbbf24;
+  background: var(--ke-color-warn);
 }
 .dot.g {
-  background: #34d399;
+  background: var(--ke-color-ok);
 }
 
 .home-art-title {
   margin-left: 0.4rem;
   font-size: 0.72rem;
   font-weight: 600;
-  color: var(--color-muted);
+  color: var(--ke-color-muted);
 }
 
 .home-art-tools {
@@ -309,8 +262,8 @@ const features = [
   flex-wrap: wrap;
   gap: 0.3rem;
   padding: 0.55rem 0.7rem;
-  border-bottom: 1px solid var(--color-border);
-  color: var(--color-muted);
+  border-bottom: 1px solid var(--ke-color-line);
+  color: var(--ke-color-muted);
   font-size: 0.72rem;
 }
 
@@ -320,7 +273,7 @@ const features = [
   width: 24px;
   height: 24px;
   border-radius: 6px;
-  background: var(--color-surface-2);
+  background: var(--ke-color-surface-2);
 }
 
 .home-art-body {
@@ -333,12 +286,12 @@ const features = [
 .skeline {
   height: 9px;
   border-radius: 999px;
-  background: var(--color-surface-2);
+  background: var(--ke-color-surface-2);
 }
 
 .skeline.strong {
   height: 14px;
-  background: color-mix(in srgb, var(--color-accent) 26%, var(--color-surface-2));
+  background: color-mix(in srgb, var(--ke-color-accent) 26%, var(--ke-color-surface-2));
 }
 
 .skeline.w100 {
@@ -361,11 +314,11 @@ const features = [
   display: flex;
   gap: 0.25rem;
   padding: 0.3rem;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--ke-color-line);
   border-radius: 9px;
-  background: var(--color-surface);
-  box-shadow: 0 10px 22px -12px rgb(15 23 42 / 55%);
-  color: var(--color-accent);
+  background: var(--ke-color-surface);
+  box-shadow: var(--ke-shadow-md);
+  color: var(--ke-color-accent);
   font-size: 0.66rem;
 }
 
@@ -379,9 +332,9 @@ const features = [
 
 .home-feature {
   padding: 1.15rem;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--ke-color-line);
   border-radius: 14px;
-  background: var(--color-surface);
+  background: var(--ke-color-surface);
   transition:
     border-color 0.15s ease,
     transform 0.15s ease,
@@ -389,9 +342,9 @@ const features = [
 }
 
 .home-feature:hover {
-  border-color: color-mix(in srgb, var(--color-accent) 45%, transparent);
+  border-color: color-mix(in srgb, var(--ke-color-accent) 45%, transparent);
   transform: translateY(-2px);
-  box-shadow: 0 16px 34px -24px rgb(15 23 42 / 45%);
+  box-shadow: var(--ke-shadow-md);
 }
 
 .home-feature-icon {
@@ -401,8 +354,8 @@ const features = [
   height: 36px;
   margin-bottom: 0.75rem;
   border-radius: 10px;
-  background: color-mix(in srgb, var(--color-accent) 14%, transparent);
-  color: var(--color-accent);
+  background: color-mix(in srgb, var(--ke-color-accent) 14%, transparent);
+  color: var(--ke-color-accent);
   font-size: 0.86rem;
 }
 
@@ -450,10 +403,6 @@ const features = [
   }
 
   .home-btn {
-    justify-content: center;
-  }
-
-  .home-btn-quiet {
     justify-content: center;
   }
 

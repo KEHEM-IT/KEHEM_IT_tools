@@ -26,8 +26,6 @@ export const themeReady = ref(false)
 
 function paint() {
   document.documentElement.dataset.theme = theme.value
-  const root = document.querySelector<HTMLElement>('.docs-root')
-  if (root) root.dataset.theme = theme.value
 }
 
 export function applyTheme(next: ThemeChoice) {
