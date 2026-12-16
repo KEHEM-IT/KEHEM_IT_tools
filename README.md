@@ -47,6 +47,9 @@ The `@` alias points at `src/`. Route `meta.title` is applied to `document.title
 
 ## Deploying to Vercel
 
+**Live at https://tools.kehem.com** — see [DEPLOYMENT.md](DEPLOYMENT.md) for URLs, the
+Vercel project details and the assigned domains.
+
 The project is pre-configured for Vercel via `vercel.json`:
 
 | Setting | Value |
