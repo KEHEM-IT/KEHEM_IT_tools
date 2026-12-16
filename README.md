@@ -45,6 +45,10 @@ src/
 
 The `@` alias points at `src/`. Route `meta.title` is applied to `document.title` automatically.
 
+## License
+
+[MIT](LICENSE) © KEHEM IT
+
 ## Deploying to Vercel
 
 **Live at https://tools.kehem.com** — see [DEPLOYMENT.md](DEPLOYMENT.md) for URLs, the
