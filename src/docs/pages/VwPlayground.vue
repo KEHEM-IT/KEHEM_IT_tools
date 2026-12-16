@@ -12,8 +12,10 @@ const editor = shallowRef<VisualWeaver | null>(null)
 const instance = ref(0)
 
 const variant = ref<'full' | 'lite'>('full')
-const mode = ref<'top' | 'floating' | 'both'>('both')
-/** '' follows the site theme. */
+/** Two independent switches: the pinned toolbar and the one that follows the selection. */
+const topToolbar = ref(true)
+const floatingToolbar = ref(true)
+/** 'auto' follows the site theme. */
 const editorTheme = ref<'auto' | 'light' | 'dark'>('auto')
 const height = ref(300)
 const placeholder = ref('Write something…')
@@ -23,6 +25,29 @@ const codeView = ref(true)
 const fullscreen = ref(true)
 const objectControls = ref(true)
 const resize = ref(true)
+
+/** Visual Weaver only knows `top` / `floating` / `both`; map the two switches onto it. */
+const mode = computed<'top' | 'floating' | 'both'>(() => {
+  if (topToolbar.value && floatingToolbar.value) return 'both'
+  if (floatingToolbar.value) return 'floating'
+  return 'top'
+})
+
+/** What the editor is actually showing, for the chips and the options snippet. */
+const modeLabel = computed(() => {
+  if (topToolbar.value && floatingToolbar.value) return 'both toolbars'
+  if (floatingToolbar.value) return 'floating only'
+  if (topToolbar.value) return 'top only'
+  return 'no toolbar'
+})
+
+/** `mode: 'top'` still renders a top toolbar, so "nothing" needs the tools stripped too. */
+const noToolbars = computed(() => !topToolbar.value && !floatingToolbar.value)
+
+function setToolbarMode(next: 'top' | 'floating' | 'both') {
+  topToolbar.value = next !== 'floating'
+  floatingToolbar.value = next !== 'top'
+}
 
 const resolvedTheme = computed<'light' | 'dark'>(() =>
   editorTheme.value === 'auto' ? siteTheme.value : editorTheme.value,
@@ -42,6 +67,12 @@ const starter = `<h2>Visual Weaver playground</h2>
   <li>Tables, images, video embeds and citations</li>
   <li>HTML source view and fullscreen</li>
 </ul>`
+
+/**
+ * Visual Weaver paints the placeholder with `.visual-weaver-editable:empty::before`,
+ * so an emptied editor must have a genuinely empty body — a `<p><br></p>` would hide it.
+ */
+const EMPTY = ''
 
 const html = ref(starter)
 const text = ref('')
@@ -111,10 +142,12 @@ function createEditor() {
     fullscreen: fullscreen.value,
     objectControls: objectControls.value,
     resize: resize.value,
-    disabledTools: disabledTools.value as never,
+    // With both switches off, disabling the tools removes the toolbars entirely.
+    disabledTools: (noToolbars.value ? allTools : disabledTools.value) as never,
     value: html.value,
     onChange(nextHtml, nextText) {
-      html.value = nextHtml
+      // Keep the draft, but store an emptied body as '' so the placeholder can return.
+      html.value = nextText.trim() ? nextHtml : ''
       text.value = nextText
     },
     onReady(instance) {
@@ -135,20 +168,29 @@ onBeforeUnmount(() => {
 
 /* ----------------------------------------------------- live option settling */
 
-/** Options that need a fresh instance: the variant builds a different toolbar/markup. */
+/** Options that need a fresh instance: the variant builds different toolbar markup. */
 watch(variant, async () => {
   await nextTick()
   createEditor()
 })
 
-/** Everything else can be applied to the running instance without losing the caret. */
+/**
+ * The toolbar layout is baked into the DOM when the instance is created — `setOptions()`
+ * only knows height, placeholder, readonly and theme — so the two toolbar switches (and
+ * therefore the effective `mode`) rebuild the instance with the draft kept in place.
+ */
+watch([topToolbar, floatingToolbar], async () => {
+  await nextTick()
+  createEditor()
+})
+
+/** These can be applied to the running instance without losing the caret. */
 watch(
-  [mode, height, placeholder, readonly, themeNote, instance],
+  [height, placeholder, readonly, instance],
   () => {
     const current = editor.value
     if (!current) return
     current.setOptions({
-      mode: mode.value,
       height: height.value,
       placeholder: placeholder.value,
       readonly: readonly.value,
@@ -196,7 +238,7 @@ function reset() {
 }
 
 function clearAll() {
-  html.value = ''
+  html.value = EMPTY
   createEditor()
   void nextTick(() => editor.value?.focus())
 }
@@ -214,6 +256,7 @@ const optionsSnippet = computed(() => {
     `height: ${height.value}`,
     `placeholder: '${placeholder.value}'`,
   ]
+  if (noToolbars.value) lines.push('disabledTools: [/* every tool */]')
   if (readonly.value) lines.push('readonly: true')
   if (!wordCount.value) lines.push('wordCount: false')
   if (!codeView.value) lines.push('codeView: false')
@@ -252,6 +295,9 @@ const optionsSnippet = computed(() => {
             <span class="pg-chip"
               ><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i
               >{{ resolvedTheme }}</span
+            >
+            <span class="pg-chip"
+              ><i class="fa-solid fa-bars" aria-hidden="true"></i>{{ modeLabel }}</span
             >
             <span class="pg-chip"
               ><i class="fa-solid fa-font" aria-hidden="true"></i>{{ stats.words }} words</span
@@ -295,14 +341,44 @@ const optionsSnippet = computed(() => {
         <div class="pg-field">
           <span class="pg-label" id="pg-mode-label">Toolbar mode</span>
           <div class="pg-seg pg-seg-3" role="group" aria-labelledby="pg-mode-label">
-            <button type="button" :aria-pressed="mode === 'both'" @click="mode = 'both'">
+            <button type="button" :aria-pressed="mode === 'both'" @click="setToolbarMode('both')">
               Both
             </button>
-            <button type="button" :aria-pressed="mode === 'top'" @click="mode = 'top'">Top</button>
-            <button type="button" :aria-pressed="mode === 'floating'" @click="mode = 'floating'">
+            <button type="button" :aria-pressed="mode === 'top'" @click="setToolbarMode('top')">
+              Top
+            </button>
+            <button
+              type="button"
+              :aria-pressed="mode === 'floating'"
+              @click="setToolbarMode('floating')"
+            >
               Floating
             </button>
           </div>
+        </div>
+
+        <div class="pg-field">
+          <span class="pg-label">Toolbars</span>
+          <div class="pg-switches">
+            <label class="pg-toggle">
+              <span>Top toolbar</span>
+              <input v-model="topToolbar" type="checkbox" role="switch" />
+              <span class="pg-toggle-track" aria-hidden="true"><span /></span>
+            </label>
+            <label class="pg-toggle">
+              <span>Floating toolbar</span>
+              <input v-model="floatingToolbar" type="checkbox" role="switch" />
+              <span class="pg-toggle-track" aria-hidden="true"><span /></span>
+            </label>
+          </div>
+          <p class="pg-hint">
+            {{
+              noToolbars
+                ? 'Both toolbars are off — the editor is a plain writing area.'
+                : `Showing ${modeLabel} (mode: '${mode}').`
+            }}
+            Select text to raise the floating bar.
+          </p>
         </div>
 
         <div class="pg-field">
