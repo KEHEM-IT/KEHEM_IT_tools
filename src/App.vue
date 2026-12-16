@@ -1,24 +1,37 @@
 <script setup lang="ts">
-import { RouterLink, RouterView } from 'vue-router'
+import { computed } from 'vue'
+import { RouterLink, RouterView, useRoute } from 'vue-router'
+
+const route = useRoute()
+
+/** Visual Weaver documentation pages use their own full-bleed shell. */
+const isDocs = computed(() => String(route.name ?? '').startsWith('vw-'))
 </script>
 
 <template>
   <div class="app">
-    <header class="app-header">
-      <RouterLink :to="{ name: 'home' }" class="brand">KEHEM IT Tools</RouterLink>
-      <nav class="nav">
-        <RouterLink :to="{ name: 'home' }">Home</RouterLink>
-        <RouterLink :to="{ name: 'tools' }">Tools</RouterLink>
-      </nav>
-    </header>
+    <RouterView v-if="isDocs" />
 
-    <main class="app-main">
-      <RouterView v-slot="{ Component, route }">
-        <Transition name="fade" mode="out-in">
-          <component :is="Component" :key="route.path" />
-        </Transition>
-      </RouterView>
-    </main>
+    <template v-else>
+      <header class="app-header">
+        <RouterLink :to="{ name: 'home' }" class="brand">
+          <i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i>
+          KEHEM IT Tools
+        </RouterLink>
+        <nav class="nav">
+          <RouterLink :to="{ name: 'home' }">Home</RouterLink>
+          <RouterLink :to="{ name: 'tools' }">Tools</RouterLink>
+        </nav>
+      </header>
+
+      <main class="app-main">
+        <RouterView v-slot="{ Component, route: current }">
+          <Transition name="fade" mode="out-in">
+            <component :is="Component" :key="current.path" />
+          </Transition>
+        </RouterView>
+      </main>
+    </template>
   </div>
 </template>
 
@@ -40,10 +53,18 @@ import { RouterLink, RouterView } from 'vue-router'
 }
 
 .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   font-weight: 700;
   letter-spacing: -0.01em;
   color: var(--color-text);
   text-decoration: none;
+}
+
+.brand i {
+  color: var(--color-accent);
+  font-size: 0.9rem;
 }
 
 .nav {

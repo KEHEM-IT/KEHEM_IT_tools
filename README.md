@@ -1,6 +1,7 @@
 # KEHEM IT Tools
 
-Vue 3 + TypeScript + Vue Router base project (Vite).
+Vue 3 + TypeScript + Vue Router (Vite). Internal tools and documentation for KEHEM IT —
+**live at https://tools.kehem.com**. Currently hosts the full Visual Weaver editor documentation.
 
 ## Getting started
 
@@ -18,16 +19,75 @@ npm run dev
 | `npm run preview` | Preview the production build locally |
 | `npm run type-check` | Run `vue-tsc` only |
 
+## Tools
+
+| Tool | Route | Notes |
+| --- | --- | --- |
+| **Visual Weaver** | `/tools/visual-weaver` | Full documentation, API reference and a live playground for the `visual-weaver` rich-text editor. 18 pages. |
+
+### Visual Weaver documentation
+
+The documentation lives at **https://tools.kehem.com/tools/visual-weaver** and is built with a
+dedicated docs shell (sidebar, search, on-this-page rail, light/dark theme). It is a separate
+design from the upstream Visual Weaver site — see `src/docs/`.
+
+Adding a documentation page:
+
+1. Create `src/docs/pages/VwSomething.vue` with a `<header>` (eyebrow, `<h1>`, lead) and `<section>` blocks, each starting with an `<h2>`.
+2. Add the route under the `/tools/visual-weaver` children in `src/router/index.ts`.
+3. Add an entry to `src/docs/navigation.ts` — the sidebar, overview cards, search and previous/next links all read from that array.
+
+Headings inside `.visual-weaver`, `.pg-mount` and `.docs-callout` are ignored by the on-this-page rail automatically.
+
 ## Structure
 
 ```
 src/
-  main.ts            # App bootstrap: creates app, installs router, mounts
-  App.vue            # Shell layout with header nav and <RouterView>
-  router/index.ts    # Route table + document title hook
-  views/             # Route-level components
-  assets/main.css    # Global styles / CSS variables
+  main.ts                    # App bootstrap: creates app, installs router, mounts
+  App.vue                    # Two shells: plain app chrome, or the full-bleed docs shell
+  router/index.ts            # Route table + document title hook
+  views/                     # Route-level components (home, tools, 404)
+  assets/main.css            # Global styles / CSS variables for the app chrome
+  docs/
+    DocsLayout.vue           # Docs shell: topbar, sidebar, search, theme, TOC, prev/next
+    navigation.ts            # Single source of truth for the documentation navigation
+    theme.css                # Docs design system (scoped so it never reaches into the editor)
+    components/
+      CodeTabs.vue           # Accessible tabbed code block with a copy button
+    pages/
+      VwOverview.vue         # /tools/visual-weaver
+      VwInstall.vue
+      VwQuickStart.vue
+      VwPlayground.vue       # Live editor wired to a settings panel
+      VwToolbars.vue
+      VwSettings.vue
+      VwApi.vue
+      VwMath.vue
+      VwMedia.vue
+      VwCitations.vue
+      VwLite.vue
+      VwStyling.vue
+      VwFrameworks.vue
+      VwWordpress.vue
+      VwPython.vue
+      VwSecurity.vue
+      VwTroubleshooting.vue
+      VwChangelog.vue
 ```
+
+### Icons
+
+Font Awesome 6 Pro is loaded once in `index.html` from the hosted kit
+(`https://surajit-singha-sisir.github.io/FontAwesome-6-Pro/css/all.css`). That single
+stylesheet bundles the solid, regular, light, thin, duotone, sharp and brand families, so no
+other Font Awesome stylesheet is needed. Icons are referenced as
+`<i class="fa-solid fa-<name>">`.
+
+### Docs styling rule
+
+`src/docs/theme.css` guards its typography with `:not(.visual-weaver *)` so the documentation's
+`h2`, `p`, `pre`, `table` and link styles never leak into the mounted editor or its content.
+When adding a rule for a bare element inside `.docs-page`, add the same guard.
 
 ## Adding a route
 
