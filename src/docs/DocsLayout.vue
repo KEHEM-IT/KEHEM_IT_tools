@@ -56,6 +56,7 @@ function focusSearch(event: KeyboardEvent) {
 /* --------------------------------------------------------------- mobile nav */
 
 const navOpen = ref(false)
+const navToggleEl = ref<HTMLElement | null>(null)
 
 watch(
   () => route.fullPath,
@@ -64,6 +65,39 @@ watch(
     closeSearch()
   },
 )
+
+/** The drawer covers the page on phones, so stop the page scrolling behind it. */
+watch(navOpen, (open) => {
+  document.body.style.overflow = open ? 'hidden' : ''
+})
+
+/**
+ * Dismiss the drawer on a click outside it — anywhere in the page, on the
+ * topbar, or on the scrim. The toggle button is excluded so its own click can
+ * flip the state instead of close-then-reopen.
+ */
+function onDocumentPointerDown(event: PointerEvent) {
+  if (!navOpen.value) return
+  const target = event.target as Node | null
+  if (!target) return
+  if (navToggleEl.value?.contains(target)) return
+  if (document.getElementById('docs-sidebar')?.contains(target)) return
+  navOpen.value = false
+}
+
+function onDocumentKeydown(event: KeyboardEvent) {
+  if (event.key === 'Escape' && navOpen.value) navOpen.value = false
+}
+
+onMounted(() => {
+  document.addEventListener('pointerdown', onDocumentPointerDown)
+  document.addEventListener('keydown', onDocumentKeydown)
+})
+
+onBeforeUnmount(() => {
+  document.removeEventListener('pointerdown', onDocumentPointerDown)
+  document.removeEventListener('keydown', onDocumentKeydown)
+})
 
 /* ------------------------------------------------------------ on this page */
 
@@ -281,6 +315,7 @@ function goToSearchResult(name: string) {
 
     <header class="docs-topbar">
       <button
+        ref="navToggleEl"
         type="button"
         class="docs-icon-btn docs-nav-toggle"
         aria-label="Toggle documentation navigation"

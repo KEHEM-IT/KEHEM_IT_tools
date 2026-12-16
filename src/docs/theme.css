@@ -330,6 +330,40 @@
   display: none;
 }
 
+/*
+ * Mobile drawer scrim. The element is only rendered while the drawer is open and the
+ * drawer itself only exists below 860px, so this stays a mobile-only overlay. It sits
+ * above <main> but below the drawer (z-index 45) and the topbar (40).
+ */
+.docs-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  background: rgb(2 6 23 / 55%);
+  backdrop-filter: blur(2px);
+  animation: docs-scrim-in 0.2s ease;
+}
+
+html[data-theme='dark'] .docs-scrim {
+  background: rgb(0 0 0 / 62%);
+}
+
+@keyframes docs-scrim-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Above the drawer breakpoint the drawer is in normal flow, so nothing to dim. */
+@media (min-width: 861px) {
+  .docs-scrim {
+    display: none;
+  }
+}
+
 .docs-link-btn {
   display: inline-flex;
   align-items: center;

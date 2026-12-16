@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { RouterLink, RouterView, useRoute, useRouter } from 'vue-router'
 import { theme, toggleTheme } from '@/composables/useTheme'
 
@@ -12,10 +12,30 @@ const isDocs = computed(() => String(route.name ?? '').startsWith('vw-'))
 /* ------------------------------------------------------------- navigation */
 
 const menuOpen = ref(false)
+const menuBtnEl = ref<HTMLElement | null>(null)
 
 router.afterEach(() => {
   menuOpen.value = false
 })
+
+/** Keep the page from scrolling behind the open menu on phones. */
+watch(menuOpen, (open) => {
+  document.body.style.overflow = open ? 'hidden' : ''
+})
+
+/**
+ * Close the menu when the pointer goes down anywhere outside it: the content,
+ * the footer, the header around the button. The button keeps its own click so
+ * one tap flips the menu instead of closing and reopening it.
+ */
+function onPointerDown(event: PointerEvent) {
+  if (!menuOpen.value) return
+  const target = event.target as Node | null
+  if (!target) return
+  if (menuBtnEl.value?.contains(target)) return
+  if (document.getElementById('app-nav')?.contains(target)) return
+  menuOpen.value = false
+}
 
 /* ------------------------------------------------- loading / pending state */
 
@@ -49,16 +69,21 @@ const themeLabel = computed(() =>
   theme.value === 'dark' ? 'Switch to light theme' : 'Switch to dark theme',
 )
 
-onMounted(() => {
-  // Close the mobile menu on Escape, wherever focus happens to be.
-  window.addEventListener('keydown', onKey)
-})
-
 function onKey(event: KeyboardEvent) {
   if (event.key === 'Escape' && menuOpen.value) menuOpen.value = false
 }
 
-onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
+onMounted(() => {
+  // Close the mobile menu on Escape, wherever focus happens to be.
+  window.addEventListener('keydown', onKey)
+  document.addEventListener('pointerdown', onPointerDown)
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', onKey)
+  document.removeEventListener('pointerdown', onPointerDown)
+  document.body.style.overflow = ''
+})
 </script>
 
 <template>
@@ -79,11 +104,12 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
         </RouterLink>
 
         <button
+          ref="menuBtnEl"
           type="button"
           class="menu-btn"
           :aria-expanded="menuOpen"
           aria-controls="app-nav"
-          aria-label="Menu"
+          :aria-label="menuOpen ? 'Close menu' : 'Open menu'"
           @click="menuOpen = !menuOpen"
         >
           <i :class="menuOpen ? 'fa-solid fa-xmark' : 'fa-solid fa-bars'" aria-hidden="true"></i>
@@ -120,6 +146,11 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
       <div class="route-progress" :class="{ 'is-active': pending }" aria-hidden="true">
         <span />
       </div>
+
+      <!-- Mobile-only scrim: dims <main> while the hamburger menu is open. -->
+      <Transition name="app-scrim">
+        <div v-if="menuOpen" class="app-scrim" aria-hidden="true" @click="menuOpen = false" />
+      </Transition>
 
       <main id="main" class="app-main">
         <RouterView v-slot="{ Component, route: current }">
@@ -324,6 +355,45 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 }
 
 /* ------------------------------------------------------------------- main */
+
+/* Mobile-only scrim over <main>. The element is rendered only while the menu is
+   open, and the menu button / dropdown only exist below 720px, so this can never
+   appear on desktop. Sits under the header (z-index 40) so the menu stays bright. */
+.app-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: rgb(2 6 23 / 55%);
+  backdrop-filter: blur(2px);
+  animation: app-scrim-in 0.18s ease;
+}
+
+html[data-theme='dark'] .app-scrim {
+  background: rgb(0 0 0 / 62%);
+}
+
+@keyframes app-scrim-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.app-scrim-leave-active {
+  transition: opacity 0.16s ease;
+}
+
+.app-scrim-leave-to {
+  opacity: 0;
+}
+
+@media (min-width: 721px) {
+  .app-scrim {
+    display: none;
+  }
+}
 
 .app-main {
   flex: 1;
