@@ -2,6 +2,8 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import VisualWeaver from 'visual-weaver'
 import 'visual-weaver/style.css'
+import katex from 'katex'
+import 'katex/dist/katex.min.css'
 import { theme as siteTheme } from '@/composables/useTheme'
 
 /* ------------------------------------------------------------------ state */
@@ -20,6 +22,8 @@ const editorTheme = ref<'auto' | 'light' | 'dark'>('auto')
 const height = ref(300)
 const placeholder = ref('Write something…')
 const readonly = ref(false)
+/** Math is off by default in Visual Weaver; the switch turns it on. */
+const math = ref(false)
 const wordCount = ref(true)
 const codeView = ref(true)
 const fullscreen = ref(true)
@@ -130,6 +134,9 @@ function createEditor() {
     height: height.value,
     placeholder: placeholder.value,
     readonly: readonly.value,
+    // KaTeX is bundled, so no CDN script is needed for the live preview.
+    math: math.value,
+    mathRenderer: katex.renderToString as never,
     wordCount: wordCount.value,
     codeView: codeView.value,
     fullscreen: fullscreen.value,
@@ -161,8 +168,11 @@ onBeforeUnmount(() => {
 
 /* ----------------------------------------------------- live option settling */
 
-/** Options that need a fresh instance: the variant builds different toolbar markup. */
-watch(variant, async () => {
+/**
+ * Options that need a fresh instance: the variant and the math switch both change the
+ * toolbar markup, which is built once in the constructor.
+ */
+watch([variant, math], async () => {
   await nextTick()
   createEditor()
 })
@@ -249,6 +259,7 @@ const optionsSnippet = computed(() => {
     `height: ${height.value}`,
     `placeholder: '${placeholder.value}'`,
   ]
+  if (math.value) lines.push('math: true', 'mathRenderer: katex.renderToString')
   if (noToolbars.value) lines.push('disabledTools: [/* every tool */]')
   if (readonly.value) lines.push('readonly: true')
   if (!wordCount.value) lines.push('wordCount: false')
@@ -444,6 +455,11 @@ const optionsSnippet = computed(() => {
           <label class="pg-toggle">
             <span>Resize grip</span>
             <input v-model="resize" type="checkbox" role="switch" />
+            <span class="pg-toggle-track" aria-hidden="true"><span /></span>
+          </label>
+          <label class="pg-toggle">
+            <span>Math (KaTeX)</span>
+            <input v-model="math" type="checkbox" role="switch" />
             <span class="pg-toggle-track" aria-hidden="true"><span /></span>
           </label>
         </div>
