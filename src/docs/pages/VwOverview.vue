@@ -57,32 +57,56 @@ const editor = new VisualWeaver('#article', {
       <div class="docs-card">
         <span class="docs-card-icon"><i class="fa-solid fa-toolbox" aria-hidden="true"></i></span>
         <strong>Two toolbars</strong>
-        <span>A classic toolbar above the content, a compact toolbar that follows the selection, or both.</span>
+        <span
+          >A classic toolbar above the content, a compact toolbar that follows the selection, or
+          both.</span
+        >
       </div>
       <div class="docs-card">
         <span class="docs-card-icon"><i class="fa-solid fa-code" aria-hidden="true"></i></span>
         <strong>HTML in, HTML out</strong>
-        <span>Initial content is passed in as HTML and the current document is read back with <code>getValue()</code>.</span>
+        <span
+          >Initial content is passed in as HTML and the current document is read back with
+          <code>getValue()</code>.</span
+        >
       </div>
       <div class="docs-card">
         <span class="docs-card-icon"><i class="fa-solid fa-cube" aria-hidden="true"></i></span>
         <strong>Zero dependencies</strong>
-        <span>Plain TypeScript, CSS and inline SVG icons. KaTeX is optional and only loaded when math is enabled.</span>
+        <span
+          >Plain TypeScript, CSS and inline SVG icons. KaTeX is optional and only loaded when math
+          is enabled.</span
+        >
       </div>
       <div class="docs-card">
-        <span class="docs-card-icon"><i class="fa-solid fa-table-cells" aria-hidden="true"></i></span>
+        <span class="docs-card-icon"
+          ><i class="fa-solid fa-table-cells" aria-hidden="true"></i
+        ></span>
         <strong>Media and tables</strong>
-        <span>Resizable images, video embeds with previews, tables with row and column controls and image captions.</span>
+        <span
+          >Resizable images, video embeds with previews, tables with row and column controls and
+          image captions.</span
+        >
       </div>
       <div class="docs-card">
-        <span class="docs-card-icon"><i class="fa-solid fa-square-root-variable" aria-hidden="true"></i></span>
+        <span class="docs-card-icon"
+          ><i class="fa-solid fa-square-root-variable" aria-hidden="true"></i
+        ></span>
         <strong>Optional math</strong>
-        <span>LaTeX formulas rendered through KaTeX and saved as native MathML with the source kept as an annotation.</span>
+        <span
+          >LaTeX formulas rendered through KaTeX and saved as native MathML with the source kept as
+          an annotation.</span
+        >
       </div>
       <div class="docs-card">
-        <span class="docs-card-icon"><i class="fa-solid fa-brackets-curly" aria-hidden="true"></i></span>
+        <span class="docs-card-icon"
+          ><i class="fa-solid fa-brackets-curly" aria-hidden="true"></i
+        ></span>
         <strong>Typed API</strong>
-        <span>TypeScript declarations ship with the package, including the option and event names.</span>
+        <span
+          >TypeScript declarations ship with the package, including the option and event
+          names.</span
+        >
       </div>
     </div>
   </section>
@@ -90,15 +114,24 @@ const editor = new VisualWeaver('#article', {
   <section>
     <h2>How it works</h2>
     <p>
-      Visual Weaver wraps a <code>contenteditable</code> surface. Formatting commands run through the
-      browser's native editing APIs, and the editor adds the toolbars, dialogs, object handles and
-      keyboard shortcuts around them.
+      Visual Weaver wraps a <code>contenteditable</code> surface. Formatting commands run through
+      the browser's native editing APIs, and the editor adds the toolbars, dialogs, object handles
+      and keyboard shortcuts around them.
     </p>
     <ul>
       <li>Pass a <strong>CSS selector or an element</strong> as the first constructor argument.</li>
-      <li>If the target is a <code>&lt;textarea&gt;</code>, the editor keeps the original field in sync so a normal form submission still works.</li>
-      <li>Options are <strong>per instance</strong>. Two editors on one page can have different toolbars and heights.</li>
-      <li>Construct the editor in the browser. During server rendering, create it after the component has mounted.</li>
+      <li>
+        If the target is a <code>&lt;textarea&gt;</code>, the editor keeps the original field in
+        sync so a normal form submission still works.
+      </li>
+      <li>
+        Options are <strong>per instance</strong>. Two editors on one page can have different
+        toolbars and heights.
+      </li>
+      <li>
+        Construct the editor in the browser. During server rendering, create it after the component
+        has mounted.
+      </li>
     </ul>
   </section>
 
@@ -123,8 +156,8 @@ const editor = new VisualWeaver('#article', {
       <div>
         <strong>Next step</strong>
         <p>
-          Follow the <RouterLink :to="{ name: 'vw-quick-start' }">quick start</RouterLink> to mount an
-          editor on a page, or open the
+          Follow the <RouterLink :to="{ name: 'vw-quick-start' }">quick start</RouterLink> to mount
+          an editor on a page, or open the
           <RouterLink :to="{ name: 'vw-playground' }">playground</RouterLink> to try every option
           without writing code.
         </p>
@@ -168,9 +201,9 @@ const editor = new VisualWeaver('#article', {
       </table>
     </div>
     <p>
-      The Full bundle also accepts <code>variant: 'lite'</code> to show the compact toolbar, but that
-      does not shrink the download. For the smaller asset, load the standalone build described in
-      the <RouterLink :to="{ name: 'vw-lite' }">Lite guide</RouterLink>.
+      The Full bundle also accepts <code>variant: 'lite'</code> to show the compact toolbar, but
+      that does not shrink the download. For the smaller asset, load the standalone build described
+      in the <RouterLink :to="{ name: 'vw-lite' }">Lite guide</RouterLink>.
     </p>
   </section>
 
@@ -179,14 +212,28 @@ const editor = new VisualWeaver('#article', {
     <div class="docs-table-wrap">
       <table>
         <tbody>
-          <tr><td><strong>Current release</strong></td><td><code>1.3.3</code></td></tr>
-          <tr><td><strong>License</strong></td><td>MIT</td></tr>
-          <tr><td><strong>Runtime dependencies</strong></td><td>None. KaTeX is optional and only needed for math.</td></tr>
-          <tr><td><strong>TypeScript</strong></td><td>Declarations included in the package</td></tr>
+          <tr>
+            <td><strong>Current release</strong></td>
+            <td><code>1.3.3</code></td>
+          </tr>
+          <tr>
+            <td><strong>License</strong></td>
+            <td>MIT</td>
+          </tr>
+          <tr>
+            <td><strong>Runtime dependencies</strong></td>
+            <td>None. KaTeX is optional and only needed for math.</td>
+          </tr>
+          <tr>
+            <td><strong>TypeScript</strong></td>
+            <td>Declarations included in the package</td>
+          </tr>
           <tr>
             <td><strong>Source</strong></td>
             <td>
-              <a href="https://github.com/KEHEM-IT/Visual-Weaver" target="_blank" rel="noreferrer">github.com/KEHEM-IT/Visual-Weaver</a>
+              <a href="https://github.com/KEHEM-IT/Visual-Weaver" target="_blank" rel="noreferrer"
+                >github.com/KEHEM-IT/Visual-Weaver</a
+              >
             </td>
           </tr>
           <tr>

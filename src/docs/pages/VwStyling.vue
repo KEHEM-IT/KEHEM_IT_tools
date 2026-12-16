@@ -78,13 +78,28 @@ import 'visual-weaver/dist/visual-weaver.css'`
     <div class="docs-table-wrap">
       <table>
         <thead>
-          <tr><th scope="col">Variable</th><th scope="col">Controls</th></tr>
+          <tr>
+            <th scope="col">Variable</th>
+            <th scope="col">Controls</th>
+          </tr>
         </thead>
         <tbody>
-          <tr><td><code>--visual-weaver-height</code></td><td>Editing-area height, set from the <code>height</code> option.</td></tr>
-          <tr><td><code>--visual-weaver-caption-color</code></td><td>Colour of saved image captions.</td></tr>
-          <tr><td><code>--visual-weaver-caption-size</code></td><td>Font size of saved image captions.</td></tr>
-          <tr><td><code>--visual-weaver-caption-align</code></td><td>Text alignment of saved image captions.</td></tr>
+          <tr>
+            <td><code>--visual-weaver-height</code></td>
+            <td>Editing-area height, set from the <code>height</code> option.</td>
+          </tr>
+          <tr>
+            <td><code>--visual-weaver-caption-color</code></td>
+            <td>Colour of saved image captions.</td>
+          </tr>
+          <tr>
+            <td><code>--visual-weaver-caption-size</code></td>
+            <td>Font size of saved image captions.</td>
+          </tr>
+          <tr>
+            <td><code>--visual-weaver-caption-align</code></td>
+            <td>Text alignment of saved image captions.</td>
+          </tr>
         </tbody>
       </table>
     </div>
@@ -103,10 +118,19 @@ import 'visual-weaver/dist/visual-weaver.css'`
   <section>
     <h2>Layout tips</h2>
     <ul>
-      <li>The editor fills the width of its container. Give the host an explicit width or place it in a grid or flex column.</li>
+      <li>
+        The editor fills the width of its container. Give the host an explicit width or place it in
+        a grid or flex column.
+      </li>
       <li><code>height</code> sets a minimum; the content grows as it is typed.</li>
-      <li>Fullscreen mode takes over the viewport, so avoid placing the editor inside a transformed ancestor if you rely on it.</li>
-      <li>The <code>className</code> option adds your own class to the editor root for scoped overrides.</li>
+      <li>
+        Fullscreen mode takes over the viewport, so avoid placing the editor inside a transformed
+        ancestor if you rely on it.
+      </li>
+      <li>
+        The <code>className</code> option adds your own class to the editor root for scoped
+        overrides.
+      </li>
     </ul>
     <pre><code>{{ scope }}</code></pre>
   </section>
@@ -114,7 +138,10 @@ import 'visual-weaver/dist/visual-weaver.css'`
   <section>
     <h2>Accessibility</h2>
     <ul>
-      <li>Toolbar buttons carry <code>aria-label</code> and <code>title</code> text from the tool definitions.</li>
+      <li>
+        Toolbar buttons carry <code>aria-label</code> and <code>title</code> text from the tool
+        definitions.
+      </li>
       <li>Supply <code>alt</code> text for every image — the image dialog asks for it.</li>
       <li>Colour swatches announce their name and hex value on hover and keyboard focus.</li>
       <li>Focus states are visible on toolbar buttons, dialogs and resize handles.</li>

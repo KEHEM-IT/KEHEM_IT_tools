@@ -21,8 +21,8 @@ clean = bleach.clean(submitted_html, tags=ALLOWED_TAGS, attributes=ALLOWED_ATTRS
     <p class="docs-eyebrow">Reference</p>
     <h1>Security &amp; sanitizing</h1>
     <p class="docs-lead">
-      What the editor filters, what it does not, and the server-side steps that keep
-      user-submitted HTML safe.
+      What the editor filters, what it does not, and the server-side steps that keep user-submitted
+      HTML safe.
     </p>
   </header>
 
@@ -49,9 +49,7 @@ clean = bleach.clean(submitted_html, tags=ALLOWED_TAGS, attributes=ALLOWED_ATTRS
   <section>
     <h2>What the editor does</h2>
     <ul>
-      <li>
-        <code>sanitize: true</code> (default) strips disallowed tags on paste and input.
-      </li>
+      <li><code>sanitize: true</code> (default) strips disallowed tags on paste and input.</li>
       <li>
         <code>pasteHTML: true</code> (default) routes rich paste through that filter. Setting it to
         <code>false</code> leaves paste to the browser — it does <strong>not</strong> force plain
@@ -64,12 +62,32 @@ clean = bleach.clean(submitted_html, tags=ALLOWED_TAGS, attributes=ALLOWED_ATTRS
   <section>
     <h2>Server-side plan</h2>
     <ol>
-      <li><strong>Allow-list, don't block-list.</strong> Decide which tags and attributes you support and drop everything else.</li>
-      <li><strong>Neutralize links and images.</strong> Only allow <code>http</code>, <code>https</code> and <code>mailto</code> schemes; reject <code>javascript:</code> and <code>data:</code> URLs you did not create.</li>
-      <li><strong>Keep ids and fragments</strong> if you use <RouterLink :to="{ name: 'vw-citations' }">citations</RouterLink>, or the two-way jumps break.</li>
-      <li><strong>Allow MathML</strong> only if you enabled <RouterLink :to="{ name: 'vw-math' }">math</RouterLink>, and never inside arbitrary HTML.</li>
-      <li><strong>Never trust the filename</strong> on uploads. Check file signatures, cap the size, and store files outside the app's executable path.</li>
-      <li><strong>Keep provider keys on the server.</strong> Use <code>imageUploadUrl</code> with your own endpoint rather than embedding a key in client code.</li>
+      <li>
+        <strong>Allow-list, don't block-list.</strong> Decide which tags and attributes you support
+        and drop everything else.
+      </li>
+      <li>
+        <strong>Neutralize links and images.</strong> Only allow <code>http</code>,
+        <code>https</code> and <code>mailto</code> schemes; reject <code>javascript:</code> and
+        <code>data:</code> URLs you did not create.
+      </li>
+      <li>
+        <strong>Keep ids and fragments</strong> if you use
+        <RouterLink :to="{ name: 'vw-citations' }">citations</RouterLink>, or the two-way jumps
+        break.
+      </li>
+      <li>
+        <strong>Allow MathML</strong> only if you enabled
+        <RouterLink :to="{ name: 'vw-math' }">math</RouterLink>, and never inside arbitrary HTML.
+      </li>
+      <li>
+        <strong>Never trust the filename</strong> on uploads. Check file signatures, cap the size,
+        and store files outside the app's executable path.
+      </li>
+      <li>
+        <strong>Keep provider keys on the server.</strong> Use <code>imageUploadUrl</code> with your
+        own endpoint rather than embedding a key in client code.
+      </li>
     </ol>
     <pre><code>{{ sanitize }}</code></pre>
   </section>
@@ -79,7 +97,10 @@ clean = bleach.clean(submitted_html, tags=ALLOWED_TAGS, attributes=ALLOWED_ATTRS
     <div class="docs-table-wrap">
       <table>
         <thead>
-          <tr><th scope="col">Situation</th><th scope="col">Do this</th></tr>
+          <tr>
+            <th scope="col">Situation</th>
+            <th scope="col">Do this</th>
+          </tr>
         </thead>
         <tbody>
           <tr>
@@ -88,7 +109,10 @@ clean = bleach.clean(submitted_html, tags=ALLOWED_TAGS, attributes=ALLOWED_ATTRS
           </tr>
           <tr>
             <td>Showing raw source to a user</td>
-            <td>Use <code>textContent</code> (or your template's escape filter), never <code>innerHTML</code>.</td>
+            <td>
+              Use <code>textContent</code> (or your template's escape filter), never
+              <code>innerHTML</code>.
+            </td>
           </tr>
           <tr>
             <td>Loading a draft into the editor</td>
@@ -96,7 +120,10 @@ clean = bleach.clean(submitted_html, tags=ALLOWED_TAGS, attributes=ALLOWED_ATTRS
           </tr>
           <tr>
             <td>Running untrusted HTML in a preview</td>
-            <td>Use a sandboxed iframe with <code>sandbox="allow-scripts"</code> and no same-origin access.</td>
+            <td>
+              Use a sandboxed iframe with <code>sandbox="allow-scripts"</code> and no same-origin
+              access.
+            </td>
           </tr>
         </tbody>
       </table>
@@ -107,7 +134,10 @@ clean = bleach.clean(submitted_html, tags=ALLOWED_TAGS, attributes=ALLOWED_ATTRS
     <h2>Uploads</h2>
     <ul>
       <li>Require authentication and rate limiting on the upload route.</li>
-      <li>Limit the accepted types by file signature — PNG, JPEG, GIF and WebP, for example — not by extension.</li>
+      <li>
+        Limit the accepted types by file signature — PNG, JPEG, GIF and WebP, for example — not by
+        extension.
+      </li>
       <li>Cap the request size on the server as well as in the client.</li>
       <li>Return only the URL your client needs; do not echo internal errors.</li>
       <li>Prefer <code>onImageUpload</code> when you need to attach CSRF or auth headers.</li>

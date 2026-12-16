@@ -1,6 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import type { RouteRecordRaw } from 'vue-router'
-import HomeView from '@/views/HomeView.vue'
 
 declare module 'vue-router' {
   interface RouteMeta {
@@ -15,7 +14,7 @@ export const routes: RouteRecordRaw[] = [
   {
     path: '/',
     name: 'home',
-    component: HomeView,
+    component: () => import('@/views/HomeView.vue'),
     meta: { title: 'Home' },
   },
   {
@@ -159,9 +158,17 @@ const router = createRouter({
 
 const APP_TITLE = import.meta.env.VITE_APP_TITLE || 'KEHEM IT Tools'
 
-router.afterEach((to) => {
+router.afterEach((to, from, failure) => {
+  if (failure) return
   const title = to.meta.title
   document.title = title ? `${title} · ${APP_TITLE}` : APP_TITLE
+  if (to.path !== from.path) {
+    // Keep the scroll container at the top on a fresh navigation, and let assistive
+    // tech know the page changed even though the document itself did not reload.
+    window.requestAnimationFrame(() => {
+      document.documentElement.dataset.route = to.name ? String(to.name) : 'unknown'
+    })
+  }
 })
 
 export default router

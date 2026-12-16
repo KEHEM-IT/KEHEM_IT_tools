@@ -12,17 +12,19 @@ npm run dev
 
 ## Scripts
 
-| Script | Description |
-| --- | --- |
-| `npm run dev` | Start the Vite dev server (http://localhost:5173) |
-| `npm run build` | Type-check with `vue-tsc`, then build for production |
-| `npm run preview` | Preview the production build locally |
-| `npm run type-check` | Run `vue-tsc` only |
+| Script                 | Description                                          |
+| ---------------------- | ---------------------------------------------------- |
+| `npm run dev`          | Start the Vite dev server (http://localhost:5173)    |
+| `npm run build`        | Type-check with `vue-tsc`, then build for production |
+| `npm run preview`      | Preview the production build locally                 |
+| `npm run type-check`   | Run `vue-tsc` only                                   |
+| `npm run format`       | Format sources with Prettier                         |
+| `npm run format:check` | Verify formatting without writing                    |
 
 ## Tools
 
-| Tool | Route | Notes |
-| --- | --- | --- |
+| Tool              | Route                  | Notes                                                                                                       |
+| ----------------- | ---------------------- | ----------------------------------------------------------------------------------------------------------- |
 | **Visual Weaver** | `/tools/visual-weaver` | Full documentation, API reference and a live playground for the `visual-weaver` rich-text editor. 18 pages. |
 
 ### Visual Weaver documentation
@@ -30,6 +32,11 @@ npm run dev
 The documentation lives at **https://tools.kehem.com/tools/visual-weaver** and is built with a
 dedicated docs shell (sidebar, search, on-this-page rail, light/dark theme). It is a separate
 design from the upstream Visual Weaver site — see `src/docs/`.
+
+Theming is global: `<html data-theme="light|dark">` is set before first paint by an inline script
+in `index.html` from `localStorage['kehem-theme']`, falling back to `prefers-color-scheme`, and is
+kept in sync by `src/composables/useTheme.ts`. The playground editor follows that theme by default
+(`theme: 'auto'` in its panel resolves to the site theme).
 
 Adding a documentation page:
 
@@ -116,13 +123,13 @@ Vercel project details and the assigned domains.
 
 The project is pre-configured for Vercel via `vercel.json`:
 
-| Setting | Value |
-| --- | --- |
-| Framework preset | Vite |
-| Install command | `npm ci` |
-| Build command | `npm run build` (`vue-tsc --build && vite build`) |
-| Output directory | `dist` |
-| Node version | 22 (`.nvmrc`) |
+| Setting          | Value                                             |
+| ---------------- | ------------------------------------------------- |
+| Framework preset | Vite                                              |
+| Install command  | `npm ci`                                          |
+| Build command    | `npm run build` (`vue-tsc --build && vite build`) |
+| Output directory | `dist`                                            |
+| Node version     | 22 (`.nvmrc`)                                     |
 
 Client-side routing is handled by a catch-all rewrite to `/index.html`, so deep links like
 `/tools` resolve to the SPA instead of a 404. Hashed assets under `/assets/*` are served
@@ -140,9 +147,9 @@ with `Cache-Control: public, max-age=31536000, immutable`; all responses get
 
 Set these in the Vercel project (Production, Preview and Development):
 
-| Name | Required | Example |
-| --- | --- | --- |
-| `VITE_APP_TITLE` | No | `KEHEM IT Tools` |
+| Name             | Required | Example          |
+| ---------------- | -------- | ---------------- |
+| `VITE_APP_TITLE` | No       | `KEHEM IT Tools` |
 
 Only variables prefixed with `VITE_` are exposed to the client bundle — never put secrets in them.
 
@@ -150,4 +157,3 @@ Only variables prefixed with `VITE_` are exposed to the client bundle — never 
 
 The Vercel project `kehem_it_tools` is linked to `KEHEM-IT/KEHEM_IT_tools` (production branch `main`).
 Pushing to `main` produces a production deployment; pull requests get preview deployments.
-

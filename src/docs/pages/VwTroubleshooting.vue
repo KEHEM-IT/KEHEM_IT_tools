@@ -19,9 +19,7 @@ onBeforeUnmount(() => {
   <header>
     <p class="docs-eyebrow">Reference</p>
     <h1>Troubleshooting</h1>
-    <p class="docs-lead">
-      The issues that come up most often, and where to look first.
-    </p>
+    <p class="docs-lead">The issues that come up most often, and where to look first.</p>
   </header>
 
   <section>
@@ -29,7 +27,11 @@ onBeforeUnmount(() => {
     <div class="docs-table-wrap">
       <table>
         <thead>
-          <tr><th scope="col">Symptom</th><th scope="col">Likely cause</th><th scope="col">Fix</th></tr>
+          <tr>
+            <th scope="col">Symptom</th>
+            <th scope="col">Likely cause</th>
+            <th scope="col">Fix</th>
+          </tr>
         </thead>
         <tbody>
           <tr>
@@ -45,7 +47,10 @@ onBeforeUnmount(() => {
           <tr>
             <td>No floating toolbar</td>
             <td>The mode is <code>'top'</code>, or the selection is collapsed.</td>
-            <td>Use <code>'floating'</code> or <code>'both'</code> and select a non-empty range inside the editor.</td>
+            <td>
+              Use <code>'floating'</code> or <code>'both'</code> and select a non-empty range inside
+              the editor.
+            </td>
           </tr>
           <tr>
             <td>DOM error during server rendering</td>
@@ -55,7 +60,10 @@ onBeforeUnmount(() => {
           <tr>
             <td>Form submits empty content</td>
             <td>The host is not a textarea, or source view was left open.</td>
-            <td>Initialize a textarea with a <code>name</code>, or read <code>getValue()</code> at submit time. Exit source view before submitting.</td>
+            <td>
+              Initialize a textarea with a <code>name</code>, or read <code>getValue()</code> at
+              submit time. Exit source view before submitting.
+            </td>
           </tr>
           <tr>
             <td>Math button missing</td>
@@ -64,7 +72,10 @@ onBeforeUnmount(() => {
           </tr>
           <tr>
             <td>Image upload returns nothing</td>
-            <td>The endpoint's field name differs from <code>file</code>, or the response shape is not recognised.</td>
+            <td>
+              The endpoint's field name differs from <code>file</code>, or the response shape is not
+              recognised.
+            </td>
             <td>Set <code>imageUploadField</code>, or return <code>{ "url": "…" }</code>.</td>
           </tr>
           <tr>
@@ -75,7 +86,10 @@ onBeforeUnmount(() => {
           <tr>
             <td>Content looks different after saving</td>
             <td>A sanitizer on the server removed tags or attributes.</td>
-            <td>Extend the allow-list (for example MathML, citation ids) to match what the editor emits.</td>
+            <td>
+              Extend the allow-list (for example MathML, citation ids) to match what the editor
+              emits.
+            </td>
           </tr>
         </tbody>
       </table>
@@ -89,9 +103,7 @@ onBeforeUnmount(() => {
       server-rendered framework, mount first and destroy on unmount:
     </p>
     <pre><code>{{ csr }}</code></pre>
-    <p>
-      Nuxt users can also scope the plugin to the client with a <code>.client.ts</code> suffix.
-    </p>
+    <p>Nuxt users can also scope the plugin to the client with a <code>.client.ts</code> suffix.</p>
   </section>
 
   <section>
@@ -122,8 +134,13 @@ onBeforeUnmount(() => {
     <h2>Getting help</h2>
     <p>
       If something is not covered here, check the
-      <a href="https://github.com/KEHEM-IT/Visual-Weaver/issues" target="_blank" rel="noreferrer">issue tracker</a>
-      or the <a href="https://github.com/KEHEM-IT/Visual-Weaver" target="_blank" rel="noreferrer">repository</a>
+      <a href="https://github.com/KEHEM-IT/Visual-Weaver/issues" target="_blank" rel="noreferrer"
+        >issue tracker</a
+      >
+      or the
+      <a href="https://github.com/KEHEM-IT/Visual-Weaver" target="_blank" rel="noreferrer"
+        >repository</a
+      >
       for the source and examples.
     </p>
   </section>

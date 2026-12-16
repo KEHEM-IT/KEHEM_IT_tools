@@ -94,25 +94,34 @@ app.post('/api/images', protectUpload, (req, res) => {
   <section>
     <h2>Tables</h2>
     <p>
-      Open <strong>Insert table</strong> and type the row and column counts, or hover the visual grid
-      to preview a size and click to select it. From the keyboard, <kbd>Tab</kbd> into the grid, use
-      the arrow keys to preview and press <kbd>Enter</kbd> or <kbd>Space</kbd> to select.
+      Open <strong>Insert table</strong> and type the row and column counts, or hover the visual
+      grid to preview a size and click to select it. From the keyboard, <kbd>Tab</kbd> into the
+      grid, use the arrow keys to preview and press <kbd>Enter</kbd> or <kbd>Space</kbd> to select.
     </p>
     <div class="docs-table-wrap">
       <table>
         <thead>
-          <tr><th scope="col">Input</th><th scope="col">Limit</th></tr>
+          <tr>
+            <th scope="col">Input</th>
+            <th scope="col">Limit</th>
+          </tr>
         </thead>
         <tbody>
-          <tr><td>Visual grid</td><td>Up to 8 rows × 10 columns</td></tr>
-          <tr><td>Numeric fields</td><td>Up to 20 rows × 10 columns</td></tr>
+          <tr>
+            <td>Visual grid</td>
+            <td>Up to 8 rows × 10 columns</td>
+          </tr>
+          <tr>
+            <td>Numeric fields</td>
+            <td>Up to 20 rows × 10 columns</td>
+          </tr>
         </tbody>
       </table>
     </div>
     <p>
       Hover a cell, or place the caret inside it, to reveal the contextual controls. The small
-      <strong>+</strong> beside a row inserts a row below it; the <strong>+</strong> at the bottom of
-      a cell inserts a column after it. New cells are empty and the caret moves into them.
+      <strong>+</strong> beside a row inserts a row below it; the <strong>+</strong> at the bottom
+      of a cell inserts a column after it. New cells are empty and the caret moves into them.
     </p>
     <p>
       With the keyboard, move the caret into a cell and press <kbd>Tab</kbd> to reach the contextual
@@ -128,7 +137,8 @@ app.post('/api/images', protectUpload, (req, res) => {
       image also removes its caption.
     </p>
     <p>
-      Drag the editor's bottom grip to resize the editor height itself, or focus the grip and use the
+      Drag the editor's bottom grip to resize the editor height itself, or focus the grip and use
+      the
       <kbd>↑</kbd> and <kbd>↓</kbd> keys.
     </p>
     <p>
@@ -183,16 +193,18 @@ app.post('/api/images', protectUpload, (req, res) => {
   <section>
     <h2>ImgBB</h2>
     <p>
-      ImgBB hosts the file and returns a shareable URL. Use a server-side route so your API key never
-      reaches the editor.
+      ImgBB hosts the file and returns a shareable URL. Use a server-side route so your API key
+      never reaches the editor.
     </p>
     <ol>
       <li>
-        Create an API key at <a href="https://api.imgbb.com/" target="_blank" rel="noreferrer">api.imgbb.com</a>
-        and set <code>IMGBB_API_KEY</code> in your server environment or hosting secrets.
+        Create an API key at
+        <a href="https://api.imgbb.com/" target="_blank" rel="noreferrer">api.imgbb.com</a> and set
+        <code>IMGBB_API_KEY</code> in your server environment or hosting secrets.
       </li>
       <li>
-        In an existing Express app on Node.js 22 or newer, install Multer and save the route below as
+        In an existing Express app on Node.js 22 or newer, install Multer and save the route below
+        as
         <code>imgbb-upload.mjs</code>.
       </li>
     </ol>
@@ -211,8 +223,8 @@ installImgBBUpload(app, protectUpload)</code></pre>
   imageUploadField: 'image'
 })</code></pre>
     <p>
-      Open <strong>Insert image</strong>, choose a file and wait for the preview before inserting. If
-      you host the route on another origin, configure CORS for your frontend origin, and use
+      Open <strong>Insert image</strong>, choose a file and wait for the preview before inserting.
+      If you host the route on another origin, configure CORS for your frontend origin, and use
       <code>onImageUpload</code> when you need to attach authentication or CSRF headers.
     </p>
   </section>
@@ -220,11 +232,11 @@ installImgBBUpload(app, protectUpload)</code></pre>
   <section>
     <h2>Video embeds</h2>
     <p>
-      Paste a public YouTube, Vimeo or Facebook URL into <strong>Insert video</strong> and the preview
-      loads automatically. <strong>Insert</strong> becomes available once the frame loads; there is
-      no confirmation checkbox. A loaded frame does not guarantee playback — private videos and
-      providers that block embedding may still show an error. The provider receives a request when
-      its preview loads.
+      Paste a public YouTube, Vimeo or Facebook URL into <strong>Insert video</strong> and the
+      preview loads automatically. <strong>Insert</strong> becomes available once the frame loads;
+      there is no confirmation checkbox. A loaded frame does not guarantee playback — private videos
+      and providers that block embedding may still show an error. The provider receives a request
+      when its preview loads.
     </p>
   </section>
 </template>

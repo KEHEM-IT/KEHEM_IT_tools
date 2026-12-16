@@ -197,8 +197,8 @@ document.querySelector('#read').onclick = () => {
     />
     <p>
       This very documentation site uses the same pattern — the editor in the
-      <RouterLink :to="{ name: 'vw-playground' }">playground</RouterLink> is a Vue wrapper around the
-      published package.
+      <RouterLink :to="{ name: 'vw-playground' }">playground</RouterLink> is a Vue wrapper around
+      the published package.
     </p>
   </section>
 
@@ -236,8 +236,8 @@ export default defineNuxtPlugin(() => {
     />
     <p>
       The wrapper is controlled: when the <code>value</code> prop changes from outside, the editor
-      content is replaced. The refs around <code>onChange</code> keep the editor from being recreated
-      on every render.
+      content is replaced. The refs around <code>onChange</code> keep the editor from being
+      recreated on every render.
     </p>
   </section>
 
@@ -253,9 +253,7 @@ export default defineNuxtPlugin(() => {
 
   <section>
     <h2>Vanilla JavaScript</h2>
-    <p>
-      With a bundler such as Vite, import the package directly. Nothing else is required.
-    </p>
+    <p>With a bundler such as Vite, import the package directly. Nothing else is required.</p>
     <pre><code>{{ vanilla }}</code></pre>
   </section>
 
@@ -264,14 +262,35 @@ export default defineNuxtPlugin(() => {
     <div class="docs-table-wrap">
       <table>
         <thead>
-          <tr><th scope="col">Step</th><th scope="col">Why</th></tr>
+          <tr>
+            <th scope="col">Step</th>
+            <th scope="col">Why</th>
+          </tr>
         </thead>
         <tbody>
-          <tr><td>Import the CSS once</td><td>The toolbar and dialogs need the stylesheet to render correctly.</td></tr>
-          <tr><td>Create in a mount hook</td><td>The constructor needs a DOM element.</td></tr>
-          <tr><td>Destroy on unmount</td><td>Removes document-level listeners and dialogs.</td></tr>
-          <tr><td>Guard value sync</td><td>Compare with <code>getValue()</code> before calling <code>setValue()</code> to avoid caret jumps.</td></tr>
-          <tr><td>Render HTML safely</td><td>Sanitize on the server before displaying user-submitted content.</td></tr>
+          <tr>
+            <td>Import the CSS once</td>
+            <td>The toolbar and dialogs need the stylesheet to render correctly.</td>
+          </tr>
+          <tr>
+            <td>Create in a mount hook</td>
+            <td>The constructor needs a DOM element.</td>
+          </tr>
+          <tr>
+            <td>Destroy on unmount</td>
+            <td>Removes document-level listeners and dialogs.</td>
+          </tr>
+          <tr>
+            <td>Guard value sync</td>
+            <td>
+              Compare with <code>getValue()</code> before calling <code>setValue()</code> to avoid
+              caret jumps.
+            </td>
+          </tr>
+          <tr>
+            <td>Render HTML safely</td>
+            <td>Sanitize on the server before displaying user-submitted content.</td>
+          </tr>
         </tbody>
       </table>
     </div>

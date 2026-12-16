@@ -1,10 +1,14 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
+import { detectLanguage, highlightCode } from '../codeTheme'
+import { iconClass } from '../icons'
 
 export interface CodeTab {
   label: string
   icon?: string
   code: string
+  /** highlight.js language id; auto-detected when omitted. */
+  lang?: string
 }
 
 const props = defineProps<{
@@ -22,6 +26,12 @@ watch(
   },
 )
 
+const highlighted = computed(() => {
+  const tab = props.tabs[active.value]
+  if (!tab) return ''
+  return highlightCode(tab.code, tab.lang ?? detectLanguage(tab.code))
+})
+
 const copied = ref(false)
 
 function copy() {
@@ -37,6 +47,10 @@ function copy() {
     },
   )
 }
+
+function step(direction: 1 | -1) {
+  active.value = (active.value + direction + props.tabs.length) % props.tabs.length
+}
 </script>
 
 <template>
@@ -50,25 +64,26 @@ function copy() {
         :aria-selected="active === index"
         :tabindex="active === index ? 0 : -1"
         @click="active = index"
-        @keydown.right.prevent="active = (index + 1) % tabs.length"
-        @keydown.left.prevent="active = (index - 1 + tabs.length) % tabs.length"
+        @keydown.right.prevent="step(1)"
+        @keydown.left.prevent="step(-1)"
       >
-        <i v-if="tab.icon" :class="`fa-solid fa-${tab.icon}`" aria-hidden="true"></i>
+        <i v-if="tab.icon" :class="iconClass(tab.icon)" aria-hidden="true"></i>
         {{ tab.label }}
       </button>
       <span style="flex: 1" />
       <button
         type="button"
+        class="code-tabs-copy"
         :aria-label="copied ? 'Copied' : 'Copy code'"
         :title="copied ? 'Copied' : 'Copy'"
         @click="copy"
       >
         <i :class="copied ? 'fa-solid fa-check' : 'fa-regular fa-copy'" aria-hidden="true"></i>
-        {{ copied ? 'Copied' : '' }}
+        <span v-if="copied">Copied</span>
       </button>
     </div>
-    <div class="code-tabs-body">
-      <pre><code>{{ tabs[active]?.code }}</code></pre>
+    <div class="code-tabs-body" role="tabpanel">
+      <pre><code class="hljs" v-html="highlighted"></code></pre>
     </div>
   </div>
 </template>

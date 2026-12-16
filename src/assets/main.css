@@ -1,27 +1,43 @@
+/* ==========================================================================
+   KEHEM IT Tools — app shell styles (home, tools, 404)
+   The documentation has its own design system in src/docs/theme.css.
+   Colour scheme is driven by <html data-theme="light|dark">, set in index.html
+   before first paint and kept in sync by src/composables/useTheme.ts.
+   ========================================================================== */
+
 :root {
   --color-bg: #f8fafc;
   --color-surface: #ffffff;
+  --color-surface-2: #f1f5f9;
   --color-text: #0f172a;
   --color-muted: #64748b;
   --color-border: #e2e8f0;
   --color-accent: #2563eb;
+  --color-accent-soft: #e8ecff;
 
-  color-scheme: light dark;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  color-scheme: light;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    Arial,
+    sans-serif;
   line-height: 1.5;
   color: var(--color-text);
   background-color: var(--color-bg);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-bg: #0b1120;
-    --color-surface: #111827;
-    --color-text: #e5e7eb;
-    --color-muted: #94a3b8;
-    --color-border: #1f2937;
-    --color-accent: #60a5fa;
-  }
+html[data-theme='dark'] {
+  --color-bg: #0b1120;
+  --color-surface: #111827;
+  --color-surface-2: #1a2233;
+  --color-text: #e5e7eb;
+  --color-muted: #94a3b8;
+  --color-border: #1f2937;
+  --color-accent: #60a5fa;
+  --color-accent-soft: #17233d;
+  color-scheme: dark;
 }
 
 *,
@@ -30,15 +46,21 @@
   box-sizing: border-box;
 }
 
+html,
+body {
+  min-height: 100%;
+}
+
 body {
   margin: 0;
-  min-height: 100vh;
   background-color: var(--color-bg);
   color: var(--color-text);
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
 }
 
 h1 {
-  font-size: 1.75rem;
+  font-size: clamp(1.5rem, 4vw, 1.85rem);
   line-height: 1.2;
   margin: 0 0 0.5rem;
 }
@@ -48,7 +70,109 @@ p {
   color: var(--color-muted);
 }
 
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+}
+
 button {
   font: inherit;
   cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+/* ------------------------------------------------------------ skeletons */
+
+.sk {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--color-surface-2, #eef2f7);
+}
+
+.sk::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, currentColor 8%, transparent),
+    transparent
+  );
+  animation: sk-shimmer 1.3s ease-in-out infinite;
+}
+
+html[data-theme='dark'] .sk::after {
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 7%), transparent);
+}
+
+.sk-line {
+  height: 12px;
+}
+
+.sk-title {
+  height: 26px;
+  width: 52%;
+  margin-bottom: 1rem;
+}
+
+.sk-sub {
+  height: 12px;
+  width: 74%;
+  margin-bottom: 1.6rem;
+}
+
+.sk-card {
+  height: 62px;
+  border-radius: 0.75rem;
+}
+
+@keyframes sk-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk::after {
+    animation: none;
+  }
+}
+
+/* --------------------------------------------------- page transitions */
+
+.page-enter-active,
+.page-leave-active {
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease;
+}
+
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.page-leave-to {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter-active,
+  .page-leave-active {
+    transition-duration: 0.01ms;
+  }
 }

@@ -2,15 +2,19 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import VisualWeaver from 'visual-weaver'
 import 'visual-weaver/style.css'
+import { theme as siteTheme } from '@/composables/useTheme'
 
 /* ------------------------------------------------------------------ state */
 
 const mountEl = ref<HTMLElement | null>(null)
 const editor = shallowRef<VisualWeaver | null>(null)
+/** Bumped whenever the instance is recreated, so option-bound watchers only fire on demand. */
+const instance = ref(0)
 
 const variant = ref<'full' | 'lite'>('full')
 const mode = ref<'top' | 'floating' | 'both'>('both')
-const theme = ref<'light' | 'dark' | 'auto'>('light')
+/** '' follows the site theme. */
+const editorTheme = ref<'auto' | 'light' | 'dark'>('auto')
 const height = ref(300)
 const placeholder = ref('Write something…')
 const readonly = ref(false)
@@ -19,6 +23,17 @@ const codeView = ref(true)
 const fullscreen = ref(true)
 const objectControls = ref(true)
 const resize = ref(true)
+
+const resolvedTheme = computed<'light' | 'dark'>(() =>
+  editorTheme.value === 'auto' ? siteTheme.value : editorTheme.value,
+)
+
+const themeNote = computed(() => {
+  if (editorTheme.value === 'auto') {
+    return `Following the site theme — currently ${siteTheme.value}. Switch the site theme with the sun/moon button in the top bar.`
+  }
+  return `Pinned to ${editorTheme.value}, independent of the site theme.`
+})
 
 const starter = `<h2>Visual Weaver playground</h2>
 <p>Select a word and try the <strong>floating toolbar</strong>. The top toolbar carries the rest of the tools.</p>
@@ -30,15 +45,38 @@ const starter = `<h2>Visual Weaver playground</h2>
 
 const html = ref(starter)
 const text = ref('')
-const outputTab = ref<'html' | 'preview'>('html')
+const outputTab = ref<'html' | 'preview' | 'options'>('html')
 const copied = ref(false)
 
 const allTools = [
-  'undo', 'redo', 'style', 'font', 'fontsize', 'color',
-  'bold', 'italic', 'underline', 'strikethrough', 'subscript', 'superscript', 'reference', 'clear',
-  'align', 'ul', 'ol', 'indent', 'outdent',
-  'link', 'image', 'video', 'table', 'hr',
-  'blockquote', 'code', 'codeview', 'fullscreen',
+  'undo',
+  'redo',
+  'style',
+  'font',
+  'fontsize',
+  'color',
+  'bold',
+  'italic',
+  'underline',
+  'strikethrough',
+  'subscript',
+  'superscript',
+  'reference',
+  'clear',
+  'align',
+  'ul',
+  'ol',
+  'indent',
+  'outdent',
+  'link',
+  'image',
+  'video',
+  'table',
+  'hr',
+  'blockquote',
+  'code',
+  'codeview',
+  'fullscreen',
 ]
 
 const enabledTools = ref<Set<string>>(new Set(allTools))
@@ -52,7 +90,11 @@ function toggleTool(tool: string, on: boolean) {
   enabledTools.value = next
 }
 
-/* ------------------------------------------------------------------ editor */
+function bulkTools(on: boolean) {
+  enabledTools.value = new Set(on ? allTools : [])
+}
+
+/* ------------------------------------------------------------ editor setup */
 
 function createEditor() {
   if (!mountEl.value) return
@@ -60,7 +102,7 @@ function createEditor() {
   editor.value = new VisualWeaver(mountEl.value, {
     variant: variant.value,
     mode: mode.value,
-    theme: theme.value,
+    theme: resolvedTheme.value,
     height: height.value,
     placeholder: placeholder.value,
     readonly: readonly.value,
@@ -79,16 +121,8 @@ function createEditor() {
       text.value = instance.getText()
     },
   })
+  instance.value += 1
 }
-
-/* Rebuild when an option changes, keeping the current document. */
-watch(
-  [variant, mode, theme, height, placeholder, readonly, wordCount, codeView, fullscreen, objectControls, resize, disabledTools],
-  async () => {
-    await nextTick()
-    createEditor()
-  },
-)
 
 onMounted(() => {
   createEditor()
@@ -99,10 +133,59 @@ onBeforeUnmount(() => {
   editor.value = null
 })
 
+/* ----------------------------------------------------- live option settling */
+
+/** Options that need a fresh instance: the variant builds a different toolbar/markup. */
+watch(variant, async () => {
+  await nextTick()
+  createEditor()
+})
+
+/** Everything else can be applied to the running instance without losing the caret. */
+watch(
+  [mode, height, placeholder, readonly, themeNote, instance],
+  () => {
+    const current = editor.value
+    if (!current) return
+    current.setOptions({
+      mode: mode.value,
+      height: height.value,
+      placeholder: placeholder.value,
+      readonly: readonly.value,
+    })
+  },
+  { flush: 'post' },
+)
+
+/** The editor theme follows the resolved theme (site theme when set to auto). */
+watch(
+  resolvedTheme,
+  (next) => {
+    editor.value?.setOptions({ theme: next })
+  },
+  { flush: 'post' },
+)
+
+/** Toolbar layout changes need a rebuild, because the buttons are built once. */
+watch(
+  disabledTools,
+  async () => {
+    await nextTick()
+    createEditor()
+  },
+  { deep: true },
+)
+
+watch([wordCount, codeView, fullscreen, objectControls, resize], async () => {
+  await nextTick()
+  createEditor()
+})
+
 /* ------------------------------------------------------------------ output */
 
 async function copyHtml() {
-  await navigator.clipboard?.writeText(html.value)
+  if (!navigator.clipboard?.writeText) return
+  await navigator.clipboard.writeText(html.value).catch(() => {})
   copied.value = true
   window.setTimeout(() => (copied.value = false), 1600)
 }
@@ -110,6 +193,12 @@ async function copyHtml() {
 function reset() {
   html.value = starter
   createEditor()
+}
+
+function clearAll() {
+  html.value = ''
+  createEditor()
+  void nextTick(() => editor.value?.focus())
 }
 
 const stats = computed(() => {
@@ -121,7 +210,7 @@ const optionsSnippet = computed(() => {
   const lines = [
     `variant: '${variant.value}'`,
     `mode: '${mode.value}'`,
-    `theme: '${theme.value}'`,
+    `theme: '${resolvedTheme.value}'`,
     `height: ${height.value}`,
     `placeholder: '${placeholder.value}'`,
   ]
@@ -143,19 +232,30 @@ const optionsSnippet = computed(() => {
     <p class="docs-eyebrow">Getting started</p>
     <h1>Playground</h1>
     <p class="docs-lead">
-      A live editor wired to a settings panel. Change an option and the editor is rebuilt with your
-      current draft kept in place. The snippet below the panel is exactly what produced it.
+      A live editor wired to a settings panel. Structural options rebuild the editor with your draft
+      kept in place; the rest update the running instance through <code>setOptions()</code>. The
+      snippet below is exactly what produced it.
     </p>
   </header>
 
-  <section>
+  <section class="pg-section">
     <div class="pg">
       <div class="pg-stage">
         <div class="pg-stage-head">
           <span class="pg-dot" />
           Live editor
-          <span style="margin-left: auto; font-weight: 500">
-            {{ stats.words }} words · {{ stats.chars }} chars
+          <span class="pg-stage-meta">
+            <span class="pg-chip"
+              ><i class="fa-solid fa-layer-group" aria-hidden="true"></i
+              >{{ variant === 'lite' ? 'Lite preset' : 'Full' }}</span
+            >
+            <span class="pg-chip"
+              ><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i
+              >{{ resolvedTheme }}</span
+            >
+            <span class="pg-chip"
+              ><i class="fa-solid fa-font" aria-hidden="true"></i>{{ stats.words }} words</span
+            >
           </span>
         </div>
 
@@ -166,6 +266,10 @@ const optionsSnippet = computed(() => {
             <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
             Reset content
           </button>
+          <button type="button" class="docs-link-btn" @click="clearAll">
+            <i class="fa-solid fa-eraser" aria-hidden="true"></i>
+            Empty it
+          </button>
           <button type="button" class="docs-link-btn" @click="editor?.focus()">
             <i class="fa-solid fa-arrow-pointer" aria-hidden="true"></i>
             Focus
@@ -175,69 +279,123 @@ const optionsSnippet = computed(() => {
 
       <div class="pg-panel">
         <h3>Build</h3>
+
         <div class="pg-field">
-          <label for="pg-variant">Variant</label>
-          <select id="pg-variant" v-model="variant">
-            <option value="full">Full</option>
-            <option value="lite">Lite preset</option>
-          </select>
+          <span class="pg-label" id="pg-variant-label">Variant</span>
+          <div class="pg-seg" role="group" aria-labelledby="pg-variant-label">
+            <button type="button" :aria-pressed="variant === 'full'" @click="variant = 'full'">
+              Full
+            </button>
+            <button type="button" :aria-pressed="variant === 'lite'" @click="variant = 'lite'">
+              Lite
+            </button>
+          </div>
         </div>
 
         <div class="pg-field">
-          <label for="pg-mode">Mode</label>
-          <select id="pg-mode" v-model="mode">
-            <option value="both">both</option>
-            <option value="top">top</option>
-            <option value="floating">floating</option>
-          </select>
+          <span class="pg-label" id="pg-mode-label">Toolbar mode</span>
+          <div class="pg-seg pg-seg-3" role="group" aria-labelledby="pg-mode-label">
+            <button type="button" :aria-pressed="mode === 'both'" @click="mode = 'both'">
+              Both
+            </button>
+            <button type="button" :aria-pressed="mode === 'top'" @click="mode = 'top'">Top</button>
+            <button type="button" :aria-pressed="mode === 'floating'" @click="mode = 'floating'">
+              Floating
+            </button>
+          </div>
         </div>
 
         <div class="pg-field">
-          <label for="pg-theme">Theme</label>
-          <select id="pg-theme" v-model="theme">
-            <option value="light">light</option>
-            <option value="dark">dark</option>
-            <option value="auto">auto</option>
-          </select>
+          <span class="pg-label" id="pg-theme-label">Editor theme</span>
+          <div class="pg-seg pg-seg-3" role="group" aria-labelledby="pg-theme-label">
+            <button
+              type="button"
+              :aria-pressed="editorTheme === 'auto'"
+              @click="editorTheme = 'auto'"
+            >
+              Site
+            </button>
+            <button
+              type="button"
+              :aria-pressed="editorTheme === 'light'"
+              @click="editorTheme = 'light'"
+            >
+              Light
+            </button>
+            <button
+              type="button"
+              :aria-pressed="editorTheme === 'dark'"
+              @click="editorTheme = 'dark'"
+            >
+              Dark
+            </button>
+          </div>
+          <p class="pg-hint">{{ themeNote }}</p>
         </div>
 
         <div class="pg-field">
-          <label for="pg-height">Height</label>
-          <input id="pg-height" v-model.number="height" type="number" min="160" max="720" step="20" />
+          <label for="pg-height" class="pg-label">
+            Height
+            <span class="pg-value">{{ height }}px</span>
+          </label>
+          <input
+            id="pg-height"
+            v-model.number="height"
+            class="pg-range"
+            type="range"
+            min="180"
+            max="640"
+            step="20"
+          />
         </div>
 
         <div class="pg-field">
-          <label for="pg-placeholder">Placeholder</label>
+          <label for="pg-placeholder" class="pg-label">Placeholder</label>
           <input id="pg-placeholder" v-model="placeholder" type="text" />
         </div>
 
         <h3>Switches</h3>
-        <label class="pg-switch">
-          Read only
-          <input v-model="readonly" type="checkbox" />
-        </label>
-        <label class="pg-switch">
-          Word count
-          <input v-model="wordCount" type="checkbox" />
-        </label>
-        <label class="pg-switch">
-          Code view
-          <input v-model="codeView" type="checkbox" />
-        </label>
-        <label class="pg-switch">
-          Fullscreen
-          <input v-model="fullscreen" type="checkbox" />
-        </label>
-        <label class="pg-switch">
-          Object controls
-          <input v-model="objectControls" type="checkbox" />
-        </label>
-        <label class="pg-switch">
-          Resize grip
-          <input v-model="resize" type="checkbox" />
-        </label>
+        <div class="pg-switches">
+          <label class="pg-toggle">
+            <span>Read only</span>
+            <input v-model="readonly" type="checkbox" role="switch" />
+            <span class="pg-toggle-track" aria-hidden="true"><span /></span>
+          </label>
+          <label class="pg-toggle">
+            <span>Word count</span>
+            <input v-model="wordCount" type="checkbox" role="switch" />
+            <span class="pg-toggle-track" aria-hidden="true"><span /></span>
+          </label>
+          <label class="pg-toggle">
+            <span>Code view</span>
+            <input v-model="codeView" type="checkbox" role="switch" />
+            <span class="pg-toggle-track" aria-hidden="true"><span /></span>
+          </label>
+          <label class="pg-toggle">
+            <span>Fullscreen</span>
+            <input v-model="fullscreen" type="checkbox" role="switch" />
+            <span class="pg-toggle-track" aria-hidden="true"><span /></span>
+          </label>
+          <label class="pg-toggle">
+            <span>Object controls</span>
+            <input v-model="objectControls" type="checkbox" role="switch" />
+            <span class="pg-toggle-track" aria-hidden="true"><span /></span>
+          </label>
+          <label class="pg-toggle">
+            <span>Resize grip</span>
+            <input v-model="resize" type="checkbox" role="switch" />
+            <span class="pg-toggle-track" aria-hidden="true"><span /></span>
+          </label>
+        </div>
 
-        <h3>Tools</h3>
+        <div class="pg-tools-head">
+          <h3>Tools</h3>
+          <div class="pg-tools-bulk">
+            <button type="button" class="pg-mini" @click="bulkTools(true)">All</button>
+            <button type="button" class="pg-mini" @click="bulkTools(false)">None</button>
+          </div>
+        </div>
+
         <div class="pg-tools">
           <label v-for="tool in allTools" :key="tool">
             <input
@@ -253,9 +411,10 @@ const optionsSnippet = computed(() => {
 
     <div class="pg-output">
       <div class="pg-output-head">
-        <div class="pg-tabs">
+        <div class="pg-tabs" role="tablist" aria-label="Playground output">
           <button
             type="button"
+            role="tab"
             :aria-selected="outputTab === 'html'"
             @click="outputTab = 'html'"
           >
@@ -264,31 +423,39 @@ const optionsSnippet = computed(() => {
           </button>
           <button
             type="button"
+            role="tab"
             :aria-selected="outputTab === 'preview'"
             @click="outputTab = 'preview'"
           >
             <i class="fa-solid fa-eye" aria-hidden="true"></i>
             Preview
           </button>
-        </div>
-        <span style="display: flex; gap: 0.4rem">
-          <button type="button" class="docs-link-btn" style="height: 28px" @click="copyHtml">
-            <i :class="copied ? 'fa-solid fa-check' : 'fa-regular fa-copy'" aria-hidden="true"></i>
-            {{ copied ? 'Copied' : 'Copy' }}
+          <button
+            type="button"
+            role="tab"
+            :aria-selected="outputTab === 'options'"
+            @click="outputTab = 'options'"
+          >
+            <i class="fa-solid fa-sliders" aria-hidden="true"></i>
+            Options
           </button>
-        </span>
+        </div>
+        <button type="button" class="docs-link-btn pg-copy" @click="copyHtml">
+          <i :class="copied ? 'fa-solid fa-check' : 'fa-regular fa-copy'" aria-hidden="true"></i>
+          {{ copied ? 'Copied' : 'Copy' }}
+        </button>
       </div>
 
       <pre v-if="outputTab === 'html'"><code>{{ html }}</code></pre>
-      <div v-else class="pg-preview" v-html="html" />
+      <div v-else-if="outputTab === 'preview'" class="pg-preview" v-html="html" />
+      <pre v-else><code>{{ optionsSnippet }}</code></pre>
     </div>
 
-    <h2>Options behind this editor</h2>
-    <pre><code>{{ optionsSnippet }}</code></pre>
     <p class="pg-note">
-      The panel rebuilds the instance whenever an option changes, which is the same thing you would
-      do in your app after the user saves. For live changes without a rebuild, use
-      <code>setOptions()</code> and <code>setReadonly()</code>.
+      <strong>How it works.</strong> Variant, tool selection and footer switches rebuild the
+      instance; mode, height, placeholder, read-only and theme go through
+      <code>setOptions()</code> on the running instance. <code>theme: 'auto'</code> here resolves to
+      the site theme so the editor follows the page.
     </p>
   </section>
 </template>

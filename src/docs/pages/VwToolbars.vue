@@ -35,7 +35,11 @@ const liteTools = `new VisualWeaverLite('#article', {
     <div class="docs-table-wrap">
       <table>
         <thead>
-          <tr><th scope="col">Mode</th><th scope="col">Behaviour</th><th scope="col">Use it for</th></tr>
+          <tr>
+            <th scope="col">Mode</th>
+            <th scope="col">Behaviour</th>
+            <th scope="col">Use it for</th>
+          </tr>
         </thead>
         <tbody>
           <tr>
@@ -126,17 +130,56 @@ const liteTools = `new VisualWeaverLite('#article', {
     <div class="docs-table-wrap">
       <table>
         <thead>
-          <tr><th scope="col">Group</th><th scope="col">IDs</th></tr>
+          <tr>
+            <th scope="col">Group</th>
+            <th scope="col">IDs</th>
+          </tr>
         </thead>
         <tbody>
-          <tr><td>History</td><td><code>undo</code>, <code>redo</code></td></tr>
-          <tr><td>Text style</td><td><code>style</code>, <code>font</code>, <code>fontsize</code>, <code>color</code></td></tr>
-          <tr><td>Character formatting</td><td><code>bold</code>, <code>italic</code>, <code>underline</code>, <code>strikethrough</code>, <code>subscript</code>, <code>superscript</code>, <code>reference</code>, <code>clear</code></td></tr>
-          <tr><td>Structure</td><td><code>align</code>, <code>ul</code>, <code>ol</code>, <code>indent</code>, <code>outdent</code></td></tr>
-          <tr><td>Insert</td><td><code>link</code>, <code>unlink</code>, <code>image</code>, <code>video</code>, <code>table</code>, <code>hr</code></td></tr>
-          <tr><td>Blocks</td><td><code>blockquote</code>, <code>code</code></td></tr>
-          <tr><td>Views</td><td><code>codeview</code>, <code>fullscreen</code></td></tr>
-          <tr><td>Optional</td><td><code>math</code> (needs <code>math: true</code> and KaTeX), <code>help</code></td></tr>
+          <tr>
+            <td>History</td>
+            <td><code>undo</code>, <code>redo</code></td>
+          </tr>
+          <tr>
+            <td>Text style</td>
+            <td>
+              <code>style</code>, <code>font</code>, <code>fontsize</code>, <code>color</code>
+            </td>
+          </tr>
+          <tr>
+            <td>Character formatting</td>
+            <td>
+              <code>bold</code>, <code>italic</code>, <code>underline</code>,
+              <code>strikethrough</code>, <code>subscript</code>, <code>superscript</code>,
+              <code>reference</code>, <code>clear</code>
+            </td>
+          </tr>
+          <tr>
+            <td>Structure</td>
+            <td>
+              <code>align</code>, <code>ul</code>, <code>ol</code>, <code>indent</code>,
+              <code>outdent</code>
+            </td>
+          </tr>
+          <tr>
+            <td>Insert</td>
+            <td>
+              <code>link</code>, <code>unlink</code>, <code>image</code>, <code>video</code>,
+              <code>table</code>, <code>hr</code>
+            </td>
+          </tr>
+          <tr>
+            <td>Blocks</td>
+            <td><code>blockquote</code>, <code>code</code></td>
+          </tr>
+          <tr>
+            <td>Views</td>
+            <td><code>codeview</code>, <code>fullscreen</code></td>
+          </tr>
+          <tr>
+            <td>Optional</td>
+            <td><code>math</code> (needs <code>math: true</code> and KaTeX), <code>help</code></td>
+          </tr>
         </tbody>
       </table>
     </div>
@@ -161,16 +204,28 @@ const liteTools = `new VisualWeaverLite('#article', {
       <table>
         <tbody>
           <tr>
-            <td><code>math-fraction</code></td><td><code>math-root</code></td><td><code>math-nth-root</code></td>
-            <td><code>math-power</code></td><td><code>math-subscript</code></td><td><code>math-sum</code></td>
+            <td><code>math-fraction</code></td>
+            <td><code>math-root</code></td>
+            <td><code>math-nth-root</code></td>
+            <td><code>math-power</code></td>
+            <td><code>math-subscript</code></td>
+            <td><code>math-sum</code></td>
           </tr>
           <tr>
-            <td><code>math-integral</code></td><td><code>math-limit</code></td><td><code>math-matrix</code></td>
-            <td><code>math-derivative</code></td><td><code>math-partial</code></td><td><code>math-absolute</code></td>
+            <td><code>math-integral</code></td>
+            <td><code>math-limit</code></td>
+            <td><code>math-matrix</code></td>
+            <td><code>math-derivative</code></td>
+            <td><code>math-partial</code></td>
+            <td><code>math-absolute</code></td>
           </tr>
           <tr>
-            <td><code>math-log</code></td><td><code>math-vector</code></td><td><code>math-product</code></td>
-            <td><code>math-inequality</code></td><td><code>math-pi</code></td><td><code>math-infinity</code></td>
+            <td><code>math-log</code></td>
+            <td><code>math-vector</code></td>
+            <td><code>math-product</code></td>
+            <td><code>math-inequality</code></td>
+            <td><code>math-pi</code></td>
+            <td><code>math-infinity</code></td>
           </tr>
         </tbody>
       </table>
@@ -180,23 +235,48 @@ const liteTools = `new VisualWeaverLite('#article', {
 
   <section>
     <h2>Keyboard shortcuts</h2>
-    <p>
-      Shortcuts follow the enabled tools. Disabling a tool also turns off its shortcut.
-    </p>
+    <p>Shortcuts follow the enabled tools. Disabling a tool also turns off its shortcut.</p>
     <div class="docs-table-wrap">
       <table>
         <thead>
-          <tr><th scope="col">Shortcut</th><th scope="col">Action</th></tr>
+          <tr>
+            <th scope="col">Shortcut</th>
+            <th scope="col">Action</th>
+          </tr>
         </thead>
         <tbody>
-          <tr><td><kbd>Ctrl</kbd> / <kbd>Cmd</kbd> + <kbd>B</kbd></td><td>Bold</td></tr>
-          <tr><td><kbd>Ctrl</kbd> / <kbd>Cmd</kbd> + <kbd>I</kbd></td><td>Italic</td></tr>
-          <tr><td><kbd>Ctrl</kbd> / <kbd>Cmd</kbd> + <kbd>U</kbd></td><td>Underline</td></tr>
-          <tr><td><kbd>Ctrl</kbd> / <kbd>Cmd</kbd> + <kbd>K</kbd></td><td>Insert link</td></tr>
-          <tr><td><kbd>Ctrl</kbd> / <kbd>Cmd</kbd> + <kbd>Z</kbd></td><td>Undo</td></tr>
-          <tr><td><kbd>Ctrl</kbd> / <kbd>Cmd</kbd> + <kbd>Y</kbd></td><td>Redo</td></tr>
-          <tr><td><kbd>Tab</kbd> / <kbd>Shift</kbd> + <kbd>Tab</kbd></td><td>Indent / outdent</td></tr>
-          <tr><td><kbd>F2</kbd></td><td>Edit values of a selected formula</td></tr>
+          <tr>
+            <td><kbd>Ctrl</kbd> / <kbd>Cmd</kbd> + <kbd>B</kbd></td>
+            <td>Bold</td>
+          </tr>
+          <tr>
+            <td><kbd>Ctrl</kbd> / <kbd>Cmd</kbd> + <kbd>I</kbd></td>
+            <td>Italic</td>
+          </tr>
+          <tr>
+            <td><kbd>Ctrl</kbd> / <kbd>Cmd</kbd> + <kbd>U</kbd></td>
+            <td>Underline</td>
+          </tr>
+          <tr>
+            <td><kbd>Ctrl</kbd> / <kbd>Cmd</kbd> + <kbd>K</kbd></td>
+            <td>Insert link</td>
+          </tr>
+          <tr>
+            <td><kbd>Ctrl</kbd> / <kbd>Cmd</kbd> + <kbd>Z</kbd></td>
+            <td>Undo</td>
+          </tr>
+          <tr>
+            <td><kbd>Ctrl</kbd> / <kbd>Cmd</kbd> + <kbd>Y</kbd></td>
+            <td>Redo</td>
+          </tr>
+          <tr>
+            <td><kbd>Tab</kbd> / <kbd>Shift</kbd> + <kbd>Tab</kbd></td>
+            <td>Indent / outdent</td>
+          </tr>
+          <tr>
+            <td><kbd>F2</kbd></td>
+            <td>Edit values of a selected formula</td>
+          </tr>
         </tbody>
       </table>
     </div>

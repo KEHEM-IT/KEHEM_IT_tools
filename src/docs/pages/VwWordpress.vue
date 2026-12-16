@@ -103,15 +103,43 @@ update_post_meta( get_the_ID(), 'weave_content', $content );`
     <div class="docs-table-wrap">
       <table>
         <thead>
-          <tr><th scope="col">Attribute</th><th scope="col">Default</th><th scope="col">Maps to</th></tr>
+          <tr>
+            <th scope="col">Attribute</th>
+            <th scope="col">Default</th>
+            <th scope="col">Maps to</th>
+          </tr>
         </thead>
         <tbody>
-          <tr><td><code>height</code></td><td><code>300</code></td><td><code>height</code> option</td></tr>
-          <tr><td><code>placeholder</code></td><td>Write something…</td><td><code>placeholder</code> option</td></tr>
-          <tr><td><code>mode</code></td><td><code>both</code></td><td><code>mode</code> option</td></tr>
-          <tr><td><code>name</code></td><td><code>weave_content</code></td><td>Textarea <code>name</code> for form posts</td></tr>
-          <tr><td><code>value</code></td><td>Empty</td><td>Initial HTML</td></tr>
-          <tr><td><code>disabled_tools</code></td><td>Empty</td><td>Comma-separated <code>disabledTools</code></td></tr>
+          <tr>
+            <td><code>height</code></td>
+            <td><code>300</code></td>
+            <td><code>height</code> option</td>
+          </tr>
+          <tr>
+            <td><code>placeholder</code></td>
+            <td>Write something…</td>
+            <td><code>placeholder</code> option</td>
+          </tr>
+          <tr>
+            <td><code>mode</code></td>
+            <td><code>both</code></td>
+            <td><code>mode</code> option</td>
+          </tr>
+          <tr>
+            <td><code>name</code></td>
+            <td><code>weave_content</code></td>
+            <td>Textarea <code>name</code> for form posts</td>
+          </tr>
+          <tr>
+            <td><code>value</code></td>
+            <td>Empty</td>
+            <td>Initial HTML</td>
+          </tr>
+          <tr>
+            <td><code>disabled_tools</code></td>
+            <td>Empty</td>
+            <td>Comma-separated <code>disabledTools</code></td>
+          </tr>
         </tbody>
       </table>
     </div>
@@ -121,8 +149,8 @@ update_post_meta( get_the_ID(), 'weave_content', $content );`
   <section>
     <h2>The plugin file</h2>
     <p>
-      The shortcode builds a textarea with your chosen <code>name</code>, enqueues the stylesheet and
-      the browser bundle at the plugin version, and initializes the editor on
+      The shortcode builds a textarea with your chosen <code>name</code>, enqueues the stylesheet
+      and the browser bundle at the plugin version, and initializes the editor on
       <code>DOMContentLoaded</code>. Options are encoded with <code>wp_json_encode</code> and hex
       flags so the inline script stays safe.
     </p>
@@ -162,7 +190,10 @@ update_post_meta( get_the_ID(), 'weave_content', $content );`
   <section>
     <h2>Notes</h2>
     <ul>
-      <li>The plugin file is versioned separately from the npm package; both come from the same repository.</li>
+      <li>
+        The plugin file is versioned separately from the npm package; both come from the same
+        repository.
+      </li>
       <li>Assets are enqueued only on pages where the shortcode is present.</li>
       <li>
         For a block-editor workflow, use the shortcode inside a Shortcode block or render it from

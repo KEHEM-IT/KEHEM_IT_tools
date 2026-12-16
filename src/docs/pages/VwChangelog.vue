@@ -28,7 +28,9 @@ const releases: Release[] = [
     groups: [
       {
         title: 'Added',
-        items: ['In-place formula editing and Bold and Font size formatting for selected equations.'],
+        items: [
+          'In-place formula editing and Bold and Font size formatting for selected equations.',
+        ],
       },
     ],
   },
@@ -51,7 +53,9 @@ const releases: Release[] = [
     groups: [
       {
         title: 'Added',
-        items: ['Opt-in LaTeX formula authoring with live preview and native MathML export in the Full editor.'],
+        items: [
+          'Opt-in LaTeX formula authoring with live preview and native MathML export in the Full editor.',
+        ],
       },
       {
         title: 'Fixed',
@@ -179,7 +183,12 @@ const releases: Release[] = [
     <h1>Changelog</h1>
     <p class="docs-lead">
       Visual Weaver releases, newest first. The full history with comparison links lives in the
-      <a href="https://github.com/KEHEM-IT/Visual-Weaver/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">CHANGELOG</a>
+      <a
+        href="https://github.com/KEHEM-IT/Visual-Weaver/blob/main/CHANGELOG.md"
+        target="_blank"
+        rel="noreferrer"
+        >CHANGELOG</a
+      >
       in the repository.
     </p>
   </header>
@@ -193,12 +202,26 @@ const releases: Release[] = [
       :class="release.current ? 'is-info' : ''"
       style="display: block"
     >
-      <div style="display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.6rem">
+      <div
+        style="
+          display: flex;
+          align-items: baseline;
+          gap: 0.6rem;
+          flex-wrap: wrap;
+          margin-bottom: 0.6rem;
+        "
+      >
         <strong style="font-size: 1.02rem">v{{ release.version }}</strong>
         <span style="font-size: 0.8rem; color: var(--docs-muted)">{{ release.date }}</span>
         <span
           v-if="release.current"
-          style="font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--docs-accent-ink)"
+          style="
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--docs-accent-ink);
+          "
         >
           Current
         </span>

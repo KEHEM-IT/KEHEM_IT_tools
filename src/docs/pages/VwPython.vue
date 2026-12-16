@@ -93,8 +93,8 @@ cp dist/visual-weaver.umd.js  static/visual-weaver.umd.js`
     <p class="docs-eyebrow">Integrations</p>
     <h1>Python</h1>
     <p class="docs-lead">
-      Server-rendered pages with Flask or Django. Serve the two built assets from your static
-      folder and initialize the editor from a script tag.
+      Server-rendered pages with Flask or Django. Serve the two built assets from your static folder
+      and initialize the editor from a script tag.
     </p>
   </header>
 
@@ -170,8 +170,6 @@ cp dist/visual-weaver.umd.js  static/visual-weaver.umd.js`
 &lt;script&gt;
   new VisualWeaver('#editor', { math: true });
 &lt;/script&gt;</code></pre>
-    <p>
-      Saved formulas are MathML, so the published page renders them without KaTeX.
-    </p>
+    <p>Saved formulas are MathML, so the published page renders them without KaTeX.</p>
   </section>
 </template>

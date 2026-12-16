@@ -2,34 +2,15 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter, RouterLink, RouterView } from 'vue-router'
 import { DOCS_NAV, DOCS_PAGES } from './navigation'
+import { theme, toggleTheme, initTheme } from '@/composables/useTheme'
 import './theme.css'
+import { iconClass } from './icons'
+import { detectLanguage, highlightCode } from './codeTheme'
 
 const route = useRoute()
 const router = useRouter()
 
-/* ------------------------------------------------------------------ theme */
-
-type ThemeChoice = 'light' | 'dark'
-const THEME_KEY = 'kehem-docs-theme'
-
-const theme = ref<ThemeChoice>('light')
-
-function applyTheme(next: ThemeChoice) {
-  theme.value = next
-  document.documentElement.dataset.docsTheme = next
-  const root = document.querySelector<HTMLElement>('.docs-root')
-  if (root) root.dataset.theme = next
-}
-
-function toggleTheme() {
-  const next: ThemeChoice = theme.value === 'dark' ? 'light' : 'dark'
-  applyTheme(next)
-  try {
-    localStorage.setItem(THEME_KEY, next)
-  } catch {
-    /* storage may be unavailable in private mode */
-  }
-}
+initTheme()
 
 /* ------------------------------------------------------------------ search */
 
@@ -54,16 +35,22 @@ function onSearchKeydown(event: KeyboardEvent) {
   if (event.key === 'Escape') closeSearch()
 }
 
+async function openSearch() {
+  searchOpen.value = true
+  await nextTick()
+  searchInput.value?.focus()
+}
+
 function focusSearch(event: KeyboardEvent) {
   const isShortcut =
     event.key === '/' || ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k')
   if (!isShortcut) return
   const target = event.target as HTMLElement | null
-  const typing = target?.tagName === 'INPUT' || target?.tagName === 'TEXTAREA'
+  const typing =
+    target?.tagName === 'INPUT' || target?.tagName === 'TEXTAREA' || target?.isContentEditable
   if (typing) return
   event.preventDefault()
-  searchInput.value?.focus()
-  searchOpen.value = true
+  void openSearch()
 }
 
 /* --------------------------------------------------------------- mobile nav */
@@ -107,15 +94,15 @@ function collectHeadings() {
   const content = document.querySelector<HTMLElement>('.docs-page')
   if (!content) return
 
-  // Headings inside the live editor, its options panel, previews or code samples
-  // are content, not page structure — leave them out of the table of contents.
+  // Headings inside the live editor, its options panel, previews, code samples and
+  // callout cards are content, not page structure — leave them out of the rail.
   const excluded =
     '.pg-mount, .pg-panel, .pg-preview, .pg-output, .code-tabs, pre, .docs-cards, .docs-callout, .docs-card'
   const headings = Array.from(content.querySelectorAll<HTMLElement>('h2, h3')).filter(
     (heading) => !heading.closest(excluded),
   )
-  const items: TocItem[] = []
 
+  const items: TocItem[] = []
   for (const heading of headings) {
     const text = heading.dataset.tocText ?? heading.textContent?.replace(/¶|#/g, '').trim() ?? ''
     if (!text) continue
@@ -154,6 +141,67 @@ const nextPage = computed(() =>
     : undefined,
 )
 
+/* -------------------------------------------------------------- transitions */
+
+const displayPath = ref(route.path)
+const transitionName = ref<'docs-forward' | 'docs-back'>('docs-forward')
+let pendingTimer: number | undefined
+
+watch(
+  () => route.path,
+  (next, previous) => {
+    const from = DOCS_PAGES.findIndex((page) => route.matched.some((m) => m.name === page.name))
+    const previousName = router.resolve(previous).name
+    const previousIndex = DOCS_PAGES.findIndex((page) => page.name === previousName)
+    transitionName.value =
+      from >= 0 && previousIndex >= 0 && from < previousIndex ? 'docs-back' : 'docs-forward'
+
+    // The skeleton replaces the page, so the previous page's TOC must go with it.
+    observer?.disconnect()
+    observer = null
+    toc.value = []
+    activeHeading.value = ''
+
+    window.clearTimeout(pendingTimer)
+    pendingTimer = window.setTimeout(() => {
+      const swap = () => {
+        displayPath.value = next
+        void nextTick(() => {
+          collectHeadings()
+          decorateCodeBlocks()
+          window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
+        })
+      }
+      // Keep the skeleton up until the lazy page chunk has arrived, so the page
+      // never flashes an empty frame between the skeleton and the content.
+      const page = router.currentRoute.value.matched.at(-1)?.components?.default as
+        undefined | (() => Promise<unknown>)
+      if (typeof page === 'function') {
+        Promise.resolve(page() as Promise<unknown>).then(swap, swap)
+      } else {
+        swap()
+      }
+    }, 140)
+  },
+)
+
+/* ------------------------------------------------------------- page actions */
+
+const copyLink = ref<'idle' | 'done'>('idle')
+
+function copyPageLink() {
+  if (!navigator.clipboard?.writeText) return
+  navigator.clipboard.writeText(window.location.href).then(
+    () => {
+      copyLink.value = 'done'
+      window.setTimeout(() => (copyLink.value = 'idle'), 1600)
+    },
+    () => {
+      /* Clipboard blocked. */
+    },
+  )
+}
+
 /* ------------------------------------------------------------------- code */
 
 function copyCode(button: HTMLElement) {
@@ -182,7 +230,20 @@ function decorateCodeBlocks() {
   if (!content) return
 
   for (const pre of Array.from(content.querySelectorAll<HTMLElement>('pre'))) {
-    if (pre.querySelector('.copy-btn') || pre.closest('.code-tabs-body')) continue
+    // Tabs, the CodeBlock component and the playground output highlight themselves.
+    if (pre.closest('.code-tabs-body') || pre.closest('.code-block') || pre.closest('.pg-output'))
+      continue
+
+    const code = pre.querySelector('code')
+    if (code && !code.dataset.highlighted) {
+      const source = code.textContent ?? ''
+      code.innerHTML = highlightCode(source, detectLanguage(source))
+      code.classList.add('hljs')
+      code.dataset.highlighted = 'true'
+    }
+
+    if (pre.querySelector('.copy-btn')) continue
+
     const button = document.createElement('button')
     button.type = 'button'
     button.className = 'copy-btn'
@@ -194,32 +255,8 @@ function decorateCodeBlocks() {
 
 /* ------------------------------------------------------------------ lifecycle */
 
-watch(
-  () => route.fullPath,
-  async () => {
-    await nextTick()
-    collectHeadings()
-    decorateCodeBlocks()
-  },
-)
-
 onMounted(() => {
-  let stored: string | null = null
-  try {
-    stored = localStorage.getItem(THEME_KEY)
-  } catch {
-    stored = null
-  }
-  if (stored === 'light' || stored === 'dark') {
-    applyTheme(stored)
-  } else {
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-    applyTheme(prefersDark ? 'dark' : 'light')
-  }
-
-  document.documentElement.dataset.docsTheme = theme.value
   window.addEventListener('keydown', focusSearch)
-
   void nextTick(() => {
     collectHeadings()
     decorateCodeBlocks()
@@ -228,8 +265,8 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', focusSearch)
+  window.clearTimeout(pendingTimer)
   observer?.disconnect()
-  delete document.documentElement.dataset.docsTheme
 })
 
 function goToSearchResult(name: string) {
@@ -240,26 +277,31 @@ function goToSearchResult(name: string) {
 
 <template>
   <div class="docs-root" :data-theme="theme">
+    <a class="docs-skip" href="#docs-content">Skip to content</a>
+
     <header class="docs-topbar">
       <button
         type="button"
         class="docs-icon-btn docs-nav-toggle"
         aria-label="Toggle documentation navigation"
         :aria-expanded="navOpen"
+        aria-controls="docs-sidebar"
         @click="navOpen = !navOpen"
       >
         <i class="fa-solid fa-bars" aria-hidden="true"></i>
       </button>
 
       <RouterLink :to="{ name: 'home' }" class="docs-brand">
-        <span class="docs-brand-mark"><i class="fa-sharp-duotone fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i></span>
-        Visual Weaver
+        <span class="docs-brand-mark"
+          ><i class="fa-sharp-duotone fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i
+        ></span>
+        <span class="docs-brand-name">Visual Weaver</span>
         <small>docs</small>
       </RouterLink>
 
       <span class="docs-topbar-spacer" />
 
-      <div class="docs-search">
+      <div class="docs-search" :class="{ 'is-open': searchOpen }">
         <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
         <input
           ref="searchInput"
@@ -280,7 +322,7 @@ function goToSearchResult(name: string) {
             role="option"
             @click="goToSearchResult(page.name)"
           >
-            <i :class="`fa-solid fa-${page.icon}`" aria-hidden="true"></i>
+            <i :class="iconClass(page.icon)" aria-hidden="true"></i>
             <span>
               {{ page.label }}
               <small v-if="page.summary">{{ page.summary }}</small>
@@ -292,13 +334,22 @@ function goToSearchResult(name: string) {
         </div>
       </div>
 
-      <RouterLink :to="{ name: 'vw-playground' }" class="docs-link-btn is-primary">
+      <button
+        type="button"
+        class="docs-icon-btn docs-search-btn"
+        aria-label="Search documentation"
+        @click="openSearch()"
+      >
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      </button>
+
+      <RouterLink :to="{ name: 'vw-playground' }" class="docs-link-btn is-primary docs-cta">
         <i class="fa-solid fa-flask-vial" aria-hidden="true"></i>
-        Playground
+        <span>Playground</span>
       </RouterLink>
 
       <a
-        class="docs-icon-btn"
+        class="docs-icon-btn docs-gh"
         href="https://github.com/KEHEM-IT/Visual-Weaver"
         target="_blank"
         rel="noreferrer"
@@ -316,21 +367,33 @@ function goToSearchResult(name: string) {
         :title="theme === 'dark' ? 'Light theme' : 'Dark theme'"
         @click="toggleTheme"
       >
-        <i :class="theme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon'" aria-hidden="true"></i>
+        <i
+          :class="theme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon'"
+          aria-hidden="true"
+        ></i>
       </button>
     </header>
 
+    <Transition name="docs-scrim">
+      <div v-if="navOpen" class="docs-scrim" aria-hidden="true" @click="navOpen = false" />
+    </Transition>
+
     <div class="docs-shell">
-      <aside class="docs-sidebar" :class="{ 'is-open': navOpen }">
-        <nav v-for="group in DOCS_NAV" :key="group.title" class="docs-group" :aria-label="group.title">
+      <aside id="docs-sidebar" class="docs-sidebar" :class="{ 'is-open': navOpen }">
+        <nav
+          v-for="group in DOCS_NAV"
+          :key="group.title"
+          class="docs-group"
+          :aria-label="group.title"
+        >
           <h2 class="docs-group-title">
-            <i :class="`fa-solid fa-${group.icon}`" aria-hidden="true"></i>
+            <i :class="iconClass(group.icon)" aria-hidden="true"></i>
             {{ group.title }}
           </h2>
           <ul>
             <li v-for="item in group.items" :key="item.name">
               <RouterLink :to="{ name: item.name }">
-                <i :class="`fa-solid fa-${item.icon}`" aria-hidden="true"></i>
+                <i :class="iconClass(item.icon)" aria-hidden="true"></i>
                 {{ item.label }}
               </RouterLink>
             </li>
@@ -346,23 +409,67 @@ function goToSearchResult(name: string) {
             <span>{{ route.meta.title }}</span>
           </nav>
 
-          <RouterView v-slot="{ Component }">
-            <Transition name="docs-fade" mode="out-in">
-              <component :is="Component" :key="route.path" />
-            </Transition>
-          </RouterView>
+          <!-- Skeleton shown while the next page chunk loads; cross-fades into the page. -->
+          <Transition name="docs-swap">
+            <div
+              v-if="displayPath !== route.path"
+              key="skeleton"
+              class="docs-skeleton"
+              aria-hidden="true"
+            >
+              <div class="sk sk-line" style="width: 92px; height: 10px; margin-bottom: 0.9rem" />
+              <div class="sk sk-title" />
+              <div class="sk sk-sub" />
+              <div class="sk" style="height: 15px; margin-bottom: 0.55rem" />
+              <div class="sk" style="height: 15px; width: 88%; margin-bottom: 0.55rem" />
+              <div class="sk" style="height: 15px; width: 62%; margin-bottom: 2rem" />
+              <div class="sk" style="height: 108px; border-radius: 12px; margin-bottom: 1.6rem" />
+              <div class="sk" style="height: 14px; width: 40%; margin-bottom: 0.9rem" />
+              <div class="sk" style="height: 15px; margin-bottom: 0.55rem" />
+              <div class="sk" style="height: 15px; width: 80%; margin-bottom: 0.55rem" />
+              <div class="sk" style="height: 15px; width: 55%" />
+            </div>
 
-          <nav v-if="prevPage || nextPage" class="docs-prevnext" aria-label="Guide navigation">
+            <div v-else key="page" class="docs-slot">
+              <RouterView v-slot="{ Component }">
+                <Transition :name="transitionName" mode="out-in">
+                  <component :is="Component" :key="route.path" />
+                </Transition>
+              </RouterView>
+            </div>
+          </Transition>
+
+          <nav class="docs-prevnext" aria-label="Guide navigation">
             <RouterLink v-if="prevPage" :to="{ name: prevPage.name }">
               <small><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Previous</small>
               {{ prevPage.label }}
             </RouterLink>
-            <span v-else />
+            <span v-else class="docs-prevnext-gap" />
             <RouterLink v-if="nextPage" class="is-next" :to="{ name: nextPage.name }">
               <small>Next <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></small>
               {{ nextPage.label }}
             </RouterLink>
           </nav>
+
+          <footer class="docs-page-foot">
+            <button type="button" class="docs-foot-btn" @click="copyPageLink">
+              <i
+                :class="copyLink === 'done' ? 'fa-solid fa-check' : 'fa-regular fa-link'"
+                aria-hidden="true"
+              ></i>
+              {{ copyLink === 'done' ? 'Link copied' : 'Copy page link' }}
+            </button>
+            <a
+              class="docs-foot-btn"
+              :href="`https://github.com/KEHEM-IT/Visual-Weaver`"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <i class="fa-brands fa-github" aria-hidden="true"></i>
+              Visual Weaver source
+            </a>
+            <span class="docs-foot-version">Docs for visual-weaver 1.3.3</span>
+          </footer>
         </article>
       </main>
 
@@ -384,6 +491,29 @@ function goToSearchResult(name: string) {
 </template>
 
 <style scoped>
+.docs-skip {
+  position: absolute;
+  left: 0.75rem;
+  top: -60px;
+  z-index: 60;
+  padding: 0.5rem 0.8rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--docs-accent);
+  border-radius: 0 0 8px 8px;
+  text-decoration: none;
+  transition: top 0.15s ease;
+}
+
+.docs-skip:focus {
+  top: 0;
+}
+
+.docs-search-btn {
+  display: none;
+}
+
 .docs-toc {
   position: sticky;
   top: var(--docs-topbar-h);
@@ -395,7 +525,13 @@ function goToSearchResult(name: string) {
   display: none;
 }
 
-.docs-toc ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
+.docs-toc ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1px;
+}
 
 .docs-toc a {
   display: block;
@@ -406,10 +542,16 @@ function goToSearchResult(name: string) {
   text-decoration: none;
   border-left: 2px solid transparent;
   border-radius: 0 6px 6px 0;
-  transition: color 0.14s, border-color 0.14s, background 0.14s;
+  transition:
+    color 0.14s,
+    border-color 0.14s,
+    background 0.14s;
 }
 
-.docs-toc a:hover { color: var(--docs-ink); background: var(--docs-surface-2); }
+.docs-toc a:hover {
+  color: var(--docs-ink);
+  background: var(--docs-surface-2);
+}
 
 .docs-toc a.is-active {
   color: var(--docs-accent-ink);
@@ -418,16 +560,118 @@ function goToSearchResult(name: string) {
   font-weight: 600;
 }
 
-.docs-toc li.is-sub a { padding-left: 1.15rem; font-size: 0.78rem; }
+.docs-toc li.is-sub a {
+  padding-left: 1.15rem;
+  font-size: 0.78rem;
+}
 
-.docs-fade-enter-active,
-.docs-fade-leave-active { transition: opacity 0.12s ease, transform 0.12s ease; }
-.docs-fade-enter-from { opacity: 0; transform: translateY(4px); }
-.docs-fade-leave-to { opacity: 0; }
+/* --------------------------------------------------------------- skeleton */
+
+.docs-skeleton {
+  padding-top: 0.2rem;
+}
+
+/* Skeleton <-> page cross-fade (overlap, not out-in, so there is never a blank frame). */
+.docs-swap-enter-active,
+.docs-swap-leave-active {
+  transition: opacity 0.18s ease;
+}
+
+.docs-swap-enter-from,
+.docs-swap-leave-to {
+  opacity: 0;
+}
+
+/* Page <-> page slide, direction aware. */
+.docs-forward-enter-active,
+.docs-forward-leave-active,
+.docs-back-enter-active,
+.docs-back-leave-active {
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+  will-change: opacity, transform;
+}
+
+.docs-forward-enter-from {
+  opacity: 0;
+  transform: translateX(14px);
+}
+
+.docs-forward-leave-to {
+  opacity: 0;
+  transform: translateX(-10px);
+}
+
+.docs-back-enter-from {
+  opacity: 0;
+  transform: translateX(-14px);
+}
+
+.docs-back-leave-to {
+  opacity: 0;
+  transform: translateX(10px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .docs-page-enter-active,
+  .docs-page-leave-active,
+  .docs-forward-enter-active,
+  .docs-forward-leave-active,
+  .docs-back-enter-active,
+  .docs-back-leave-active {
+    transition-duration: 0.01ms;
+  }
+
+  .docs-forward-enter-from,
+  .docs-forward-leave-to,
+  .docs-back-enter-from,
+  .docs-back-leave-to,
+  .docs-page-enter-from {
+    transform: none;
+  }
+}
 
 @media (min-width: 1280px) {
-  .docs-shell { grid-template-columns: var(--docs-sidebar-w) minmax(0, 1fr) 232px; }
-  .docs-toc { display: block; }
-  .docs-main { padding-right: 1.5rem; }
+  .docs-shell {
+    grid-template-columns: var(--docs-sidebar-w) minmax(0, 1fr) 232px;
+  }
+
+  /* The playground has no "On this page" column, so it takes the freed width. */
+  .docs-shell:has(.pg-section) {
+    grid-template-columns: var(--docs-sidebar-w) minmax(0, 1fr);
+  }
+
+  .docs-toc {
+    display: block;
+  }
+
+  .docs-main {
+    padding-right: 1.5rem;
+  }
+}
+
+@media (max-width: 860px) {
+  .docs-search {
+    display: none;
+  }
+
+  .docs-search-btn {
+    display: inline-grid;
+  }
+}
+
+@media (max-width: 560px) {
+  .docs-cta span {
+    display: none;
+  }
+
+  .docs-cta {
+    padding: 0 0.6rem;
+  }
+
+  .docs-gh {
+    display: none;
+  }
 }
 </style>

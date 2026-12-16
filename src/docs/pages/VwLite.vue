@@ -40,7 +40,9 @@ editor.destroy()`
     <h2>What Lite includes</h2>
     <div class="docs-cards">
       <div class="docs-card">
-        <span class="docs-card-icon"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i></span>
+        <span class="docs-card-icon"
+          ><i class="fa-solid fa-rotate-left" aria-hidden="true"></i
+        ></span>
         <strong>History</strong>
         <span>Undo and redo.</span>
       </div>
@@ -55,7 +57,9 @@ editor.destroy()`
         <span>Bulleted and numbered lists, plus link insertion.</span>
       </div>
       <div class="docs-card">
-        <span class="docs-card-icon"><i class="fa-solid fa-quote-left" aria-hidden="true"></i></span>
+        <span class="docs-card-icon"
+          ><i class="fa-solid fa-quote-left" aria-hidden="true"></i
+        ></span>
         <strong>Citations</strong>
         <span>Linked superscript references and the generated references list.</span>
       </div>
@@ -95,16 +99,40 @@ editor.destroy()`
     <div class="docs-table-wrap">
       <table>
         <thead>
-          <tr><th scope="col">Method</th><th scope="col">Notes</th></tr>
+          <tr>
+            <th scope="col">Method</th>
+            <th scope="col">Notes</th>
+          </tr>
         </thead>
         <tbody>
-          <tr><td><code>getValue()</code></td><td>Current HTML.</td></tr>
-          <tr><td><code>getText()</code></td><td>Plain text.</td></tr>
-          <tr><td><code>setValue(html)</code></td><td>Replace the content.</td></tr>
-          <tr><td><code>focus()</code></td><td>Move the caret into the editor.</td></tr>
-          <tr><td><code>exec(command, value?)</code></td><td>Run a formatting command.</td></tr>
-          <tr><td><code>insertReference(number, text, url?)</code></td><td>Insert a citation, as in the Full build.</td></tr>
-          <tr><td><code>destroy()</code></td><td>Remove the editor.</td></tr>
+          <tr>
+            <td><code>getValue()</code></td>
+            <td>Current HTML.</td>
+          </tr>
+          <tr>
+            <td><code>getText()</code></td>
+            <td>Plain text.</td>
+          </tr>
+          <tr>
+            <td><code>setValue(html)</code></td>
+            <td>Replace the content.</td>
+          </tr>
+          <tr>
+            <td><code>focus()</code></td>
+            <td>Move the caret into the editor.</td>
+          </tr>
+          <tr>
+            <td><code>exec(command, value?)</code></td>
+            <td>Run a formatting command.</td>
+          </tr>
+          <tr>
+            <td><code>insertReference(number, text, url?)</code></td>
+            <td>Insert a citation, as in the Full build.</td>
+          </tr>
+          <tr>
+            <td><code>destroy()</code></td>
+            <td>Remove the editor.</td>
+          </tr>
         </tbody>
       </table>
     </div>
@@ -120,10 +148,9 @@ editor.destroy()`
     <p>
       <code>height</code>, <code>value</code>, <code>placeholder</code>, <code>theme</code>,
       <code>wordCount</code>, <code>mode</code>, <code>sanitize</code>, <code>autofocus</code>,
-      <code>readonly</code>, <code>disabled</code>, <code>spellcheck</code>,
-      <code>className</code>, <code>toolbar</code>, <code>floatingToolbar</code>,
-      <code>disabledTools</code>, <code>resize</code>, <code>onChange</code> and
-      <code>onReady</code>.
+      <code>readonly</code>, <code>disabled</code>, <code>spellcheck</code>, <code>className</code>,
+      <code>toolbar</code>, <code>floatingToolbar</code>, <code>disabledTools</code>,
+      <code>resize</code>, <code>onChange</code> and <code>onReady</code>.
     </p>
     <pre><code>new VisualWeaverLite('#article', {
   mode: 'both',

@@ -67,8 +67,8 @@ cp dist/visual-weaver.umd.js public/vendor/visual-weaver.umd.js`
     <p class="docs-eyebrow">Getting started</p>
     <h1>Installation</h1>
     <p class="docs-lead">
-      Install from npm in a bundled project, or link the browser bundle from jsDelivr. Both paths use
-      the same options and methods.
+      Install from npm in a bundled project, or link the browser bundle from jsDelivr. Both paths
+      use the same options and methods.
     </p>
   </header>
 
@@ -100,7 +100,10 @@ cp dist/visual-weaver.umd.js public/vendor/visual-weaver.umd.js`
       and the script after the element it should enhance.
     </p>
     <pre><code>{{ cdn }}</code></pre>
-    <p>Swap in the Lite assets to load the smaller build under the <code>VisualWeaverLite</code> global:</p>
+    <p>
+      Swap in the Lite assets to load the smaller build under the
+      <code>VisualWeaverLite</code> global:
+    </p>
     <pre><code>{{ cdnLite }}</code></pre>
     <div class="docs-callout is-warn">
       <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
@@ -132,18 +135,37 @@ cp dist/visual-weaver.umd.js public/vendor/visual-weaver.umd.js`
     <div class="docs-table-wrap">
       <table>
         <thead>
-          <tr><th scope="col">Target</th><th scope="col">Requirement</th></tr>
+          <tr>
+            <th scope="col">Target</th>
+            <th scope="col">Requirement</th>
+          </tr>
         </thead>
         <tbody>
-          <tr><td>Node.js (build only)</td><td>Version 16 or newer</td></tr>
-          <tr><td>Browser</td><td>A modern browser with <code>contenteditable</code> and <code>execCommand</code> support</td></tr>
-          <tr><td>Math (optional)</td><td>KaTeX <code>0.16.33</code></td></tr>
-          <tr><td>Server rendering</td><td>Construct the editor after client mount</td></tr>
+          <tr>
+            <td>Node.js (build only)</td>
+            <td>Version 16 or newer</td>
+          </tr>
+          <tr>
+            <td>Browser</td>
+            <td>
+              A modern browser with <code>contenteditable</code> and
+              <code>execCommand</code> support
+            </td>
+          </tr>
+          <tr>
+            <td>Math (optional)</td>
+            <td>KaTeX <code>0.16.33</code></td>
+          </tr>
+          <tr>
+            <td>Server rendering</td>
+            <td>Construct the editor after client mount</td>
+          </tr>
         </tbody>
       </table>
     </div>
     <p>
-      Ready for code? Continue to the <RouterLink :to="{ name: 'vw-quick-start' }">quick start</RouterLink>.
+      Ready for code? Continue to the
+      <RouterLink :to="{ name: 'vw-quick-start' }">quick start</RouterLink>.
     </p>
   </section>
 </template>

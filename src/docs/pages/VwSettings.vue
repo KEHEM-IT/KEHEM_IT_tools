@@ -28,87 +28,144 @@ const example = `const editor = new VisualWeaver('#article', {
     <div class="docs-table-wrap">
       <table>
         <thead>
-          <tr><th scope="col">Option</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">Behaviour</th></tr>
+          <tr>
+            <th scope="col">Option</th>
+            <th scope="col">Type</th>
+            <th scope="col">Default</th>
+            <th scope="col">Behaviour</th>
+          </tr>
         </thead>
         <tbody>
           <tr>
-            <td><code>mode</code></td><td><code>'top' | 'floating' | 'both'</code></td><td><code>'both'</code></td>
-            <td>Where the toolbars appear. See <RouterLink :to="{ name: 'vw-toolbars' }">Toolbars &amp; modes</RouterLink>.</td>
+            <td><code>mode</code></td>
+            <td><code>'top' | 'floating' | 'both'</code></td>
+            <td><code>'both'</code></td>
+            <td>
+              Where the toolbars appear. See
+              <RouterLink :to="{ name: 'vw-toolbars' }">Toolbars &amp; modes</RouterLink>.
+            </td>
           </tr>
           <tr>
-            <td><code>height</code></td><td><code>number | string</code></td><td><code>300</code></td>
-            <td>Minimum height of the editing area. Numbers are pixels; CSS lengths are accepted.</td>
+            <td><code>height</code></td>
+            <td><code>number | string</code></td>
+            <td><code>300</code></td>
+            <td>
+              Minimum height of the editing area. Numbers are pixels; CSS lengths are accepted.
+            </td>
           </tr>
           <tr>
-            <td><code>minHeight</code>, <code>maxHeight</code></td><td><code>number | string</code></td><td>—</td>
+            <td><code>minHeight</code>, <code>maxHeight</code></td>
+            <td><code>number | string</code></td>
+            <td>—</td>
             <td>Optional bounds for the editing area.</td>
           </tr>
           <tr>
-            <td><code>value</code></td><td><code>string</code></td><td>Host content</td>
+            <td><code>value</code></td>
+            <td><code>string</code></td>
+            <td>Host content</td>
             <td>Initial HTML. Falls back to the textarea's content when present.</td>
           </tr>
           <tr>
-            <td><code>placeholder</code></td><td><code>string</code></td><td>“Write something…”</td>
+            <td><code>placeholder</code></td>
+            <td><code>string</code></td>
+            <td>“Write something…”</td>
             <td>Shown while the editor is empty.</td>
           </tr>
           <tr>
-            <td><code>theme</code></td><td><code>'light' | 'dark' | 'auto'</code></td><td><code>'light'</code></td>
+            <td><code>theme</code></td>
+            <td><code>'light' | 'dark' | 'auto'</code></td>
+            <td><code>'light'</code></td>
             <td>Editor colour scheme. <code>'auto'</code> follows the system preference.</td>
           </tr>
           <tr>
-            <td><code>variant</code></td><td><code>'full' | 'lite'</code></td><td><code>'full'</code></td>
-            <td>Full toolbar or the compact essentials preset. Does not reduce the downloaded bundle.</td>
+            <td><code>variant</code></td>
+            <td><code>'full' | 'lite'</code></td>
+            <td><code>'full'</code></td>
+            <td>
+              Full toolbar or the compact essentials preset. Does not reduce the downloaded bundle.
+            </td>
           </tr>
           <tr>
-            <td><code>toolbar</code>, <code>floatingToolbar</code></td><td><code>string[][]</code>, <code>string[]</code></td><td>Built-in layouts</td>
-            <td>Grouped button arrays for the top toolbar; a flat array for the floating toolbar.</td>
+            <td><code>toolbar</code>, <code>floatingToolbar</code></td>
+            <td><code>string[][]</code>, <code>string[]</code></td>
+            <td>Built-in layouts</td>
+            <td>
+              Grouped button arrays for the top toolbar; a flat array for the floating toolbar.
+            </td>
           </tr>
           <tr>
-            <td><code>disabledTools</code></td><td><code>string[]</code></td><td><code>[]</code></td>
+            <td><code>disabledTools</code></td>
+            <td><code>string[]</code></td>
+            <td><code>[]</code></td>
             <td>Tool IDs to remove, including their shortcuts.</td>
           </tr>
           <tr>
-            <td><code>wordCount</code></td><td><code>boolean</code></td><td><code>true</code></td>
+            <td><code>wordCount</code></td>
+            <td><code>boolean</code></td>
+            <td><code>true</code></td>
             <td>Show the word and character count footer.</td>
           </tr>
           <tr>
-            <td><code>codeView</code></td><td><code>boolean</code></td><td><code>true</code></td>
+            <td><code>codeView</code></td>
+            <td><code>boolean</code></td>
+            <td><code>true</code></td>
             <td>Allow the HTML source-view toggle.</td>
           </tr>
           <tr>
-            <td><code>fullscreen</code></td><td><code>boolean</code></td><td><code>true</code></td>
+            <td><code>fullscreen</code></td>
+            <td><code>boolean</code></td>
+            <td><code>true</code></td>
             <td>Allow the fullscreen toggle.</td>
           </tr>
           <tr>
-            <td><code>resize</code></td><td><code>boolean</code></td><td><code>true</code></td>
+            <td><code>resize</code></td>
+            <td><code>boolean</code></td>
+            <td><code>true</code></td>
             <td>Show the bottom grip to resize the editor height.</td>
           </tr>
           <tr>
-            <td><code>objectControls</code></td><td><code>boolean</code></td><td><code>true</code></td>
+            <td><code>objectControls</code></td>
+            <td><code>boolean</code></td>
+            <td><code>true</code></td>
             <td>Full build only. Contextual resize, delete and table controls.</td>
           </tr>
           <tr>
-            <td><code>spellcheck</code></td><td><code>boolean</code></td><td><code>true</code></td>
+            <td><code>spellcheck</code></td>
+            <td><code>boolean</code></td>
+            <td><code>true</code></td>
             <td>Browser spell checking in the editing area.</td>
           </tr>
           <tr>
-            <td><code>autofocus</code></td><td><code>boolean</code></td><td><code>false</code></td>
+            <td><code>autofocus</code></td>
+            <td><code>boolean</code></td>
+            <td><code>false</code></td>
             <td>Move focus into the editor on initialization.</td>
           </tr>
           <tr>
-            <td><code>readonly</code>, <code>disabled</code></td><td><code>boolean</code></td><td>—</td>
+            <td><code>readonly</code>, <code>disabled</code></td>
+            <td><code>boolean</code></td>
+            <td>—</td>
             <td>Turn off direct visual editing. Not a permissions control.</td>
           </tr>
           <tr>
-            <td><code>sanitize</code></td><td><code>boolean</code></td><td><code>true</code></td>
+            <td><code>sanitize</code></td>
+            <td><code>boolean</code></td>
+            <td><code>true</code></td>
             <td>Basic HTML filtering on paste and input. Not a security boundary.</td>
           </tr>
           <tr>
-            <td><code>pasteHTML</code></td><td><code>boolean</code></td><td><code>true</code></td>
-            <td>Custom rich-paste handling. <code>false</code> leaves paste to the browser; it does not force plain text.</td>
+            <td><code>pasteHTML</code></td>
+            <td><code>boolean</code></td>
+            <td><code>true</code></td>
+            <td>
+              Custom rich-paste handling. <code>false</code> leaves paste to the browser; it does
+              not force plain text.
+            </td>
           </tr>
           <tr>
-            <td><code>className</code></td><td><code>string</code></td><td>—</td>
+            <td><code>className</code></td>
+            <td><code>string</code></td>
+            <td>—</td>
             <td>Extra class added to the editor root.</td>
           </tr>
         </tbody>
@@ -122,39 +179,60 @@ const example = `const editor = new VisualWeaver('#article', {
     <div class="docs-table-wrap">
       <table>
         <thead>
-          <tr><th scope="col">Option</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">Behaviour</th></tr>
+          <tr>
+            <th scope="col">Option</th>
+            <th scope="col">Type</th>
+            <th scope="col">Default</th>
+            <th scope="col">Behaviour</th>
+          </tr>
         </thead>
         <tbody>
           <tr>
-            <td><code>imageUploadUrl</code></td><td><code>string</code></td><td>—</td>
+            <td><code>imageUploadUrl</code></td>
+            <td><code>string</code></td>
+            <td>—</td>
             <td>Endpoint that receives the image as <code>multipart/form-data</code>.</td>
           </tr>
           <tr>
-            <td><code>imageUploadField</code></td><td><code>string</code></td><td><code>'file'</code></td>
+            <td><code>imageUploadField</code></td>
+            <td><code>string</code></td>
+            <td><code>'file'</code></td>
             <td>Form field name used for the upload.</td>
           </tr>
           <tr>
-            <td><code>tableRows</code>, <code>tableCols</code></td><td><code>number</code></td><td>—</td>
+            <td><code>tableRows</code>, <code>tableCols</code></td>
+            <td><code>number</code></td>
+            <td>—</td>
             <td>Initial row and column counts for the insert-table dialog.</td>
           </tr>
           <tr>
-            <td><code>fontNames</code></td><td><code>string[]</code></td><td>Built-in list</td>
+            <td><code>fontNames</code></td>
+            <td><code>string[]</code></td>
+            <td>Built-in list</td>
             <td>Replaces the Font menu entries. Mekholi is first in the default list.</td>
           </tr>
           <tr>
-            <td><code>fontSizes</code></td><td><code>string[]</code></td><td>Built-in list</td>
+            <td><code>fontSizes</code></td>
+            <td><code>string[]</code></td>
+            <td>Built-in list</td>
             <td>Replaces the Font size menu entries.</td>
           </tr>
           <tr>
-            <td><code>colors</code>, <code>backgroundColors</code></td><td><code>string[]</code></td><td>Built-in palettes</td>
+            <td><code>colors</code>, <code>backgroundColors</code></td>
+            <td><code>string[]</code></td>
+            <td>Built-in palettes</td>
             <td>Custom swatch lists for text colour and highlight.</td>
           </tr>
           <tr>
-            <td><code>math</code></td><td><code>boolean</code></td><td><code>false</code></td>
+            <td><code>math</code></td>
+            <td><code>boolean</code></td>
+            <td><code>false</code></td>
             <td>Enables LaTeX formula authoring in the Full build. Requires KaTeX.</td>
           </tr>
           <tr>
-            <td><code>mathRenderer</code></td><td><code>MathRenderer</code></td><td>Browser global</td>
+            <td><code>mathRenderer</code></td>
+            <td><code>MathRenderer</code></td>
+            <td>Browser global</td>
             <td>Provide <code>katex.renderToString</code> when KaTeX is imported as a module.</td>
           </tr>
         </tbody>
@@ -175,19 +253,63 @@ const example = `const editor = new VisualWeaver('#article', {
     <div class="docs-table-wrap">
       <table>
         <thead>
-          <tr><th scope="col">Callback</th><th scope="col">Signature</th><th scope="col">Fires when…</th></tr>
+          <tr>
+            <th scope="col">Callback</th>
+            <th scope="col">Signature</th>
+            <th scope="col">Fires when…</th>
+          </tr>
         </thead>
         <tbody>
-          <tr><td><code>onChange</code></td><td><code>(html, text, editor)</code></td><td>The document content changes.</td></tr>
-          <tr><td><code>onInput</code></td><td><code>(html, text, editor)</code></td><td>Input is received in the editing area.</td></tr>
-          <tr><td><code>onFocus</code></td><td><code>(editor)</code></td><td>The editor gains focus.</td></tr>
-          <tr><td><code>onBlur</code></td><td><code>(editor)</code></td><td>The editor loses focus.</td></tr>
-          <tr><td><code>onReady</code></td><td><code>(editor)</code></td><td>The instance finished initializing.</td></tr>
-          <tr><td><code>onSelectionChange</code></td><td><code>(editor)</code></td><td>The selection inside the editor changes.</td></tr>
-          <tr><td><code>onFullscreen</code></td><td><code>(isFullscreen, editor)</code></td><td>Fullscreen is entered or left.</td></tr>
-          <tr><td><code>onLinkInsert</code></td><td><code>(url, text, editor)</code></td><td>A link is inserted.</td></tr>
-          <tr><td><code>onVideoInsert</code></td><td><code>(url, editor)</code></td><td>A video embed is inserted.</td></tr>
-          <tr><td><code>onImageUpload</code></td><td><code>(file, editor)</code></td><td>An image upload starts. Return the URL.</td></tr>
+          <tr>
+            <td><code>onChange</code></td>
+            <td><code>(html, text, editor)</code></td>
+            <td>The document content changes.</td>
+          </tr>
+          <tr>
+            <td><code>onInput</code></td>
+            <td><code>(html, text, editor)</code></td>
+            <td>Input is received in the editing area.</td>
+          </tr>
+          <tr>
+            <td><code>onFocus</code></td>
+            <td><code>(editor)</code></td>
+            <td>The editor gains focus.</td>
+          </tr>
+          <tr>
+            <td><code>onBlur</code></td>
+            <td><code>(editor)</code></td>
+            <td>The editor loses focus.</td>
+          </tr>
+          <tr>
+            <td><code>onReady</code></td>
+            <td><code>(editor)</code></td>
+            <td>The instance finished initializing.</td>
+          </tr>
+          <tr>
+            <td><code>onSelectionChange</code></td>
+            <td><code>(editor)</code></td>
+            <td>The selection inside the editor changes.</td>
+          </tr>
+          <tr>
+            <td><code>onFullscreen</code></td>
+            <td><code>(isFullscreen, editor)</code></td>
+            <td>Fullscreen is entered or left.</td>
+          </tr>
+          <tr>
+            <td><code>onLinkInsert</code></td>
+            <td><code>(url, text, editor)</code></td>
+            <td>A link is inserted.</td>
+          </tr>
+          <tr>
+            <td><code>onVideoInsert</code></td>
+            <td><code>(url, editor)</code></td>
+            <td>A video embed is inserted.</td>
+          </tr>
+          <tr>
+            <td><code>onImageUpload</code></td>
+            <td><code>(file, editor)</code></td>
+            <td>An image upload starts. Return the URL.</td>
+          </tr>
         </tbody>
       </table>
     </div>

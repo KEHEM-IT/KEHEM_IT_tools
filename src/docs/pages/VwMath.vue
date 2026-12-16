@@ -46,9 +46,9 @@ const latex = `\\frac{\\partial f}{\\partial x} = \\sum_{k=1}^{n} \\sqrt{x_k}
   <section>
     <h2>Enable math</h2>
     <p>
-      The math tool is off by default. Set <code>math: true</code> and make KaTeX available —
-      either as a browser global or through <code>mathRenderer</code>. Visual Weaver does not bundle
-      KaTeX and does not need KaTeX's stylesheet, because the saved output is MathML.
+      The math tool is off by default. Set <code>math: true</code> and make KaTeX available — either
+      as a browser global or through <code>mathRenderer</code>. Visual Weaver does not bundle KaTeX
+      and does not need KaTeX's stylesheet, because the saved output is MathML.
     </p>
     <CodeTabs
       label="Setup"
@@ -62,8 +62,8 @@ const latex = `\\frac{\\partial f}{\\partial x} = \\sum_{k=1}^{n} \\sqrt{x_k}
       <div>
         <strong>Try it first</strong>
         <p>
-          Open the <RouterLink :to="{ name: 'vw-playground' }">playground</RouterLink>, choose the Full
-          build and turn on <em>Math formulas</em>.
+          Open the <RouterLink :to="{ name: 'vw-playground' }">playground</RouterLink>, choose the
+          Full build and turn on <em>Math formulas</em>.
         </p>
       </div>
     </div>
@@ -84,13 +84,28 @@ const latex = `\\frac{\\partial f}{\\partial x} = \\sum_{k=1}^{n} \\sqrt{x_k}
     <div class="docs-table-wrap">
       <table>
         <thead>
-          <tr><th scope="col">What B means</th><th scope="col">Template</th></tr>
+          <tr>
+            <th scope="col">What B means</th>
+            <th scope="col">Template</th>
+          </tr>
         </thead>
         <tbody>
-          <tr><td>Exponent</td><td><code>power</code>, <code>nth-root</code></td></tr>
-          <tr><td>Upper bound</td><td><code>sum</code>, <code>product</code></td></tr>
-          <tr><td>Target value</td><td><code>limit</code></td></tr>
-          <tr><td>Second cell</td><td><code>matrix</code> — use the LaTeX dialog for every cell</td></tr>
+          <tr>
+            <td>Exponent</td>
+            <td><code>power</code>, <code>nth-root</code></td>
+          </tr>
+          <tr>
+            <td>Upper bound</td>
+            <td><code>sum</code>, <code>product</code></td>
+          </tr>
+          <tr>
+            <td>Target value</td>
+            <td><code>limit</code></td>
+          </tr>
+          <tr>
+            <td>Second cell</td>
+            <td><code>matrix</code> — use the LaTeX dialog for every cell</td>
+          </tr>
         </tbody>
       </table>
     </div>
@@ -130,10 +145,12 @@ const latex = `\\frac{\\partial f}{\\partial x} = \\sum_{k=1}^{n} \\sqrt{x_k}
     <h2>Edit or style a formula</h2>
     <ol>
       <li>Click or tap an inserted equation to select it.</li>
-      <li>Choose <strong>Σ Edit math formula</strong> to reopen the original LaTeX and display mode.</li>
       <li>
-        With the equation selected, use <strong>Bold</strong> (<kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>B</kbd>)
-        and the <strong>Font size</strong> dropdown to style the whole equation.
+        Choose <strong>Σ Edit math formula</strong> to reopen the original LaTeX and display mode.
+      </li>
+      <li>
+        With the equation selected, use <strong>Bold</strong> (<kbd>Ctrl</kbd>/<kbd>Cmd</kbd> +
+        <kbd>B</kbd>) and the <strong>Font size</strong> dropdown to style the whole equation.
       </li>
     </ol>
     <p>
@@ -146,8 +163,14 @@ const latex = `\\frac{\\partial f}{\\partial x} = \\sum_{k=1}^{n} \\sqrt{x_k}
     <h2>Edit values without LaTeX</h2>
     <ol>
       <li>Insert a fraction from the Σ row, or select one already in the document.</li>
-      <li>Choose <strong>Edit values</strong>, double-click the numerator or denominator, or press <kbd>F2</kbd>.</li>
-      <li>Change the <strong>Numerator</strong> from <code>a</code> to <code>b</code>; the equation updates as you type.</li>
+      <li>
+        Choose <strong>Edit values</strong>, double-click the numerator or denominator, or press
+        <kbd>F2</kbd>.
+      </li>
+      <li>
+        Change the <strong>Numerator</strong> from <code>a</code> to <code>b</code>; the equation
+        updates as you type.
+      </li>
       <li>Tap <strong>Done</strong>, press <kbd>Enter</kbd>, or click away to close the fields.</li>
     </ol>
     <p>
@@ -175,7 +198,10 @@ const latex = `\\frac{\\partial f}{\\partial x} = \\sum_{k=1}^{n} \\sqrt{x_k}
     </div>
     <p>
       For syntax support and limitations, see the
-      <a href="https://katex.org/docs/supported.html" target="_blank" rel="noreferrer">KaTeX supported functions</a> list.
+      <a href="https://katex.org/docs/supported.html" target="_blank" rel="noreferrer"
+        >KaTeX supported functions</a
+      >
+      list.
     </p>
   </section>
 </template>

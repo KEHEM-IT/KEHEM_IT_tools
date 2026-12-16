@@ -30,7 +30,9 @@ const markup = `<!-- inline citation -->
   <section>
     <h2>Insert a citation</h2>
     <ol>
-      <li>Select a number such as <strong>1</strong>, or place the caret where the citation belongs.</li>
+      <li>
+        Select a number such as <strong>1</strong>, or place the caret where the citation belongs.
+      </li>
       <li>Click <strong>Insert reference</strong> in the toolbar.</li>
       <li>
         Enter the citation text, for example <em>A Brief History of Time — Stephen Hawking</em>.
