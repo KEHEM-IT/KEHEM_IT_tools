@@ -151,6 +151,11 @@ the "On this page" rail, `data-ke-wide` spans the content area and drops the rai
 as the marked section is on screen, and `data-ke-code-skip` tells the highlighter a container brings
 its own copy button.
 
+The slot itself — `.docs-slot`, the routed page — is `width: 100%` of the content column; there is no
+measure cap on `.docs-page`. Prose paragraphs and lists cap themselves at `78ch` so a long line never
+runs the full width of an ultrawide window, while code blocks, tables, cards and hero sections take
+the whole column.
+
 ### A tool landing page: hero first, then the live thing
 
 The pattern every tool's Introduction page follows (see `pages/visual_weaver/Overview.vue`):
