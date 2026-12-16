@@ -2,7 +2,7 @@
  * Syntax highlighting for documentation code blocks.
  *
  * highlight.js provides the token grammar; the colour palette lives in CSS
- * variables (`src/docs/theme.css`, `.hljs-*`) so the same markup reads correctly
+ * variables (`src/styles/visual_weaver/theme.css`, `.hljs-*`) so the same markup reads correctly
  * in the light and dark docs themes.
  */
 import hljs from 'highlight.js/lib/core'

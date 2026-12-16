@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import CodeTabs from '../components/CodeTabs.vue'
+import CodeTabs from '@/components/visual_weaver/CodeTabs.vue'
 
 const modes = `new VisualWeaver('#article', {
   mode: 'both',          // 'top' | 'floating' | 'both'

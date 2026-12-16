@@ -1,6 +1,6 @@
 /* ==========================================================================
    KEHEM IT Tools — app shell styles (home, tools, 404)
-   The documentation has its own design system in src/docs/theme.css.
+   The documentation has its own design system in src/styles/visual_weaver/theme.css.
    Colour scheme is driven by <html data-theme="light|dark">, set in index.html
    before first paint and kept in sync by src/composables/useTheme.ts.
    ========================================================================== */
