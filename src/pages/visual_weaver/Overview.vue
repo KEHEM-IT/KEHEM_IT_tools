@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
 import CodeTabs from '@/components/docs/CodeTabs.vue'
+import InstallCommand from '@/components/docs/InstallCommand.vue'
+import PlaygroundStage from '@/components/visual_weaver/PlaygroundStage.vue'
 
 const basic = [
   {
@@ -12,7 +14,7 @@ const basic = [
     label: 'CDN',
     icon: 'cloud-arrow-down',
     code: `<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/KEHEM-IT/Visual-Weaver@v1.3.3/cdn/visual-weaver.css">
-<script src="https://cdn.jsdelivr.net/gh/KEHEM-IT/Visual-Weaver@v1.3.3/cdn/visual-weaver.umd.js"><\/script>`,
+<script src="https://cdn.jsdelivr.net/gh/KEHEM-IT/Visual-Weaver@v1.3.3/cdn/visual-weaver.umd.js"><\\/script>`,
   },
 ]
 
@@ -40,16 +42,37 @@ const editor = new VisualWeaver('#article', {
 </script>
 
 <template>
-  <header>
-    <p class="docs-eyebrow">Getting started</p>
-    <h1>Introduction</h1>
+  <section class="docs-hero" data-ke-island data-ke-toc-skip>
+    <p class="docs-hero-badge">Open source · MIT licensed</p>
+    <h1>Rich text. <span class="docs-hero-grad">Made simple.</span></h1>
     <p class="docs-lead">
-      Visual Weaver is a rich-text editor for JavaScript and TypeScript applications. Give it an
-      element, choose which tools to show, and read the result back as HTML. The core has
-      <strong>zero runtime dependencies</strong> and ships as an ES module, a CommonJS module and a
-      browser bundle.
+      A customizable rich-text editor for JavaScript and TypeScript apps. Give it an element, choose
+      which tools to show, and read the result back as HTML — with
+      <strong>zero runtime dependencies</strong>.
     </p>
-  </header>
+    <div class="docs-hero-actions">
+      <RouterLink class="ke-btn ke-btn-primary" :to="{ name: 'vw-quick-start' }">
+        Quick start
+        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+      </RouterLink>
+      <RouterLink class="ke-btn" :to="{ name: 'vw-playground' }">
+        <i class="fa-solid fa-sliders" aria-hidden="true"></i>
+        Editor settings
+      </RouterLink>
+      <a
+        class="ke-btn ke-btn-quiet"
+        href="https://github.com/KEHEM-IT/Visual-Weaver"
+        target="_blank"
+        rel="noreferrer"
+      >
+        <i class="fa-brands fa-github" aria-hidden="true"></i>
+        GitHub
+      </a>
+    </div>
+    <InstallCommand command="npm install visual-weaver" />
+  </section>
+
+  <PlaygroundStage />
 
   <section>
     <h2>What you get</h2>

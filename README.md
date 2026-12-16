@@ -72,10 +72,13 @@ src/
       DocsShell.vue                        #   Topbar, sidebar, search, TOC, prev/next, skeleton swaps
       CodeTabs.vue                         #   Accessible tabbed code block with a copy button
       CodeBlock.vue                        #   Highlighted block with a copy button
+      InstallCommand.vue                   #   `$ npm install <tool>` one-liner with a copy button
     layout/                                # Loading placeholders for the app chrome pages
       SkeletonHome.vue   SkeletonTools.vue
     <tool>/                                # Tool-only components
       DocsLayout.vue                       #   Wraps DocsShell with this tool's config
+      PlaygroundStage.vue                  #   The live editor stage + HTML output (solo or with a panel slot)
+      PlaygroundPanel.vue                  #   Settings panel that injects the stage's state
   composables/
     useTheme.ts                            # Global light/dark theme
     useDrawer.ts                           # Drawer/menu behaviour: outside click, Escape, scroll lock
@@ -131,8 +134,8 @@ import '@/styles/json_formatter/theme.css'
 | ----------- | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Tokens      | `styles/tokens.css` | `--ke-color-*`, `--ke-shadow-*`, `--ke-radius-*`, `--ke-font-*`, `--ke-dur`, `--ke-ease`, `--ke-topbar-h`, `--ke-sidebar-w`, `--ke-scrim`. Light + dark in one place, keyed off `<html data-theme>`                                                                                                        |
 | Primitives  | `styles/base.css`   | `.ke-btn` (`-primary`, `-quiet`, `-sm`), `.ke-icon-btn`, `.ke-badge`, `.ke-seg`, `.ke-switch` + `.ke-switch-track`, `.ke-range`, `.ke-input`, `.ke-callout` (`is-info/-tip/-warn/-danger`), `.ke-cards` + `.ke-card` + `.ke-card-icon`, `.ke-scrim`, `.ke-sr-only`, `.sk` skeletons, `.page-*` transitions |
-| Docs shell  | `styles/docs.css`   | Everything the docs pages use: `.docs-topbar`, `.docs-sidebar`, `.docs-page` prose (guarded for embedded editors), `.code-tabs` / `.copy-btn`, `.docs-table-wrap`, `.docs-prevnext`, `.docs-page-foot`, hljs palette                                                                                       |
-| Components  | `components/docs/`  | `DocsShell.vue`, `CodeTabs.vue`, `CodeBlock.vue`                                                                                                                                                                                                                                                           |
+| Docs shell  | `styles/docs.css`   | Everything the docs pages use: `.docs-topbar`, `.docs-sidebar`, `.docs-page` prose (guarded for embedded editors), `.docs-hero*` + `.docs-install*` (tool landing hero), `.code-tabs` / `.copy-btn`, `.docs-table-wrap`, `.docs-prevnext`, `.docs-page-foot`, hljs palette                                 |
+| Components  | `components/docs/`  | `DocsShell.vue`, `CodeTabs.vue`, `CodeBlock.vue`, `InstallCommand.vue`                                                                                                                                                                                                                                     |
 | Composables | `composables/`      | `useTheme`, `useDrawer`, and `docs/useDocs{Search,Drawer,Toc,Pagination,Code}`                                                                                                                                                                                                                             |
 | Config      | `config/docs.ts`    | `DocsShellConfig`, `flattenNav()`                                                                                                                                                                                                                                                                          |
 
@@ -144,8 +147,23 @@ needs touching.
 Any element inside `.docs-page` keeps its own styling when marked `data-ke-island`; prose rules
 (`h2`, `p`, `pre`, `table`, `code`, links) skip it and its subtree, so an embedded editor, widget or
 preview is never restyled by the docs typography. `data-ke-toc-skip` keeps a panel's headings out of
-the "On this page" rail, `data-ke-wide` drops the rail column for a full-width page, and
-`data-ke-code-skip` tells the highlighter a container brings its own copy button.
+the "On this page" rail, `data-ke-wide` spans the content area and drops the rail column for as long
+as the marked section is on screen, and `data-ke-code-skip` tells the highlighter a container brings
+its own copy button.
+
+### A tool landing page: hero first, then the live thing
+
+The pattern every tool's Introduction page follows (see `pages/visual_weaver/Overview.vue`):
+
+1. **Hero** — `<section class="docs-hero" data-ke-island data-ke-toc-skip>` with a
+   `.docs-hero-badge`, an `<h1>` (a `.docs-hero-grad` span for the gradient line), a `.docs-lead`,
+   `.docs-hero-actions` and `<InstallCommand command="npm install <tool>" />`. `data-ke-island`
+   keeps the docs prose rules out of it.
+2. **The live surface** — the newest tool's own embedded widget, above any prose. For Visual Weaver
+   that is `<PlaygroundStage />`, which can be rendered solo or with a settings panel in its
+   `panel` slot (`Playground.vue` adds `<PlaygroundPanel />`). The stage runs the composable once
+   and provides it, so a panel renders in the slot and drives the same instance.
+3. **The reference prose** — the long-form sections, unchanged.
 
 ### Icons
 

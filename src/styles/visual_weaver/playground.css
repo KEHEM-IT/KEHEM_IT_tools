@@ -6,22 +6,16 @@
    primitives from styles/base.css; only the playground's own layout lives here.
    ========================================================================== */
 
-/* The playground is the one page that uses the full content width: the "On this page"
-   column is dropped while it is active, so the stage fills everything right of the sidebar.
-   `data-ke-wide` is the shared opt-out the shell's grid reads. */
-.docs-main:has([data-ke-wide]) {
-  padding-inline: clamp(1rem, 2.2vw, 2rem);
-}
-
-.docs-page:has([data-ke-wide]) {
-  max-width: none;
-}
-
 .pg {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(260px, 340px);
   gap: 1.1rem;
   align-items: start;
+}
+
+/* Solo stage (the Introduction page): no settings panel, so the editor keeps the row. */
+.pg.is-solo {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .pg-stage {

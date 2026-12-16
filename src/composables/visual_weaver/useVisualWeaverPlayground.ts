@@ -13,7 +13,18 @@
  * Everything the playground page and its panel need lives here so the page stays a
  * template, and so another tool page can reuse the same wiring.
  */
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
+import {
+  computed,
+  inject,
+  nextTick,
+  onBeforeUnmount,
+  onMounted,
+  provide,
+  ref,
+  shallowRef,
+  watch,
+} from 'vue'
+import type { InjectionKey } from 'vue'
 import VisualWeaver from 'visual-weaver'
 import katex from 'katex'
 import { theme as siteTheme } from '@/composables/useTheme'
@@ -334,4 +345,30 @@ export function useVisualWeaverPlayground() {
     clearAll,
     focus,
   }
+}
+
+/** Everything the live editor exposes; the stage provides it, the panel injects it. */
+export type VisualWeaverPlayground = ReturnType<typeof useVisualWeaverPlayground>
+
+export const PLAYGROUND_KEY: InjectionKey<VisualWeaverPlayground> = Symbol(
+  'visual-weaver-playground',
+)
+
+/**
+ * Run the composable for the current tree and hand it down. {@link PlaygroundStage}
+ * calls this so its `panel` slot — and any other child — drives the same instance.
+ */
+export function provideVisualWeaverPlayground() {
+  const state = useVisualWeaverPlayground()
+  provide(PLAYGROUND_KEY, state)
+  return state
+}
+
+/** Read the state a parent {@link PlaygroundStage} provided. */
+export function useVisualWeaverPlaygroundContext() {
+  const state = inject(PLAYGROUND_KEY, null)
+  if (!state) {
+    throw new Error('useVisualWeaverPlaygroundContext() needs a <PlaygroundStage> above it.')
+  }
+  return state
 }
