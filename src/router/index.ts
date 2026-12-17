@@ -158,7 +158,19 @@ const router = createRouter({
   routes,
   scrollBehavior(to, _from, savedPosition) {
     if (savedPosition) return savedPosition
-    if (to.hash) return { el: to.hash, behavior: 'smooth' }
+    if (to.hash) {
+      // vue-router positions an `el` at the very top of the viewport, ignoring the
+      // element's `scroll-margin-top` — which is exactly what keeps a heading clear
+      // of the sticky topbar. Pass that margin through as the offset instead.
+      const target = document.querySelector(to.hash)
+      if (!target) {
+        // The target is rendered by a lazy page chunk that is not mounted yet; the
+        // docs shell scrolls to the hash once the page has swapped in.
+        return false
+      }
+      const margin = Number.parseFloat(getComputedStyle(target).scrollMarginTop) || 0
+      return { el: to.hash, top: margin, behavior: 'smooth' }
+    }
     return { top: 0 }
   },
 })

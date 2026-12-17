@@ -52,6 +52,29 @@ watch(
   () => closeSearch(),
 )
 
+/**
+ * Scroll to an element id, tolerating the frames before the target exists: on a
+ * client-side navigation the URL hash is known before the lazy page chunk has
+ * rendered its headings. `scroll-margin-top` on headings keeps the sticky topbar clear.
+ * Returns whether the jump happened.
+ */
+function scrollToHash(hash: string) {
+  const id = decodeURIComponent(hash.slice(1))
+  if (!id) return false
+
+  let frames = 0
+  const jump = () => {
+    const target = document.getElementById(id)
+    if (target) {
+      target.scrollIntoView({ block: 'start' })
+      return
+    }
+    if (frames++ < 120) window.requestAnimationFrame(jump)
+  }
+  jump()
+  return true
+}
+
 watch(
   () => route.path,
   (next, previous) => {
@@ -69,7 +92,11 @@ watch(
         void nextTick(() => {
           collectHeadings()
           decorateCodeBlocks()
-          window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
+          // A hash in the URL wins over "back to the top": the routed page has just
+          // rendered, so its headings (and ids) exist now even though they did not
+          // when vue-router first resolved `scrollBehavior`.
+          if (route.hash) scrollToHash(route.hash)
+          else window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
         })
       }
       const page = router.currentRoute.value.matched.at(-1)?.components?.default as
@@ -109,6 +136,7 @@ onMounted(() => {
   void nextTick(() => {
     collectHeadings()
     decorateCodeBlocks()
+    if (route.hash) scrollToHash(route.hash)
   })
 })
 

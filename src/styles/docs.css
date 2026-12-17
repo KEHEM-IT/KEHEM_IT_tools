@@ -503,25 +503,31 @@
 
 /* --------------------------------------------------------- page chrome */
 
-.docs-anchor {
+/* The `#` permalink appended to every h2/h3 by useDocsToc(). Selectors carry the
+   heading name so they outrank the prose link rule (`.docs-page :is(a):not(...)`),
+   which would otherwise colour and underline the glyph. */
+.docs-page h2 .docs-anchor,
+.docs-page h3 .docs-anchor {
   margin-left: 0.45rem;
   font-size: 0.72em;
+  font-weight: 500;
   color: var(--ke-color-muted);
   opacity: 0;
+  text-decoration: none;
   transition:
     opacity 0.14s,
     color 0.14s;
-  text-decoration: none;
 }
 
-h2:hover .docs-anchor,
-h3:hover .docs-anchor,
-.docs-anchor:focus-visible {
+.docs-page h2:hover .docs-anchor,
+.docs-page h3:hover .docs-anchor {
   opacity: 1;
 }
 
-.docs-anchor:hover {
+.docs-page h2 .docs-anchor:hover,
+.docs-page h3 .docs-anchor:hover {
   color: var(--ke-color-accent);
+  text-decoration: none;
 }
 
 .docs-prevnext {
