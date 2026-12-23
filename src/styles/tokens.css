@@ -24,6 +24,8 @@
   --ke-color-accent: #3d5afe;
   --ke-color-accent-soft: #e8ecff;
   --ke-color-accent-ink: #1b2fa8;
+  /* text on the accent gradient (primary buttons), fixed in both themes */
+  --ke-color-on-accent: #ffffff;
   --ke-color-accent-2: #8b5cf6;
   --ke-color-accent-2-soft: #f1ebff;
   --ke-color-ok: #0f8a5f;
