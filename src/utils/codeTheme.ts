@@ -1,32 +1,97 @@
 /**
- * Syntax highlighting for documentation code blocks.
+ * Syntax highlighting for documentation code blocks, powered by Shiki.
  *
- * highlight.js provides the token grammar; the colour palette lives in CSS
- * variables (`src/styles/visual_weaver/theme.css`, `.hljs-*`) so the same markup reads correctly
- * in the light and dark docs themes.
+ * Shiki uses the same TextMate grammars as VS Code. Grammars are loaded lazily,
+ * one language at a time, the first time a page shows that language, so a page
+ * only downloads the grammars it uses. Until a grammar arrives, the snippet shows
+ * as plain escaped text and re-renders in colour (see `highlightVersion`).
+ *
+ * Tokens are coloured inline by the `github-dark-default` theme. Code surfaces are
+ * dark in both docs themes, so one palette serves light and dark.
  */
-import hljs from 'highlight.js/lib/core'
-import bash from 'highlight.js/lib/languages/bash'
-import css from 'highlight.js/lib/languages/css'
-import javascript from 'highlight.js/lib/languages/javascript'
-import json from 'highlight.js/lib/languages/json'
-import php from 'highlight.js/lib/languages/php'
-import plaintext from 'highlight.js/lib/languages/plaintext'
-import python from 'highlight.js/lib/languages/python'
-import typescript from 'highlight.js/lib/languages/typescript'
-import xml from 'highlight.js/lib/languages/xml'
-import yaml from 'highlight.js/lib/languages/yaml'
+import { ref } from 'vue'
+import { createHighlighterCore, type HighlighterCore } from 'shiki/core'
+import { createJavaScriptRegexEngine } from 'shiki/engine/javascript'
+import githubDark from 'shiki/themes/github-dark-default.mjs'
 
-hljs.registerLanguage('bash', bash)
-hljs.registerLanguage('css', css)
-hljs.registerLanguage('javascript', javascript)
-hljs.registerLanguage('json', json)
-hljs.registerLanguage('php', php)
-hljs.registerLanguage('plaintext', plaintext)
-hljs.registerLanguage('python', python)
-hljs.registerLanguage('typescript', typescript)
-hljs.registerLanguage('xml', xml)
-hljs.registerLanguage('yaml', yaml)
+const THEME = 'github-dark-default'
+
+/** Lazy grammar loaders, one per language the docs use. */
+const LOADERS = {
+  bash: () => import('shiki/langs/bash.mjs'),
+  css: () => import('shiki/langs/css.mjs'),
+  json: () => import('shiki/langs/json.mjs'),
+  php: () => import('shiki/langs/php.mjs'),
+  python: () => import('shiki/langs/python.mjs'),
+  typescript: () => import('shiki/langs/typescript.mjs'),
+  xml: () => import('shiki/langs/xml.mjs'),
+  yaml: () => import('shiki/langs/yaml.mjs'),
+} as const
+
+type GrammarId = keyof typeof LOADERS
+
+/**
+ * Docs language id -> grammar. JavaScript uses the TypeScript grammar, which
+ * covers it and avoids shipping a second, near-identical grammar.
+ */
+const GRAMMAR: Record<string, GrammarId> = { javascript: 'typescript' }
+
+/** Bumped when a grammar finishes loading, so components re-render in colour. */
+export const highlightVersion = ref(0)
+
+let hl: HighlighterCore | null = null
+let creating: Promise<HighlighterCore> | null = null
+const loaded = new Set<GrammarId>()
+const failed = new Set<GrammarId>()
+const pending = new Map<GrammarId, Promise<void>>()
+
+function getHighlighter(): Promise<HighlighterCore> {
+  creating ??= createHighlighterCore({
+    themes: [githubDark],
+    langs: [],
+    engine: createJavaScriptRegexEngine(),
+  }).then((created) => (hl = created))
+  return creating
+}
+
+function isGrammarId(id: string): id is GrammarId {
+  return Object.hasOwn(LOADERS, id)
+}
+
+/** Grammar that will highlight this snippet, or null for plain text. */
+export function grammarFor(source: string, language?: string): GrammarId | null {
+  const requested = language ? (GRAMMAR[language] ?? language) : undefined
+  if (requested && isGrammarId(requested)) return requested
+  const detected = GRAMMAR[detectLanguage(source)] ?? detectLanguage(source)
+  return isGrammarId(detected) ? detected : null
+}
+
+/** Load a grammar (once). Resolves when it is ready or has failed. */
+export function ensureGrammar(id: GrammarId): Promise<void> {
+  if (loaded.has(id) || failed.has(id)) return Promise.resolve()
+  let job = pending.get(id)
+  if (!job) {
+    job = (async () => {
+      const highlighter = await getHighlighter()
+      const mod = await LOADERS[id]()
+      await highlighter.loadLanguage(mod.default)
+      loaded.add(id)
+      highlightVersion.value++
+    })()
+      .catch(() => {
+        failed.add(id)
+      })
+      .finally(() => pending.delete(id))
+    pending.set(id, job)
+  }
+  return job
+}
+
+/** True when the snippet's grammar is loaded, or will never load. */
+export function isSettled(source: string, language?: string): boolean {
+  const id = grammarFor(source, language)
+  return id === null || loaded.has(id) || failed.has(id)
+}
 
 const SHELL_START =
   /^(?:npm|pnpm|yarn|npx|cd|git|node|curl|composer|pip|wp|python -m|export|mkdir)\b/
@@ -49,7 +114,7 @@ export function detectLanguage(source: string): string {
   if (!value) return 'plaintext'
 
   if (PHP_START.test(value)) return 'php'
-  if (TAG_START.test(value) || /^<!doctype/i.test(value) || /<[a-z][\w-]*[\s>]/i.test(value)) {
+  if (TAG_START.test(value) || /^<!doctype/i.test(value)) {
     return 'xml'
   }
   if (SHELL_START.test(value) || SHELL_LINE.test(value)) return 'bash'
@@ -62,12 +127,21 @@ export function detectLanguage(source: string): string {
   return 'javascript'
 }
 
-/** Highlight a snippet, falling back to escaped plain text. */
+/**
+ * Highlight a snippet into inline-styled HTML (tokens and `<br>` line breaks,
+ * without an outer `<pre>`). Starts loading the grammar if needed and returns
+ * escaped plain text until it is ready.
+ */
 export function highlightCode(source: string, language?: string): string {
   const code = source.replace(/\n$/, '')
-  const lang = language && hljs.getLanguage(language) ? language : detectLanguage(code)
+  const id = grammarFor(code, language)
+  if (id === null) return escapeHtml(code)
+  if (!loaded.has(id)) {
+    void ensureGrammar(id)
+    return escapeHtml(code)
+  }
   try {
-    return hljs.highlight(code, { language: lang, ignoreIllegals: true }).value
+    return hl!.codeToHtml(code, { lang: id, theme: THEME, structure: 'inline' })
   } catch {
     return escapeHtml(code)
   }

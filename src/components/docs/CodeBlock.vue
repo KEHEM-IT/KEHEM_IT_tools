@@ -1,17 +1,21 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { highlightCode } from '@/utils/codeTheme'
+import { highlightCode, highlightVersion } from '@/utils/codeTheme'
 
 const props = withDefaults(
   defineProps<{
     code: string
-    /** highlight.js language id. */
+    /** Language id (e.g. bash, typescript). */
     lang?: string
   }>(),
   { lang: 'bash' },
 )
 
-const html = computed(() => highlightCode(props.code, props.lang))
+const html = computed(() => {
+  // Read the version so the block re-renders in colour once its grammar loads.
+  void highlightVersion.value
+  return highlightCode(props.code, props.lang)
+})
 
 const copied = ref(false)
 
@@ -30,7 +34,7 @@ function copy() {
 </script>
 
 <template>
-  <pre class="code-block"><code class="hljs" v-html="html"></code><button
+  <pre class="code-block"><code class="code-hl" v-html="html"></code><button
       type="button"
       class="copy-btn"
       :class="{ 'is-copied': copied }"

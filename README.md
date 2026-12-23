@@ -99,7 +99,7 @@ src/
       Overview.vue  Install.vue  …         #   18 Visual Weaver pages
   utils/
     icons.ts                               # Font Awesome brand/solid/regular class resolver
-    codeTheme.ts                           # highlight.js registration + language detection
+    codeTheme.ts                           # Shiki highlighter setup + language detection
 ```
 
 ### Adding another tool

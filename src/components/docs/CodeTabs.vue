@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { detectLanguage, highlightCode } from '@/utils/codeTheme'
+import { highlightCode, highlightVersion } from '@/utils/codeTheme'
 import { iconClass } from '@/utils/icons'
 
 export interface CodeTab {
   label: string
   icon?: string
   code: string
-  /** highlight.js language id; auto-detected when omitted. */
+  /** Language id (e.g. bash, typescript); auto-detected when omitted. */
   lang?: string
 }
 
@@ -27,9 +27,11 @@ watch(
 )
 
 const highlighted = computed(() => {
+  // Read the version so the snippet re-renders in colour once its grammar loads.
+  void highlightVersion.value
   const tab = props.tabs[active.value]
   if (!tab) return ''
-  return highlightCode(tab.code, tab.lang ?? detectLanguage(tab.code))
+  return highlightCode(tab.code, tab.lang)
 })
 
 const copied = ref(false)
@@ -83,7 +85,7 @@ function step(direction: 1 | -1) {
       </button>
     </div>
     <div class="code-tabs-body" role="tabpanel">
-      <pre><code class="hljs" v-html="highlighted"></code></pre>
+      <pre><code class="code-hl" v-html="highlighted"></code></pre>
     </div>
   </div>
 </template>

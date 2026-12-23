@@ -6,12 +6,12 @@
  * blocks that are not already handled by `CodeTabs` / `CodeBlock` or a container
  * marked `data-ke-code-skip`, and:
  *
- *   1. highlights the text in place with highlight.js (language auto-detected), and
+ *   1. highlights the text in place with Shiki (language auto-detected), and
  *   2. appends a copy button.
  *
  * Idempotent: a block that has been decorated is skipped on the next call.
  */
-import { detectLanguage, highlightCode } from '@/utils/codeTheme'
+import { ensureGrammar, grammarFor, highlightCode, isSettled } from '@/utils/codeTheme'
 
 /**
  * Containers whose code blocks style, highlight and copy themselves. Tools add
@@ -51,9 +51,15 @@ export function decorateCodeBlocks(root: ParentNode = document) {
     const code = pre.querySelector('code')
     if (code && !code.dataset.highlighted) {
       const source = code.textContent ?? ''
-      code.innerHTML = highlightCode(source, detectLanguage(source))
-      code.classList.add('hljs')
-      code.dataset.highlighted = 'true'
+      if (!isSettled(source)) {
+        // Grammar still loading: show the text now, colour it when it arrives.
+        const id = grammarFor(source)
+        if (id) void ensureGrammar(id).then(() => decorateCodeBlocks(root))
+      } else {
+        code.innerHTML = highlightCode(source)
+        code.dataset.highlighted = 'true'
+      }
+      code.classList.add('code-hl')
     }
 
     if (pre.querySelector('.copy-btn')) continue

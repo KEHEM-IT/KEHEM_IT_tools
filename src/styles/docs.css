@@ -1077,98 +1077,14 @@
 }
 
 /* ==========================================================================
-   Syntax highlighting (highlight.js token classes)
-   Code surfaces are dark in both themes, so one palette serves both.
+   Syntax highlighting (Shiki)
+   Shiki writes each token's colour inline (github-dark-default), so this only
+   sets the code surface. Code surfaces are dark in both themes.
    ========================================================================== */
 
-.docs-root {
-  --hl-comment: #737d99;
-  --hl-keyword: #c792ea;
-  --hl-string: #a5d6a7;
-  --hl-number: #ffab70;
-  --hl-title: #82aaff;
-  --hl-attr: #f78c6c;
-  --hl-builtin: #7fdbca;
-  --hl-operator: #89ddff;
-  --hl-punct: #8b94ab;
-  --hl-delete: #ff7d95;
-  --hl-insert: #a5d6a7;
-}
-
-.docs-root .hljs {
+.docs-root code.code-hl {
   color: var(--ke-color-code-ink);
   background: transparent;
-}
-
-.docs-root .hljs-comment,
-.docs-root .hljs-quote {
-  color: var(--hl-comment);
-  font-style: italic;
-}
-
-.docs-root .hljs-keyword,
-.docs-root .hljs-selector-tag,
-.docs-root .hljs-literal,
-.docs-root .hljs-section,
-.docs-root .hljs-doctag,
-.docs-root .hljs-type {
-  color: var(--hl-keyword);
-}
-
-.docs-root .hljs-string,
-.docs-root .hljs-regexp,
-.docs-root .hljs-addition,
-.docs-root .hljs-attribute,
-.docs-root .hljs-meta .hljs-string {
-  color: var(--hl-string);
-}
-
-.docs-root .hljs-number,
-.docs-root .hljs-symbol,
-.docs-root .hljs-bullet,
-.docs-root .hljs-link {
-  color: var(--hl-number);
-}
-
-.docs-root .hljs-title,
-.docs-root .hljs-title.function_,
-.docs-root .hljs-title.class_,
-.docs-root .hljs-name {
-  color: var(--hl-title);
-}
-
-.docs-root .hljs-attr,
-.docs-root .hljs-selector-attr,
-.docs-root .hljs-selector-class,
-.docs-root .hljs-selector-id,
-.docs-root .hljs-selector-pseudo {
-  color: var(--hl-attr);
-}
-
-.docs-root .hljs-built_in,
-.docs-root .hljs-variable.language_,
-.docs-root .hljs-property {
-  color: var(--hl-builtin);
-}
-
-.docs-root .hljs-meta,
-.docs-root .hljs-tag {
-  color: var(--hl-punct);
-}
-
-.docs-root .hljs-operator,
-.docs-root .hljs-punctuation {
-  color: var(--hl-operator);
-}
-
-.docs-root .hljs-deletion {
-  color: var(--hl-delete);
-}
-
-.docs-root .hljs-params,
-.docs-root .hljs-variable,
-.docs-root .hljs-template-variable {
-  color: #d6dcea;
 }
 
 /* ------------------------------------------------------ extra references */
