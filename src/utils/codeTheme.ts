@@ -6,15 +6,20 @@
  * only downloads the grammars it uses. Until a grammar arrives, the snippet shows
  * as plain escaped text and re-renders in colour (see `highlightVersion`).
  *
- * Tokens are coloured inline by the `github-dark-default` theme. Code surfaces are
- * dark in both docs themes, so one palette serves light and dark.
+ * Tokens carry a light and a dark colour (see THEMES); the docs stylesheet shows
+ * the one that matches the active theme.
  */
 import { ref } from 'vue'
 import { createHighlighterCore, type HighlighterCore } from 'shiki/core'
 import { createJavaScriptRegexEngine } from 'shiki/engine/javascript'
 import githubDark from 'shiki/themes/github-dark-default.mjs'
+import githubLight from 'shiki/themes/github-light.mjs'
 
-const THEME = 'github-dark-default'
+/**
+ * Both palettes are emitted as CSS variables (`--shiki-light`, `--shiki-dark`),
+ * and the stylesheet picks one from the active docs theme.
+ */
+const THEMES = { light: 'github-light', dark: 'github-dark-default' } as const
 
 /** Lazy grammar loaders, one per language the docs use. */
 const LOADERS = {
@@ -47,7 +52,7 @@ const pending = new Map<GrammarId, Promise<void>>()
 
 function getHighlighter(): Promise<HighlighterCore> {
   creating ??= createHighlighterCore({
-    themes: [githubDark],
+    themes: [githubLight, githubDark],
     langs: [],
     engine: createJavaScriptRegexEngine(),
   }).then((created) => (hl = created))
@@ -141,7 +146,12 @@ export function highlightCode(source: string, language?: string): string {
     return escapeHtml(code)
   }
   try {
-    return hl!.codeToHtml(code, { lang: id, theme: THEME, structure: 'inline' })
+    return hl!.codeToHtml(code, {
+      lang: id,
+      themes: THEMES,
+      defaultColor: false,
+      structure: 'inline',
+    })
   } catch {
     return escapeHtml(code)
   }

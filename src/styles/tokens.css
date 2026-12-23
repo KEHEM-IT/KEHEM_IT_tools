@@ -35,11 +35,11 @@
   --ke-color-danger: #c22f4a;
   --ke-color-danger-soft: #fdeaee;
 
-  /* code surfaces stay dark in both themes */
-  --ke-color-code-bg: #0e1322;
-  --ke-color-code-head: #161c2f;
-  --ke-color-code-ink: #e6eaf5;
-  --ke-color-code-muted: #8b94ab;
+  /* code surfaces: light on the light theme (dark overrides below) */
+  --ke-color-code-bg: #f4f6fb;
+  --ke-color-code-head: #e6eaf3;
+  --ke-color-code-ink: #141b2d;
+  --ke-color-code-muted: #5a6479;
 
   /* gradients */
   --ke-gradient-accent: linear-gradient(140deg, var(--ke-color-accent), var(--ke-color-accent-2));
@@ -110,10 +110,10 @@ html[data-theme='dark'] {
   --ke-color-danger: #ff7d95;
   --ke-color-danger-soft: #33141c;
 
-  --ke-color-code-bg: #080b13;
-  --ke-color-code-head: #111726;
+  --ke-color-code-bg: #0e1322;
+  --ke-color-code-head: #161c2f;
   --ke-color-code-ink: #e6eaf5;
-  --ke-color-code-muted: #7c86a0;
+  --ke-color-code-muted: #8b94ab;
 
   --ke-shadow-sm: 0 1px 2px rgb(0 0 0 / 30%);
   --ke-shadow-md: 0 6px 18px rgb(0 0 0 / 35%);

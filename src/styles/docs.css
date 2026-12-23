@@ -69,7 +69,7 @@
   height: 30px;
   flex: none;
   border-radius: 9px;
-  color: #fff;
+  color: var(--ke-color-on-accent);
   font-size: 0.88rem;
   background: linear-gradient(140deg, var(--ke-color-accent), var(--ke-color-accent-2));
   box-shadow: 0 4px 12px color-mix(in srgb, var(--ke-color-accent) 40%, transparent);
@@ -624,7 +624,7 @@
 }
 
 .code-tabs-head button[aria-selected='true'] {
-  color: #fff;
+  color: var(--ke-color-code-ink);
   background: var(--ke-color-code-bg);
 }
 
@@ -719,7 +719,7 @@
 }
 
 .copy-btn:hover {
-  color: #fff;
+  color: var(--ke-color-code-ink);
   border-color: color-mix(in srgb, var(--ke-color-code-ink) 40%, transparent);
 }
 .copy-btn.is-copied {
@@ -1078,13 +1078,22 @@
 
 /* ==========================================================================
    Syntax highlighting (Shiki)
-   Shiki writes each token's colour inline (github-dark-default), so this only
-   sets the code surface. Code surfaces are dark in both themes.
+   Shiki writes a light and a dark colour per token; the active theme picks one.
+   Code surfaces follow the theme too (light on light, dark on dark).
    ========================================================================== */
 
 .docs-root code.code-hl {
   color: var(--ke-color-code-ink);
   background: transparent;
+}
+
+/* Shiki writes both palettes; show the one for the active theme. */
+.docs-root .code-hl span[style] {
+  color: var(--shiki-light);
+}
+
+html[data-theme='dark'] .docs-root .code-hl span[style] {
+  color: var(--shiki-dark);
 }
 
 /* ------------------------------------------------------ extra references */
