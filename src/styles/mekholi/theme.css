@@ -149,3 +149,127 @@
   border-color: var(--ke-color-code-head);
   color: var(--ke-color-code-ink);
 }
+
+/* ----------------------------------------------- overview: CDN block */
+
+.mk-cdn {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.4rem;
+  margin: 0 0 1.4rem;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--ke-color-line);
+  border-radius: 0.9rem;
+  background: var(--ke-color-surface);
+}
+
+.mk-cdn-copy {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 0;
+  flex: 1 1 320px;
+}
+
+.mk-cdn-title {
+  margin: 0;
+  font-weight: 700;
+  color: var(--ke-color-ink);
+}
+
+.mk-cdn-title i {
+  color: var(--ke-color-accent);
+}
+
+.mk-cdn-note {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--ke-color-muted);
+}
+
+.mk-cdn-url {
+  display: block;
+  padding: 0.5rem 0.65rem;
+  border-radius: 0.5rem;
+  background: var(--ke-color-surface-2);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+
+/* ------------------------------------- overview: centred specimen card */
+
+.mk-hero-card {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  margin: 0 0 1.8rem;
+  padding: clamp(1.8rem, 4vw, 2.8rem) clamp(1.2rem, 4vw, 2.6rem);
+  border-color: color-mix(in srgb, var(--ke-color-accent) 26%, var(--ke-color-line));
+  background:
+    radial-gradient(
+      120% 90% at 50% 0%,
+      color-mix(in srgb, var(--ke-color-accent) 14%, transparent),
+      transparent 62%
+    ),
+    var(--ke-color-surface);
+  box-shadow: var(--ke-shadow-md);
+  text-align: center;
+}
+
+.mk-hero-card .mk-hero-glyph {
+  margin: 0;
+  font-size: clamp(3.2rem, 9vw, 5.2rem);
+  line-height: 1.2;
+  background: var(--ke-gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.mk-hero-card .mk-divider {
+  width: 64px;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--ke-gradient-accent);
+}
+
+.mk-hero-card .mk-poem {
+  margin: 0;
+  max-width: 34ch;
+  font-size: clamp(1.15rem, 2.6vw, 1.42rem);
+  line-height: 1.95;
+  color: var(--ke-color-ink);
+}
+
+.mk-hero-card .mk-poem-author {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ke-color-muted);
+}
+
+.mk-hero-card .mk-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.3rem;
+}
+
+.mk-hero-card .mk-chips span {
+  padding: 0.3rem 0.85rem;
+  border: 1px solid var(--ke-color-line);
+  border-radius: 999px;
+  background: var(--ke-color-surface-2);
+  font-size: 1rem;
+  color: var(--ke-color-muted);
+}
+
+/* ------------------------------------------------ weights: download */
+
+.mk-download {
+  white-space: nowrap;
+}

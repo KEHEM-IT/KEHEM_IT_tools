@@ -5,7 +5,7 @@ import { RouterLink } from 'vue-router'
 <template>
   <section class="docs-hero" data-ke-island data-ke-toc-skip>
     <p class="docs-hero-badge">Experimental · SIL OFL 1.1</p>
-    <h1>A serif for Bishnupriya Manipuri, set in <span class="docs-hero-grad">Mekholi</span>.</h1>
+    <h1>A serif for Bishnupriya Manipuri, set in <span class="docs-hero-grad">Mekholi</span></h1>
     <p class="docs-lead">
       Mekholi is a serif font project for Bishnupriya Manipuri in Bengali script. It ships as
       <strong>eighteen static styles</strong> in TTF, WOFF and WOFF2, under an open license.
@@ -31,10 +31,40 @@ import { RouterLink } from 'vue-router'
     </div>
   </section>
 
-  <div class="mk-specimen-card mk-specimen" lang="bpy" data-ke-island>
+  <section class="mk-cdn" aria-labelledby="mk-cdn-title">
+    <div class="mk-cdn-copy">
+      <p id="mk-cdn-title" class="mk-cdn-title">
+        <i class="fa-solid fa-cloud-arrow-down" aria-hidden="true"></i>
+        Load Mekholi from the CDN
+      </p>
+      <p class="mk-cdn-note">Regular weight, WOFF2, served by jsDelivr:</p>
+      <code class="mk-cdn-url"
+        >https://cdn.jsdelivr.net/gh/sisir-sinha/Mekholi-Fonts/mekholi-family/fonts/web/Mekholi-Regular.woff2</code
+      >
+    </div>
+    <a
+      class="ke-btn ke-btn-primary"
+      href="https://cdn.jsdelivr.net/gh/sisir-sinha/Mekholi-Fonts/mekholi-family/fonts/web/Mekholi-Regular.woff2"
+      target="_blank"
+      rel="noreferrer"
+    >
+      <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+      Open file
+    </a>
+  </section>
+
+  <div class="mk-specimen-card mk-specimen mk-hero-card" lang="bpy" data-ke-island>
     <p class="mk-hero-glyph">মেখলি</p>
-    <p>অ আ ক খ র ৱ ৰ ক্ষ জ্ঞ</p>
-    <p>১ ২ ৩ ৪ ৫ ৬ ৭ ৮ ৯ ০</p>
+    <span class="mk-divider" aria-hidden="true"></span>
+    <p class="mk-poem">
+      কালে কালে কালর কথা নাহুনানি নাকরের,<br />
+      জিগয় বনহান পুড়িয়া আনলে কাচায় মজায় নাধরের
+    </p>
+    <p class="mk-poem-author">— গোকুলানন্দ গীতিস্বামী</p>
+    <div class="mk-chips">
+      <span>অ আ ক খ র ৱ ৰ ক্ষ জ্ঞ</span>
+      <span>১ ২ ৩ ৪ ৫ ৬ ৭ ৮ ৯ ০</span>
+    </div>
   </div>
 
   <div class="ke-callout is-warn">

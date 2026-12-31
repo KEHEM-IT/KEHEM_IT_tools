@@ -50,6 +50,7 @@ const styles = [
             <th>Style</th>
             <th>Sample</th>
             <th>Desktop file</th>
+            <th>Download</th>
           </tr>
         </thead>
         <tbody>
@@ -67,6 +68,19 @@ const styles = [
             <td>
               <a :href="downloadBase + s.file" target="_blank" rel="noreferrer">
                 <code>{{ s.file }}</code>
+              </a>
+            </td>
+            <td>
+              <a
+                class="ke-btn ke-btn-sm mk-download"
+                :href="downloadBase + s.file"
+                :download="s.file"
+                target="_blank"
+                rel="noreferrer"
+                :aria-label="`Download ${s.name} (${s.file})`"
+              >
+                <i class="fa-solid fa-download" aria-hidden="true"></i>
+                Download
               </a>
             </td>
           </tr>
