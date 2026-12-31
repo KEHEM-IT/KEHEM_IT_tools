@@ -24,6 +24,12 @@ const features = [
     body: 'A zero-dependency rich-text editor maintained by KEHEM IT — full docs and a live playground.',
   },
   {
+    icon: 'font',
+    logo: '/mekholi-logo-256.png',
+    title: 'Mekholi font',
+    body: 'The first Bishnupriya Manipuri serif in Bengali script: 18 styles, free under SIL OFL 1.1.',
+  },
+  {
     icon: 'book',
     title: 'Documented in depth',
     body: 'Every option, method, event and integration is written down, with runnable examples.',
@@ -53,17 +59,17 @@ const features = [
           </h1>
           <p class="home-lead">
             Internal utilities, editors and integrations, published with complete reference
-            documentation. Start with Visual Weaver — the rich-text editor — or browse the full
-            catalogue.
+            documentation. Start with Visual Weaver, the rich-text editor, or Mekholi, the
+            Bishnupriya Manipuri font. Browse the full catalogue for everything else.
           </p>
           <div class="home-actions">
             <RouterLink class="ke-btn ke-btn-primary home-btn" :to="{ name: 'vw-overview' }">
               <i class="fa-solid fa-book" aria-hidden="true"></i>
-              Read the docs
+              Visual Weaver docs
             </RouterLink>
-            <RouterLink class="ke-btn home-btn" :to="{ name: 'vw-playground' }">
-              <i class="fa-solid fa-flask-vial" aria-hidden="true"></i>
-              Open the playground
+            <RouterLink class="ke-btn home-btn" :to="{ name: 'mk-overview' }">
+              <i class="fa-solid fa-font" aria-hidden="true"></i>
+              Mekholi font
             </RouterLink>
             <RouterLink class="ke-btn ke-btn-quiet home-btn" :to="{ name: 'tools' }">
               All tools
@@ -72,7 +78,7 @@ const features = [
           </div>
           <dl class="home-stats">
             <div>
-              <dt>18</dt>
+              <dt>26</dt>
               <dd>documentation pages</dd>
             </div>
             <div>
@@ -337,7 +343,7 @@ const features = [
 
 .home-features {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.9rem;
 }
 
