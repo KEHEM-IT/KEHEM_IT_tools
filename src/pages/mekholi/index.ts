@@ -13,5 +13,7 @@ export const mekholiPages = {
   'mk-coverage': () => import('./Coverage.vue'),
   'mk-print': () => import('./Print.vue'),
   'mk-license': () => import('./License.vue'),
+  'mk-validation': () => import('./Validation.vue'),
+  'mk-contribute': () => import('./Contribute.vue'),
   'mk-troubleshooting': () => import('./Troubleshooting.vue'),
 } as const

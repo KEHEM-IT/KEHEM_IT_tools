@@ -37,6 +37,7 @@
 
   <section>
     <h2>Choose explicit styles</h2>
+    <p>Use the TTF files in a Unicode-aware application.</p>
     <p>
       Select the shipped weights directly. Do not rely on synthetic bold or slant, because the
       application's fake styles are not designed for this family.

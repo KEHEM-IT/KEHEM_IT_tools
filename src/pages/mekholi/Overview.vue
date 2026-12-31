@@ -85,6 +85,23 @@ import { RouterLink } from 'vue-router'
   </section>
 
   <section>
+    <h2>Names and targets</h2>
+    <ul>
+      <li><strong>Display name:</strong> মেখলি</li>
+      <li>
+        <strong>Family name:</strong> Mekholi. The installable family keeps this name, even though
+        the display name is in Bengali script.
+      </li>
+      <li><strong>Targets:</strong> web and print media</li>
+      <li><strong>Formats:</strong> static TTF, WOFF and WOFF2</li>
+      <li>
+        <strong>Version:</strong> 1.0, Experimental Family 1. It is a Kalpurush-derived experiment,
+        not a finished original typeface.
+      </li>
+    </ul>
+  </section>
+
+  <section>
     <h2>Where to next</h2>
     <ul>
       <li>
@@ -98,6 +115,14 @@ import { RouterLink } from 'vue-router'
       <li>
         <RouterLink :to="{ name: 'mk-coverage' }">Coverage &amp; shaping</RouterLink>: what is
         mapped, what is missing, and what still needs review.
+      </li>
+      <li>
+        <RouterLink :to="{ name: 'mk-validation' }">Validation &amp; limits</RouterLink>: what the
+        checks cover, and what a pass does not mean.
+      </li>
+      <li>
+        <RouterLink :to="{ name: 'mk-contribute' }">Build &amp; contribute</RouterLink>: rebuild the
+        fonts from source, and report issues.
       </li>
       <li>
         <RouterLink :to="{ name: 'mk-license' }">License</RouterLink>: what you can do with the font

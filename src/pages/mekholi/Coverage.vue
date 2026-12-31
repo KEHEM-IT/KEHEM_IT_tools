@@ -60,6 +60,11 @@ const rows = COVERED_RANGES.map(([from, to]) => {
         >coverage.json</a
       >. The playground checks typed text against the same list.
     </p>
+    <p>
+      The checker is a direct character-map test. It treats whitespace and ZWJ/ZWNJ separately. It
+      does not apply normalization, variation sequences or complex shaping, so a mapped character
+      can still shape poorly in context.
+    </p>
   </section>
 
   <section>
@@ -101,6 +106,10 @@ const rows = COVERED_RANGES.map(([from, to]) => {
       </li>
       <li>
         Letter-spacing can disrupt the rhythm of connected script. Use it sparingly, if at all.
+      </li>
+      <li>
+        The base is 3% wider than Kalpurush. That width is applied consistently to outlines,
+        advances and horizontal positioning.
       </li>
       <li>
         Mechanical weights keep the original advances. Italic-labelled styles shear their anchors

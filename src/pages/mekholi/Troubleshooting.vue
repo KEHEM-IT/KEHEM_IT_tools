@@ -42,6 +42,15 @@
   </section>
 
   <section>
+    <h2>The upstream playground does not load from a downloaded file</h2>
+    <p>
+      The upstream playground makes local font and JSON requests. Serve the files over HTTP, for
+      example with <code>python -m http.server 8000</code>, and open them in your browser. The
+      standalone specimen HTML in the bundle has its fonts embedded, so it works without a server.
+    </p>
+  </section>
+
+  <section>
     <h2>Reporting an issue</h2>
     <p>Include:</p>
     <ul>

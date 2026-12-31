@@ -78,7 +78,7 @@ const features = [
           </div>
           <dl class="home-stats">
             <div>
-              <dt>26</dt>
+              <dt>28</dt>
               <dd>documentation pages</dd>
             </div>
             <div>

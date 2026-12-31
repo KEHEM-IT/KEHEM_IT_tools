@@ -15,6 +15,53 @@ import MekholiTester from '@/components/mekholi/MekholiTester.vue'
   <MekholiTester />
 
   <section>
+    <h2>What this playground does</h2>
+    <ul>
+      <li>
+        <strong>Sample text:</strong> choose a preset (Name, Repertoire, Digits or Latin), or type
+        your own text. The presets are not native-language prose.
+      </li>
+      <li>
+        <strong>Weight and italic:</strong> pick one of the nine weights, and turn on Italic for the
+        slanted styles.
+      </li>
+      <li>
+        <strong>Size, leading, tracking and alignment:</strong> each change shows at once in the
+        preview.
+      </li>
+      <li>
+        <strong>Coverage notice:</strong> lists the characters in your text that the font does not
+        map. They may show as boxes or in a fallback font.
+      </li>
+      <li>
+        <strong>Copy CSS:</strong> copies the rules for the current settings. Load the web-font
+        stylesheet on your own site first.
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Share and PNG export</h2>
+    <p>
+      The upstream sandbox also has <strong>Share</strong> and <strong>Export PNG</strong>, which
+      this page does not offer. Share encodes up to 1,500 characters in the URL fragment, and the
+      sample is not uploaded. Export PNG makes a 2× raster proof in your browser. Its line wrapping
+      can differ from the on-screen preview, and long unbreakable sequences can overflow. Use the
+      <a
+        href="https://sisir-sinha.github.io/Mekholi-Fonts/playground.html"
+        target="_blank"
+        rel="noreferrer"
+        >upstream sandbox</a
+      >
+      for those features.
+    </p>
+    <p>
+      Anyone you send a shared link to can read its text, so keep confidential text out of shared
+      links.
+    </p>
+  </section>
+
+  <section>
     <h2>Notes</h2>
     <ul>
       <li>

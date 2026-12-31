@@ -58,6 +58,18 @@ export const DOCS_NAV: DocsNavGroup[] = [
         summary: 'SIL OFL 1.1, copyright notices, Reserved Font Names and redistribution rules.',
       },
       {
+        name: 'mk-validation',
+        label: 'Validation & limits',
+        icon: 'clipboard-check',
+        summary: 'What the checks cover, what a pass means, and what still needs review.',
+      },
+      {
+        name: 'mk-contribute',
+        label: 'Build & contribute',
+        icon: 'hammer',
+        summary: 'Rebuild the static fonts from source, regenerate the docs, and report issues.',
+      },
+      {
         name: 'mk-troubleshooting',
         label: 'Troubleshooting',
         icon: 'wrench',

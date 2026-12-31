@@ -59,6 +59,55 @@ const tabs = [
   </section>
 
   <section>
+    <h2>Package contents</h2>
+    <p>
+      The ZIP holds 54 font files, 18 in each of TTF, WOFF and WOFF2, along with the web stylesheet,
+      source inputs, build tools, validation reports and license documents. No installer, tracker or
+      online subscription is needed.
+    </p>
+    <div class="docs-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Path</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>fonts/ttf/</code></td>
+            <td>Installable desktop and print fonts</td>
+          </tr>
+          <tr>
+            <td><code>fonts/web/</code></td>
+            <td>WOFF and WOFF2 files, and the family @font-face stylesheet</td>
+          </tr>
+          <tr>
+            <td><code>source/</code></td>
+            <td>Upstream input and the reproducible font-generation tools</td>
+          </tr>
+          <tr>
+            <td><code>documentation/</code></td>
+            <td>Provenance, manifest, validation and file hashes</td>
+          </tr>
+          <tr>
+            <td><code>specimens/</code></td>
+            <td>Standalone preview, and raster PNG and PDF proof sheets</td>
+          </tr>
+          <tr>
+            <td><code>OFL.txt</code>, <code>OFL-FAQ.txt</code>, <code>FONTLOG.txt</code></td>
+            <td>License, license FAQ and the list of changes</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      The repository's original <code>ttf/</code> reference files are separate third-party fonts,
+      not Mekholi outputs. The Mekholi OFL notice does not relicense SutonnyOMJ.
+    </p>
+  </section>
+
+  <section>
     <h2>Install on desktop</h2>
 
     <h3>Windows</h3>

@@ -156,4 +156,72 @@
       not relicense it.
     </p>
   </section>
+
+  <section>
+    <h2>Official references</h2>
+    <ul>
+      <li>
+        <a href="https://openfontlicense.org/how-to-apply-the-ofl/" target="_blank" rel="noreferrer"
+          >Applying the OFL to fonts</a
+        >
+      </li>
+      <li>
+        <a
+          href="https://openfontlicense.org/how-to-modify-ofl-fonts/"
+          target="_blank"
+          rel="noreferrer"
+          >Modifying and redistributing OFL fonts</a
+        >
+      </li>
+      <li>
+        <a
+          href="https://openfontlicense.org/open-font-license-official-text/"
+          target="_blank"
+          rel="noreferrer"
+          >Authoritative English OFL 1.1 text</a
+        >
+      </li>
+      <li>
+        <a href="https://openfontlicense.org/ofl-faq/" target="_blank" rel="noreferrer"
+          >Official OFL FAQ</a
+        >
+        ·
+        <a
+          href="https://sisir-sinha.github.io/Mekholi-Fonts/mekholi-family/OFL-FAQ.txt"
+          target="_blank"
+          rel="noreferrer"
+          >bundled FAQ text</a
+        >
+      </li>
+      <li>
+        <a
+          href="https://sisir-sinha.github.io/Mekholi-Fonts/mekholi-family/FONTLOG.txt"
+          target="_blank"
+          rel="noreferrer"
+          >Mekholi FONTLOG</a
+        >
+      </li>
+      <li>
+        <a
+          href="https://sisir-sinha.github.io/Mekholi-Fonts/mekholi-family/OFL.txt"
+          target="_blank"
+          rel="noreferrer"
+          >Mekholi OFL.txt</a
+        >
+      </li>
+      <li>
+        <a
+          href="https://sisir-sinha.github.io/Mekholi-Fonts/mekholi-family/documentation/PROVENANCE.md"
+          target="_blank"
+          rel="noreferrer"
+          >Provenance record</a
+        >
+        (the Kalpurush license discrepancy is kept on record there)
+      </li>
+    </ul>
+    <p>
+      The font is supplied without warranty, as the license describes. Using an experimental build
+      still needs appropriate language, design and production checks.
+    </p>
+  </section>
 </template>

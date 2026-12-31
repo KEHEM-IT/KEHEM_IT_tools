@@ -195,6 +195,18 @@ export const routes: RouteRecordRaw[] = [
         meta: { title: 'License — Mekholi' },
       },
       {
+        path: 'validation',
+        name: 'mk-validation',
+        component: mekholiPages['mk-validation'],
+        meta: { title: 'Validation & limits — Mekholi' },
+      },
+      {
+        path: 'contribute',
+        name: 'mk-contribute',
+        component: mekholiPages['mk-contribute'],
+        meta: { title: 'Build & contribute — Mekholi' },
+      },
+      {
         path: 'troubleshooting',
         name: 'mk-troubleshooting',
         component: mekholiPages['mk-troubleshooting'],

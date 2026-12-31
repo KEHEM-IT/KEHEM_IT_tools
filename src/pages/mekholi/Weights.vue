@@ -1,4 +1,6 @@
 <script setup lang="ts">
+const downloadBase = 'https://sisir-sinha.github.io/Mekholi-Fonts/mekholi-family/fonts/ttf/'
+
 const styles = [
   { weight: 100, name: 'Thin', italic: false },
   { weight: 100, name: 'Thin Italic', italic: true },
@@ -36,6 +38,10 @@ const styles = [
 
   <section>
     <h2>All 18 styles</h2>
+    <p>
+      Click a filename to download that style's TTF file from the project site. The Thin to Black
+      names are shown as the file labels use them.
+    </p>
     <div class="docs-table-wrap">
       <table class="mk-weight-table">
         <thead>
@@ -59,7 +65,9 @@ const styles = [
               মেখলি · অ আ ক র
             </td>
             <td>
-              <code>{{ s.file }}</code>
+              <a :href="downloadBase + s.file" target="_blank" rel="noreferrer">
+                <code>{{ s.file }}</code>
+              </a>
             </td>
           </tr>
         </tbody>

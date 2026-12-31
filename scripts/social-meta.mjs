@@ -180,6 +180,16 @@ const PAGES = [
     'Mekholi is licensed under SIL OFL 1.1. Copyright notices, Reserved Font Names and redistribution rules.',
   ),
   mk(
+    '/tools/mekholi/validation',
+    'Validation & limits — Mekholi',
+    'What the Mekholi checks cover, what a pass means, and what still needs native-language review.',
+  ),
+  mk(
+    '/tools/mekholi/contribute',
+    'Build & contribute — Mekholi',
+    'Rebuild the Mekholi static fonts from source, regenerate the documentation, and report issues.',
+  ),
+  mk(
     '/tools/mekholi/troubleshooting',
     'Troubleshooting — Mekholi',
     'Boxes, wrong weights, stale caches and clipped marks with Mekholi, and how to narrow them down.',
