@@ -11,6 +11,7 @@ export const mekholiDocs: DocsShellConfig = {
   brand: {
     name: 'Mekholi',
     badge: 'font',
+    logo: '/mekholi-logo-256.png',
     icon: 'font',
     iconClass: 'fa-solid fa-font',
   },

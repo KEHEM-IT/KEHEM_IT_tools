@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vue-tsc --build && vite build",
+    "build": "vue-tsc --build && vite build && node scripts/social-meta.mjs",
     "preview": "vite preview",
     "type-check": "vue-tsc --build",
     "format": "prettier --write \"src/**/*.{ts,vue,css}\" \"*.{ts,json,md,html}\"",

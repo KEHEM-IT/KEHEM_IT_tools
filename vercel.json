@@ -38,5 +38,17 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/tools/mekholi-font",
+      "destination": "/tools/mekholi",
+      "permanent": true
+    },
+    {
+      "source": "/tools/mekholi-font/:path*",
+      "destination": "/tools/mekholi/:path*",
+      "permanent": true
+    }
   ]
 }

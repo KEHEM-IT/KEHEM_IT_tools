@@ -32,6 +32,7 @@ const tools: Tool[] = [
     description:
       'Bishnupriya Manipuri serif font, 18 static styles in TTF, WOFF and WOFF2 — docs, install guide, a live tester and licence notes.',
     icon: 'font',
+    logo: '/mekholi-logo-256.png',
     tags: ['Documentation', 'Playground', 'Font'],
     status: 'beta',
     route: 'mk-overview',
