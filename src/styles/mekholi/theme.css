@@ -221,6 +221,7 @@
 
 .mk-hero-card .mk-hero-glyph {
   margin: 0;
+  padding: 0.5rem;
   font-size: clamp(3.2rem, 9vw, 5.2rem);
   line-height: 1.2;
   background: var(--ke-gradient-text);
