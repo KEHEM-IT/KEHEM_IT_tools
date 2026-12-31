@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import type { RouteRecordRaw } from 'vue-router'
 import { visualWeaverPages } from '@/pages/visual_weaver'
+import { mekholiPages } from '@/pages/mekholi'
 
 declare module 'vue-router' {
   interface RouteMeta {
@@ -142,6 +143,62 @@ export const routes: RouteRecordRaw[] = [
         name: 'vw-changelog',
         component: visualWeaverPages['vw-changelog'],
         meta: { title: 'Changelog — Visual Weaver' },
+      },
+    ],
+  },
+  {
+    /* ------------------------------------------------------ Mekholi docs */
+    path: '/tools/mekholi',
+    component: () => import('@/components/mekholi/DocsLayout.vue'),
+    meta: { docsShell: true },
+    children: [
+      {
+        path: '',
+        name: 'mk-overview',
+        component: mekholiPages['mk-overview'],
+        meta: { title: 'Mekholi — Documentation' },
+      },
+      {
+        path: 'install',
+        name: 'mk-install',
+        component: mekholiPages['mk-install'],
+        meta: { title: 'Installation — Mekholi' },
+      },
+      {
+        path: 'playground',
+        name: 'mk-playground',
+        component: mekholiPages['mk-playground'],
+        meta: { title: 'Playground — Mekholi' },
+      },
+      {
+        path: 'weights',
+        name: 'mk-weights',
+        component: mekholiPages['mk-weights'],
+        meta: { title: 'Weights & styles — Mekholi' },
+      },
+      {
+        path: 'coverage',
+        name: 'mk-coverage',
+        component: mekholiPages['mk-coverage'],
+        meta: { title: 'Coverage & shaping — Mekholi' },
+      },
+      {
+        path: 'print',
+        name: 'mk-print',
+        component: mekholiPages['mk-print'],
+        meta: { title: 'Print workflow — Mekholi' },
+      },
+      {
+        path: 'license',
+        name: 'mk-license',
+        component: mekholiPages['mk-license'],
+        meta: { title: 'License — Mekholi' },
+      },
+      {
+        path: 'troubleshooting',
+        name: 'mk-troubleshooting',
+        component: mekholiPages['mk-troubleshooting'],
+        meta: { title: 'Troubleshooting — Mekholi' },
       },
     ],
   },

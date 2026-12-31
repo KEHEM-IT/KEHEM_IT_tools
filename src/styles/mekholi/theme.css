@@ -1,0 +1,151 @@
+/*
+ * Mekholi tool-only styles. Shared docs chrome lives in src/styles/docs.css;
+ * this sheet covers the font specimens, weight table and tester only.
+ */
+
+.mk-specimen {
+  font-family: 'Mekholi', serif;
+  font-weight: 400;
+  font-style: normal;
+  font-synthesis: none;
+  line-height: 1.75;
+  color: var(--mk-fg, var(--ke-color-ink));
+  background: var(--mk-bg, transparent);
+  overflow-wrap: anywhere;
+}
+
+.mk-specimen-card {
+  margin: 1.4rem 0;
+  padding: 1.6rem 1.4rem;
+  border: 1px solid var(--ke-color-line);
+  border-radius: 0.9rem;
+  background: var(--ke-color-surface);
+  box-shadow: var(--ke-shadow-sm);
+}
+
+.mk-hero-glyph {
+  margin: 0;
+  font-size: clamp(3.2rem, 9vw, 5.5rem);
+  line-height: 1.2;
+  color: var(--ke-color-ink);
+}
+
+.mk-weight-table td.mk-sample {
+  font-size: 1.35rem;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.mk-weight-table td.mk-sample[data-italic] {
+  font-style: italic;
+}
+
+.mk-tester {
+  display: grid;
+  gap: 1.1rem;
+  margin: 1.4rem 0;
+}
+
+.mk-tester-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 0.9rem 1.1rem;
+}
+
+.mk-field {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ke-color-muted);
+}
+
+.mk-field select,
+.mk-field input[type='range'],
+.mk-field input[type='color'] {
+  width: 100%;
+}
+
+.mk-field select {
+  height: 2.2rem;
+  padding: 0 0.6rem;
+  border: 1px solid var(--ke-color-line-strong);
+  border-radius: 0.5rem;
+  background: var(--ke-color-surface);
+  color: var(--ke-color-ink);
+  font: inherit;
+}
+
+.mk-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ke-color-ink-soft);
+}
+
+.mk-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.mk-preset[aria-pressed='true'] {
+  border-color: var(--ke-color-accent);
+  background: var(--ke-color-accent-soft);
+  color: var(--ke-color-accent-ink);
+}
+
+.mk-input {
+  width: 100%;
+  min-height: 7rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--ke-color-line-strong);
+  border-radius: 0.75rem;
+  background: var(--ke-color-surface);
+  color: var(--ke-color-ink);
+  font-family: 'Mekholi', serif;
+  font-size: 1.1rem;
+  line-height: 1.75;
+  resize: vertical;
+}
+
+.mk-coverage-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mk-coverage-list li {
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--ke-color-line);
+  border-radius: 0.4rem;
+  font-family: var(--ke-font-mono);
+  font-size: 0.78rem;
+  color: var(--ke-color-ink-soft);
+}
+
+.mk-status-ok {
+  color: var(--ke-color-ok);
+}
+
+.mk-status-warn {
+  color: var(--ke-color-warn);
+}
+
+.mk-range-table td:first-child {
+  font-family: var(--ke-font-mono);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+/* Dark surface uses the docs code tokens so it follows the same palette. */
+.mk-specimen-card.is-dark {
+  background: var(--ke-color-code-bg);
+  border-color: var(--ke-color-code-head);
+  color: var(--ke-color-code-ink);
+}

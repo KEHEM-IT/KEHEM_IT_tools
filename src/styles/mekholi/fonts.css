@@ -1,0 +1,129 @@
+/* Mekholi v1.0 (experimental). Copyright (c) 2026 Surajit Singha Sisir and Ningshing Che.
+   Upstream: Copyright (c) 2022 Tanbin Islam Siyam, with Reserved Font Name Kalpurush.
+   Licensed under the SIL Open Font License 1.1 (see /fonts/mekholi/OFL.txt). */
+@font-face {
+  font-family: 'Mekholi';
+  src: url('/fonts/mekholi/Mekholi-Black.woff2') format('woff2');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Mekholi';
+  src: url('/fonts/mekholi/Mekholi-BlackItalic.woff2') format('woff2');
+  font-weight: 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Mekholi';
+  src: url('/fonts/mekholi/Mekholi-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Mekholi';
+  src: url('/fonts/mekholi/Mekholi-BoldItalic.woff2') format('woff2');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Mekholi';
+  src: url('/fonts/mekholi/Mekholi-ExtraBold.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Mekholi';
+  src: url('/fonts/mekholi/Mekholi-ExtraBoldItalic.woff2') format('woff2');
+  font-weight: 800;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Mekholi';
+  src: url('/fonts/mekholi/Mekholi-ExtraLight.woff2') format('woff2');
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Mekholi';
+  src: url('/fonts/mekholi/Mekholi-ExtraLightItalic.woff2') format('woff2');
+  font-weight: 200;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Mekholi';
+  src: url('/fonts/mekholi/Mekholi-Light.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Mekholi';
+  src: url('/fonts/mekholi/Mekholi-LightItalic.woff2') format('woff2');
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Mekholi';
+  src: url('/fonts/mekholi/Mekholi-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Mekholi';
+  src: url('/fonts/mekholi/Mekholi-MediumItalic.woff2') format('woff2');
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Mekholi';
+  src: url('/fonts/mekholi/Mekholi-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Mekholi';
+  src: url('/fonts/mekholi/Mekholi-RegularItalic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Mekholi';
+  src: url('/fonts/mekholi/Mekholi-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Mekholi';
+  src: url('/fonts/mekholi/Mekholi-SemiBoldItalic.woff2') format('woff2');
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Mekholi';
+  src: url('/fonts/mekholi/Mekholi-Thin.woff2') format('woff2');
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Mekholi';
+  src: url('/fonts/mekholi/Mekholi-ThinItalic.woff2') format('woff2');
+  font-weight: 100;
+  font-style: italic;
+  font-display: swap;
+}

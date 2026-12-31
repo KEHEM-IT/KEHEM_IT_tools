@@ -27,6 +27,15 @@ const tools: Tool[] = [
     status: 'stable',
     route: 'vw-overview',
   },
+  {
+    name: 'Mekholi',
+    description:
+      'Bishnupriya Manipuri serif font, 18 static styles in TTF, WOFF and WOFF2 — docs, install guide, a live tester and licence notes.',
+    icon: 'font',
+    tags: ['Documentation', 'Playground', 'Font'],
+    status: 'beta',
+    route: 'mk-overview',
+  },
 ]
 
 const ready = ref(false)
