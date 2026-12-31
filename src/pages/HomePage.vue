@@ -163,22 +163,6 @@ const features: Feature[] = [
     cta: 'Explore the font',
     to: { name: 'mk-overview' },
   },
-  {
-    key: 'docs',
-    icon: 'book',
-    title: 'Documented in depth',
-    body: 'Every option, method, event and integration is written down, with runnable examples.',
-    cta: 'Browse the API',
-    to: { name: 'vw-api' },
-  },
-  {
-    key: 'fast',
-    icon: 'bolt',
-    title: 'Fast by default',
-    body: 'Vue 3 + TypeScript + Vue Router, code-split per page and deployed on Vercel edge.',
-    cta: 'See the setup',
-    to: { name: 'vw-install' },
-  },
 ]
 </script>
 
@@ -567,7 +551,7 @@ const features: Feature[] = [
 
 .home-features {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.9rem;
 }
 
