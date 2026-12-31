@@ -1,5 +1,27 @@
 <script setup lang="ts">
+import { onBeforeUnmount, ref } from 'vue'
 import { RouterLink } from 'vue-router'
+
+const CDN_URL =
+  'https://cdn.jsdelivr.net/gh/sisir-sinha/Mekholi-Fonts/mekholi-family/fonts/web/Mekholi-Regular.woff2'
+
+const copied = ref(false)
+let resetTimer: number | undefined
+
+async function copyCdnUrl() {
+  try {
+    await navigator.clipboard.writeText(CDN_URL)
+    copied.value = true
+    window.clearTimeout(resetTimer)
+    resetTimer = window.setTimeout(() => {
+      copied.value = false
+    }, 1800)
+  } catch {
+    /* clipboard unavailable: the URL is still visible to copy by hand */
+  }
+}
+
+onBeforeUnmount(() => window.clearTimeout(resetTimer))
 </script>
 
 <template>
@@ -32,25 +54,30 @@ import { RouterLink } from 'vue-router'
   </section>
 
   <section class="mk-cdn" aria-labelledby="mk-cdn-title">
-    <div class="mk-cdn-copy">
-      <p id="mk-cdn-title" class="mk-cdn-title">
-        <i class="fa-solid fa-cloud-arrow-down" aria-hidden="true"></i>
-        Load Mekholi from the CDN
-      </p>
-      <p class="mk-cdn-note">Regular weight, WOFF2, served by jsDelivr:</p>
+    <div class="mk-cdn-head">
+      <span class="mk-cdn-icon" aria-hidden="true">
+        <i class="fa-solid fa-cloud-arrow-down"></i>
+      </span>
+      <div>
+        <p id="mk-cdn-title" class="mk-cdn-title">Load Mekholi from the CDN</p>
+        <p class="mk-cdn-note">Regular weight · WOFF2 · served by jsDelivr</p>
+      </div>
+    </div>
+    <div class="mk-cdn-pill">
       <code class="mk-cdn-url"
         >https://cdn.jsdelivr.net/gh/sisir-sinha/Mekholi-Fonts/mekholi-family/fonts/web/Mekholi-Regular.woff2</code
       >
+      <button
+        type="button"
+        class="mk-cdn-copy"
+        :class="{ 'is-copied': copied }"
+        :aria-label="copied ? 'CDN link copied' : 'Copy CDN link'"
+        @click="copyCdnUrl"
+      >
+        <i :class="copied ? 'fa-solid fa-check' : 'fa-regular fa-copy'" aria-hidden="true"></i>
+        <span>{{ copied ? 'Copied' : 'Copy link' }}</span>
+      </button>
     </div>
-    <a
-      class="ke-btn ke-btn-primary"
-      href="https://cdn.jsdelivr.net/gh/sisir-sinha/Mekholi-Fonts/mekholi-family/fonts/web/Mekholi-Regular.woff2"
-      target="_blank"
-      rel="noreferrer"
-    >
-      <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-      Open file
-    </a>
   </section>
 
   <div class="mk-specimen-card mk-specimen mk-hero-card" lang="bpy" data-ke-island>

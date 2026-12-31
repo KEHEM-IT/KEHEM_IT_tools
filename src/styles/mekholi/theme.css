@@ -153,50 +153,146 @@
 /* ----------------------------------------------- overview: CDN block */
 
 .mk-cdn {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem 1.4rem;
-  margin: 0 0 1.4rem;
-  padding: 1.1rem 1.25rem;
-  border: 1px solid var(--ke-color-line);
-  border-radius: 0.9rem;
-  background: var(--ke-color-surface);
+  display: grid;
+  gap: 1rem;
+  margin: 0 0 1.8rem;
+  padding: 1.2rem 1.3rem;
+  border: 1px solid color-mix(in srgb, var(--ke-color-accent) 24%, var(--ke-color-line));
+  border-radius: 1rem;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--ke-color-accent) 9%, var(--ke-color-surface)),
+    var(--ke-color-surface) 62%
+  );
+  box-shadow: var(--ke-shadow-sm);
 }
 
-.mk-cdn-copy {
+.mk-cdn-head {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.mk-cdn-icon {
   display: grid;
-  gap: 0.3rem;
-  min-width: 0;
-  flex: 1 1 320px;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--ke-gradient-accent);
+  color: var(--ke-color-on-accent);
+  font-size: 1.05rem;
+  box-shadow: var(--ke-shadow-sm);
 }
 
 .mk-cdn-title {
   margin: 0;
+  font-size: 1.02rem;
   font-weight: 700;
   color: var(--ke-color-ink);
 }
 
-.mk-cdn-title i {
-  color: var(--ke-color-accent);
-}
-
 .mk-cdn-note {
-  margin: 0;
-  font-size: 0.86rem;
+  margin: 0.15rem 0 0;
+  font-size: 0.84rem;
   color: var(--ke-color-muted);
 }
 
-.mk-cdn-url {
-  display: block;
-  padding: 0.5rem 0.65rem;
-  border-radius: 0.5rem;
+.mk-cdn-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+  padding: 0.4rem 0.4rem 0.4rem 0.9rem;
+  border: 1px solid var(--ke-color-line);
+  border-radius: 0.9rem;
   background: var(--ke-color-surface-2);
-  font-size: 0.78rem;
+}
+
+.mk-cdn-url {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  background: none;
+  font-size: 0.8rem;
   line-height: 1.5;
+  color: var(--ke-color-ink);
   overflow-wrap: anywhere;
+}
+
+.mk-cdn-copy {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.45rem;
+  height: 2.5rem;
+  padding: 0 1.05rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ke-gradient-accent);
+  color: var(--ke-color-on-accent);
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--ke-shadow-sm);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.mk-cdn-copy:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--ke-shadow-md);
+}
+
+.mk-cdn-copy:focus-visible {
+  outline: 2px solid var(--ke-color-accent);
+  outline-offset: 2px;
+}
+
+.mk-cdn-copy.is-copied {
+  background: var(--ke-color-ok-soft);
+  color: var(--ke-color-ok);
+  box-shadow: none;
+}
+
+/* the shared docs styles add margins and inline-code chrome; reset them here */
+.docs-page .mk-cdn .mk-cdn-title,
+.docs-page .mk-cdn .mk-cdn-note {
+  margin: 0;
+}
+
+.docs-page .mk-cdn .mk-cdn-note {
+  margin-top: 0.2rem;
+}
+
+.docs-page .mk-cdn code.mk-cdn-url {
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0.3rem 0;
+  border: 0;
+  background: none;
+  white-space: normal;
   word-break: break-all;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 620px) {
+  .mk-cdn-pill {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0.8rem;
+  }
+
+  .mk-cdn-copy {
+    justify-content: center;
+  }
 }
 
 /* ------------------------------------- overview: centred specimen card */
